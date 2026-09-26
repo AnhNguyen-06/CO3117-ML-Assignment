@@ -16,7 +16,7 @@ Bạn làm phần điểm cộng deep learning: pipeline TabNet (E7). Thầy đ�
 Ba điều giữ suốt E7 (kế hoạch §3.3):
 
 - E7 là một **pipeline** riêng theo các bước deep learning của đề §2: tiền xử lý tối thiểu → TabNet tự học biểu diễn (mỗi cột danh mục một embedding, mặt nạ chú ý chọn cột) → huấn luyện end-to-end bằng gradient descent → đánh giá bằng đúng metric và tập test của pipeline truyền thống. Không one-hot, không PCA, không đặc trưng E8.
-- TabNet thua cũng là một kết quả hợp lệ. Đề cộng điểm khi pipeline deep learning được làm và đem so, không đòi nó thắng. Lần chạy thử ngày 25/09 với cấu hình chưa dò cho ROC-AUC 0,740, thấp hơn Logistic Regression (0,768).
+- TabNet thua cũng là một kết quả hợp lệ. Đề cộng điểm khi pipeline deep learning được làm và đem so, không đòi nó thắng.
 - Không dò TabNet bằng cách nhìn tập test. Chọn cấu hình trên tập validation cắt từ train.
 
 Mã việc `BA-<tuần>.<số>` dùng làm đầu tiêu đề issue và tên nhánh, ví dụ nhánh `dl/BA-2.2-tabnet-data`.
@@ -56,8 +56,8 @@ Mốc: M1 · T6 02/10.
 Mốc: M2 · CN 11/10.
 
 - [ ] `BA-3.1` TabNet nguyên mẫu trên CPU của Colab · hạn CN 11/10 (M2): huấn luyện đủ, có dừng sớm, theo cấu hình khởi điểm ở `BA-4.1`; đo tổng thời gian và thời gian mỗi epoch, ghi vào biên bản.
-- [ ] `BA-3.2` `models_mlp.py` · hạn CN 11/10
-  1. Đăng ký `mlp` (`MLPClassifier`, `early_stopping=True`, `random_state=42`) theo quy ước `MODELS`. MLP nhận được ma trận thưa.
+- [ ] `BA-3.2` `models_mlp.py` · merge hạn T4 07/10, chạy thử qua runner trước CN 11/10
+  1. Đăng ký `mlp` (`MLPClassifier`, `early_stopping=True`, `random_state=42`) theo quy ước `MODELS`, merge trước T4 07/10 để Tuấn Anh ghép vào pipeline nền (`TA-3.3`, merge T6 09/10). MLP nhận được ma trận thưa.
   2. `MLPClassifier` không có `class_weight`; cân lớp bằng `sample_weight` cân bằng truyền vào `fit`, trong Pipeline qua khoá `<tên bước>__sample_weight` (kế hoạch §6.2). Báo Tuấn Anh để runner truyền `fit_params` (`TA-2.4`). `MLPClassifier.fit` chỉ nhận `sample_weight` từ scikit-learn 1.7 (changelog 1.7 của scikit-learn): Colab có bản cũ hơn thì MLP chạy không cân lớp, ghi rõ điều đó vào báo cáo và báo nhóm.
   3. Chạy qua runner với pipeline nền.
 - [ ] `BA-3.3` Tự học MLP · hạn CN 11/10: `2. MLP.pdf`, `3. TrainingANN.pdf`; Müller 118–132 (có `MLPClassifier`); Murphy §13.2 (PDF 456–467).
@@ -71,7 +71,7 @@ Mốc: không có.
   2. `fit(…, weights=1)` để lấy mẫu cân bằng hai lớp; theo dõi AUC trên validation; tối đa 60 epoch, dừng khi AUC validation không tăng sau 10 epoch.
   3. `save_model` rồi `load_model`: xác suất trên validation phải trùng. Chạy hai lần cùng seed: xác suất phải trùng.
   4. Ghi mỗi lần chạy vào `reports/results/E7.csv` (metric đo trên validation).
-- [ ] `BA-4.2` Nháp phần kiến trúc của mục 8 · hạn CN 18/10: sơ đồ các bước quyết định; số tham số (45 080 với cấu hình khởi điểm, lần thử 25/09).
+- [ ] `BA-4.2` Nháp phần kiến trúc của mục 8 · hạn CN 18/10: sơ đồ các bước quyết định; số tham số tự đếm trên mô hình bạn huấn luyện (tổng số phần tử của các tham số trong `model.network`).
 
 ## W5 · T2 19/10 – CN 25/10 · Tuần đệm thi giữa kỳ
 
@@ -87,7 +87,7 @@ Mốc: chốt cấu hình nền mới · CN 01/11.
 - [ ] `BA-6.2` Kiểm tra chia theo thời gian, bản chạy trong phần train · hạn CN 01/11
   1. Trong phần train: fit trên xe mua trước 01/07/2010, đánh giá trên xe mua từ 01/07/2010 trở đi (kế hoạch §5.4 bước 7), với pipeline nền và hai mô hình LR, Random Forest.
   2. So với điểm CV của cách chia ngẫu nhiên. Bản cuối chạy ở W8 (`BA-8.3`).
-- [ ] `BA-6.3` Khung `decision.py` · hạn CN 01/11: `oof_scores` (`cross_val_predict` với `method` đúng thang điểm của mô hình, `predict_proba` hay `decision_function`) và `best_threshold` (ngưỡng tối đa F1-macro trên điểm out-of-fold).
+- [ ] `BA-6.3` Khung `decision.py` · hạn CN 01/11: `oof_scores(pipe, X, y, cv_cfg, fit_params=None)` (`cross_val_predict` với `method` đúng thang điểm của mô hình, `predict_proba` hay `decision_function`; `fit_params` đưa vào qua tham số `params`, để MLP được cân lớp bằng `sample_weight` như lúc CV) và `best_threshold` (ngưỡng tối đa F1-macro trên điểm out-of-fold).
 
 ## W7 · T2 02/11 – CN 08/11 · Dò siêu tham số, chọn đặc trưng, xong TabNet
 
@@ -100,8 +100,8 @@ Mốc: M3 · CN 08/11.
   3. Mặt nạ `explain()` của vài xe kick.
   4. Hình 2-D (PCA) của embedding cột Make.
   5. Lưu `.npy` qua `feature_io.py`, kèm manifest: biểu diễn học được (đầu vào của lớp `final_mapping`, lấy bằng forward hook), ma trận embedding, mặt nạ. Chúng cũng là file đặc trưng nộp kèm (kế hoạch §5.5).
-  6. Gửi Quang Anh cấu hình TabNet cuối.
-- [ ] `BA-7.3` (có thì tốt) Đưa biểu diễn TabNet vào LR và Random Forest, xem đặc trưng mạng học được có giúp mô hình truyền thống không. Trễ thì cắt việc này trước.
+  6. Ghi cấu hình TabNet cuối vào khối `tabnet` của `configs/kick.yaml` (khối của bạn), để Run all đọc lại; báo Quang Anh.
+- [ ] `BA-7.3` (có thì tốt) Đưa biểu diễn TabNet vào LR và Random Forest, xem đặc trưng mạng học được có giúp mô hình truyền thống không. Đo trên tập validation giữ riêng: TabNet chỉ học trên phần còn lại của train, rồi LR, RF fit trên biểu diễn của phần đó và chấm trên validation. Đừng CV trên chính các dòng TabNet đã học, vì nhãn của chúng đã đi vào biểu diễn và điểm sẽ đẹp giả. Trễ thì cắt việc này trước.
 - [ ] `BA-7.4` Họp M3 (CN 08/11): trình bày công đoạn của bạn khoảng 10 phút; bản nháp các mục của bạn đã có gạch đầu dòng và số.
 
 ## W8 · T2 09/11 – CN 15/11 · Đánh giá cuối trên test, đóng băng code
@@ -109,17 +109,17 @@ Mốc: M3 · CN 08/11.
 Mốc: M4 · CN 15/11.
 
 - [ ] `BA-8.1` E10: ngưỡng quyết định · hạn T4 11/11, vì Quang Anh cần cho bảng E6
-  1. Với cấu hình tốt nhất của từng mô hình vào E6: lấy điểm out-of-fold trên train, chọn ngưỡng tối đa F1-macro theo đúng thang điểm của mô hình (xác suất hay `decision_function`). Không chọn ngưỡng trên test.
+  1. Với cấu hình tốt nhất của từng mô hình vào E6: lấy điểm out-of-fold trên train (MLP kèm `sample_weight`), chọn ngưỡng tối đa F1-macro theo đúng thang điểm của mô hình (xác suất hay `decision_function`). Không chọn ngưỡng trên test.
   2. Đường precision–recall có đánh dấu ngưỡng đã chọn → hình.
-  3. Gửi Quang Anh các ngưỡng.
+  3. Lưu các ngưỡng vào `reports/results/E10_thresholds.csv` (mô hình, thang điểm, ngưỡng), để Run all đọc lại, rồi báo Quang Anh.
   4. Có thì tốt: chi phí giả định cho hai loại lỗi; hiệu chỉnh xác suất bằng `CalibratedClassifierCV` bọc cả Pipeline, không bọc riêng mô hình (kế hoạch §5.4 bước 8).
 - [ ] `BA-8.2` So E7 với pipeline truyền thống trên test · hạn T6 13/11
   1. TabNet cấu hình cuối huấn luyện lại trên train (validation cắt từ train), đánh giá đúng một lần trên test với cùng bộ metric; ngưỡng chọn trên validation, giống cách làm của E10.
-  2. CI bootstrap; McNemar với mô hình truyền thống tốt nhất (dự đoán do Quang Anh gửi T4 11/11); so thêm với MLP của E5.
-  3. Gửi Quang Anh số liệu để vào bảng so sánh cuối.
-  4. PR kèm các ô notebook của E7 và E10, merge trước 17:00 CN 15/11 để Tuấn Anh kịp gắn tag `v0.9` và diễn tập (`TA-8.2`).
+  2. CI bootstrap; McNemar với mô hình truyền thống tốt nhất, cả hai ở ngưỡng chọn theo E10 (dự đoán do Quang Anh gửi T4 11/11); so thêm với MLP của E5.
+  3. Gửi Quang Anh số liệu để vào bảng so sánh cuối, kèm mức lệch cho phép của TabNet khi Run all huấn luyện lại (đo bằng vài lần chạy lại cùng seed), để ghi vào `E6_final.csv` (`TA-8.3`).
+  4. PR kèm các ô notebook của E7, E10 và kiểm tra chia theo thời gian, merge trước 17:00 CN 15/11 để Tuấn Anh kịp gắn tag `v0.9` và diễn tập (`TA-8.2`).
 - [ ] `BA-8.3` Kiểm tra chia theo thời gian, bản cuối · hạn CN 15/11: chạy lại `BA-6.2` trên toàn bộ dữ liệu theo đúng kế hoạch §5.4 bước 7 (huấn luyện trên xe mua trước 01/07/2010, kiểm trên xe mua từ 01/07 tới 30/12/2010, chiếm 26,7% số dòng) với cấu hình cuối. Báo cáo như một phép kiểm riêng, không dùng nó để chọn gì.
-- [ ] `BA-8.4` Viết mục 8 · hạn CN 15/11: kiến trúc; đường loss; so với pipeline truyền thống tốt nhất và với MLP; mặt nạ chú ý so với E9; chi phí; khi nào đáng dùng. TabNet thua thì nói thẳng và đối chiếu Shwartz-Ziv & Armon (2022), *Information Fusion*, arXiv:2106.03253 (kế hoạch §6.5).
+- [ ] `BA-8.4` Viết mục 8 · hạn CN 15/11: kiến trúc; đường loss; so với pipeline truyền thống tốt nhất và với MLP; mặt nạ chú ý so với E9; chi phí; khi nào đáng dùng. TabNet thua thì nói thẳng và đối chiếu Shwartz-Ziv & Armon (2022), "Tabular data: Deep learning is not all you need", *Information Fusion*, arXiv:2106.03253. Tự đọc phần thí nghiệm và kết luận của bài trước khi dẫn; đoạn tóm tắt ở kế hoạch §6.5 soạn với Claude, không dùng thay bài gốc.
 
 ## W9 · T2 16/11 – CN 22/11 · Viết và ghép báo cáo
 
@@ -141,7 +141,7 @@ Mốc: M5 · CN 22/11.
 Mốc: M6 · T6 27/11; nộp T7 28/11.
 
 - [ ] `BA-10.1` PDF cuối · hạn T4 25/11: xuất `reports/report.pdf`, mở PR để nó nằm trong tag `v1.0`, báo Tuấn Anh.
-- [ ] `BA-10.2` T5 26/11 – T6 27/11: Run all in ra số khác báo cáo thì sửa báo cáo ngay trong ngày và xuất lại PDF.
+- [ ] `BA-10.2` T5 26/11 – T6 27/11: Run all in ra số khác báo cáo thì sửa báo cáo ngay trong ngày, xuất lại PDF và merge trước khi Tuấn Anh gắn tag `v1.0` (T6 27/11, `TA-10.2`).
 
 ## Checklist 10 điểm của bạn
 

@@ -76,9 +76,9 @@ Mốc: M2 · CN 11/10.
   4. Bảng phát hiện → quyết định (kế hoạch §6.1, mục 7): mỗi phát hiện dẫn tới một lựa chọn ở kế hoạch §6.2. Gửi cả nhóm; bảng này nối EDA với pipeline, và là chỗ ăn điểm phân tích.
   5. Các hàm trong `eda.py` trả bảng và hình, để Tuấn Anh gọi từ notebook.
   - Xong khi: đủ bảy mục EDA của kế hoạch §6.1.
-- [ ] `TH-3.2` `models_tree.py` bản mặc định · hạn CN 11/10
-  1. Đăng ký `decision_tree`, `random_forest` (300 cây, `n_jobs=-1`, `random_state=42`) và `hist_gb` theo quy ước `MODELS`. Random Forest và HistGradientBoosting có `nan_ok = True`; HistGradientBoosting có `dense = True`, đi với `OrdinalEncoder(max_categories=255)` và `categorical_features` (kế hoạch §5.3).
-  2. Random Forest phải chạy được qua runner trước CN 11/10, vì E1a của bạn và E3 của Tuấn Anh dùng nó ngay W4.
+- [ ] `TH-3.2` `models_tree.py` bản mặc định · merge hạn T4 07/10, chạy thử qua runner trước CN 11/10
+  1. Đăng ký `decision_tree`, `random_forest` (300 cây, `n_jobs=-1`, `random_state=42`) và `hist_gb` theo quy ước `MODELS`. Random Forest và HistGradientBoosting có `nan_ok = True` (chỉ để runner cho phép cấu hình không imputer của E1a); HistGradientBoosting có `dense = True`, đi với `OrdinalEncoder(max_categories=255)` và `categorical_features` (kế hoạch §5.3).
+  2. Merge trước T4 07/10 để Tuấn Anh ghép vào pipeline nền (`TA-3.3`, merge T6 09/10); sau đó chạy thử Random Forest qua runner trước CN 11/10, vì E1a của bạn và E3 của Tuấn Anh dùng nó ngay W4.
 - [ ] `TH-3.3` Tự học cây · hạn CN 11/10: `Lectures/Decision_Tree.pdf` (bản 2026) tr. 65–68 (xử lý thiếu trong cây); Müller 84–105 (cây quyết định, Random Forest); `ensemble-learning.pdf` tr. 4–9 (bagging, nền của Random Forest).
 - [ ] `TH-3.4` Nhịp nhóm: biên bản CN 11/10 ghi rõ M2 đạt hay chưa, thiếu gì, ai lo.
 
@@ -87,8 +87,8 @@ Mốc: M2 · CN 11/10.
 Mốc: không có.
 
 - [ ] `TH-4.1` E1a: xử lý chỗ thiếu thật kiểu nào tốt · hạn CN 18/10
-  1. `grid.E1a`, mỗi cấu hình đổi đúng một khoá so với `defaults`: cột danh mục thiếu ∈ {constant_missing, most_frequent, bỏ cột thiếu trên 90%}; giá 0 ∈ {đổi về NaN, giữ nguyên}; cờ thiếu ∈ {không, có}; thêm cấu hình Random Forest tự xử lý NaN (nhánh số không imputer, nhánh danh mục `OrdinalEncoder` giữ NaN). Tất cả × {logreg, random_forest}.
-  2. Hình ablation có thanh sai số; nhận xét cờ thiếu, vì việc thiếu WheelType tự nó mang thông tin.
+  1. `grid.E1a`, mỗi cấu hình đổi đúng một khoá so với `defaults`: cột danh mục thiếu ∈ {constant_missing, most_frequent, bỏ cột thiếu trên 90% (`drop_sparse`)}; giá 0 ∈ {đổi về NaN, giữ nguyên}; cờ thiếu ∈ {không, có}; tất cả × {logreg, random_forest}. Thêm một cấu hình Random Forest tự xử lý NaN: `numeric_imputer: none` và encoder `ordinal_nan` (nhánh số không imputer, nhánh danh mục giữ NaN).
+  2. Hình ablation có thanh sai số; nhận xét riêng về cờ thiếu, nhất là ở WheelType, vì kế hoạch §4.1 ghi tỉ lệ kick rất khác giữa xe thiếu và xe có cột này.
   3. 3–5 câu vào bản nháp. Đối chiếu slide 65–68 của `Decision_Tree.pdf`: từ scikit-learn 1.4, Random Forest nhận NaN trực tiếp (kế hoạch §6.2).
 - [ ] `TH-4.2` E1b phần giả lập · bắt đầu tuần này, xong ở `TH-6.1`
   1. Trên phần train, chọn VehOdo và WarrantyCost (không thiếu ô nào, không có số 0); xoá ngẫu nhiên 10% và 30% giá trị (thiếu hoàn toàn ngẫu nhiên, seed cố định), như `HW/DecisionTree_Programming_EL.pdf` Problem 2.
@@ -135,10 +135,10 @@ Mốc: M4 · CN 15/11.
 
 Mốc: M5 · CN 22/11.
 
-- [ ] `TH-9.1` Viết mục 2 (phần cây: nguyên lý, dẫn deck của môn, xếp loại), 6 (phần cây) và 10 (Teamwork: bảng phân công, % đóng góp, tóm tắt biên bản, link minh chứng) · hạn T6 20/11, gửi Bảo ghép
+- [ ] `TH-9.1` Viết mục 2 (phần cây: nguyên lý, dẫn deck của môn, xếp loại), 6 (phần cây) và 10 (Teamwork: bảng phân công, tóm tắt biên bản, link minh chứng; cột % để trống) · hạn T6 20/11, gửi Bảo ghép
 - [ ] `TH-9.2` Bảng đóng góp · chốt trong họp CN 22/11
   1. Trước họp: gom nhật ký giờ công của bốn người, số commit và PR theo người, biên bản; đề xuất bốn số % cộng lại 100% (kế hoạch Phụ lục C).
-  2. Trong họp: cả nhóm thống nhất, ghi vào biên bản.
+  2. Trong họp: cả nhóm thống nhất, ghi vào biên bản; tối CN 22/11 điền cột % vào mục 10 và báo Bảo.
   3. Nếu có số lệch khỏi 25%, hỏi thầy cách quy đổi trước khi nộp (kế hoạch §2.4, câu 15).
 - [ ] `TH-9.3` Review chéo phần báo cáo Bảo giao; họp M5: trình bày khoảng 10 phút.
 

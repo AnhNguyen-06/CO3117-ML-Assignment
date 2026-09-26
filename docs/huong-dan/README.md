@@ -6,7 +6,7 @@ Mỗi người một file: [Tuấn Anh](tuan-anh.md) · [Thành](thanh.md) · [Q
 
 Nguồn là đề `MLAssignment_ELv2.pdf` (ghi "đề §N") và kế hoạch nhóm `btl-assignment-brief-and-team-plan`, bản 26/09 (ghi "kế hoạch §N"). Kế hoạch §2 chép nguyên văn các email thầy trả lời; chỗ nào email của thầy khác đề thì theo email. Đổi lịch hay phân công thì sửa cả kế hoạch lẫn các file này cho khớp nhau.
 
-Code, thí nghiệm và báo cáo do nhóm tự làm. Đề cương §5.4 chỉ cho dùng AI để tìm tài liệu, tham khảo ý tưởng, kiểm ngữ pháp, gợi ý trình bày, và bắt khai báo công cụ đã dùng. Khung repo và các file hướng dẫn này soạn với Claude (Anthropic), đã ghi trong `reports/evidence/ai-usage-log.md`. Chúng nói việc gì, làm theo thứ tự nào, xong thì kiểm ra sao; code và chữ trong báo cáo là phần của nhóm.
+Code, thí nghiệm và báo cáo do nhóm tự làm. Đề cương §5.4 chỉ cho dùng AI để tìm tài liệu, tham khảo ý tưởng, kiểm ngữ pháp, gợi ý trình bày, và bắt khai báo công cụ đã dùng. Khung repo và các file hướng dẫn này soạn với Claude (Anthropic), đã ghi trong `reports/evidence/ai-usage-log.md`. Chúng nói việc gì, làm theo thứ tự nào, xong thì kiểm ra sao; code và chữ trong báo cáo là phần của nhóm. Đoạn code phác và các giả thuyết trong kế hoạch (§5.2, §5.3, §6.4) cũng soạn với Claude: chúng để hiểu thiết kế và để kiểm, không chép vào repo hay vào báo cáo. Lời giải thích kết quả phải là của người chạy thí nghiệm, dựa trên số đo và bài giảng.
 
 ## Hạn nộp và những điều chưa chắc
 
@@ -45,7 +45,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật; riêng W1 bắt đầu thứ S�
 | M2 EDA và pipeline nền | CN 11/10 | đủ bảy mục EDA; bảng phát hiện → quyết định; `cleaning.py` xong; pipeline nền chạy qua runner, E0 đã ghi vào CSV; `evaluation.py` có CV và CI; mô hình mặc định của cả bốn người chạy được qua runner; TabNet nguyên mẫu huấn luyện được trên CPU của Colab, đã đo thời gian; notebook bản dev Run all sạch |
 | Chốt cấu hình nền mới | CN 01/11 | lựa chọn thắng của E1a, E2, E3, E4, E8 đã thay vào `defaults`, merge trước T2 02/11 |
 | M3 Thí nghiệm xong | CN 08/11 | E1–E5, E8, E9 đã chạy; E7 bản chính xong; đặc trưng đã lưu; mỗi người có bản nháp phần báo cáo của mình |
-| M4 Đóng băng code | CN 15/11 | E6, E10 xong; E7 đã so với E6; số cuối trên test có CI; repo public, tag `v0.9`, Run all đạt trên runtime mới không secret; từ đây chỉ sửa lỗi |
+| M4 Đóng băng code | CN 15/11 | E6, E10 xong; E7 đã so với E6; số cuối trên test có CI; repo public, tag `v0.9`, Run all đạt trên runtime mới không secret; từ đây code chỉ sửa lỗi, còn README, báo cáo, minh chứng vẫn cập nhật |
 | M5 Bản nháp đủ | CN 22/11 | báo cáo đủ mục; README đủ bảy mục; review chéo xong; bảng đóng góp đã chốt |
 | M6 Sẵn sàng nộp | T6 27/11 | Run all trên runtime mới đạt cả hai lần (26/11, 27/11) rồi mới gắn tag `v1.0`; `report.pdf` bản cuối nằm trong zip; zip đúng cấu trúc |
 | Nộp | T7 28/11 | Thành tải lên Drive của thầy; CN 29/11 và T2 30/11 chỉ dành cho sự cố |
@@ -99,25 +99,26 @@ Mỗi người làm trong W1.
 | `evaluation.py` (Quang Anh) | `cv_evaluate(pipe, X, y, cv_cfg, fit_params=None) -> dict`; `test_scores(y, y_pred, y_score) -> dict`; `bootstrap_ci(...)`; `mcnemar(y, pred_a, pred_b)` | runner, E6, E7 | CN 04/10 |
 | `feature_io.py` (Quang Anh) | `save_dense`, `save_csr_h5`, `load_dense`, `load_csr_h5`, `write_manifest` | Tuấn Anh, Bảo | CN 04/10 |
 | `plotting.py` (Quang Anh) | `apply_style()`; `plot_ablation(df, batch, metric)`; `save_fig(fig, name)` | mọi người | CN 04/10 |
-| `experiment_runner.py` (Tuấn Anh) | `expand_grid(batch, cfg)`; `build_pipeline(run_cfg)`; `run_batch(batch, cfg, X, y, run_by)`; `load_results(batch=None)` | mọi người | khung CN 04/10, đủ CN 11/10 |
+| `experiment_runner.py` (Tuấn Anh) | `expand_grid(batch, cfg)`; `build_pipeline(run_cfg)`; `run_batch(batch, cfg, X, y, run_by)`; `load_results(batch=None)` | mọi người | khung CN 04/10; pipeline nền T6 09/10; chỗ nối E8, E9 CN 18/10 |
 | `cleaning.py` (Thành) | `clean(X, zero_price_as_missing=True, drop_sparse=False) -> DataFrame`, không học gì từ dữ liệu | runner, TabNet | T4 07/10 |
 | `missing.py` (Thành) | `make_numeric_imputer(name, add_indicator=False)`; `make_categorical_imputer(name)` | runner | T4 07/10 |
 | `encoding.py` (Quang Anh) | `make_encoder(name, **params)` | runner | T4 07/10 |
 | `scaling_reduction.py` (Tuấn Anh) | `make_scaler(spec)`; `make_pca(variance)` | runner | T4 07/10 |
-| `models_linear.py` (Tuấn Anh), `models_tree.py` (Thành), `models_knn_nb.py` (Quang Anh), `models_mlp.py` (Bảo) | mỗi file một từ điển `MODELS = {tên: {"make": hàm tạo mô hình mặc định, "dense": có cần ma trận đặc, "nan_ok": có nhận NaN, "score": "proba" hoặc "decision"}}` | runner | CN 11/10 |
+| `models_linear.py` (Tuấn Anh), `models_tree.py` (Thành), `models_knn_nb.py` (Quang Anh), `models_mlp.py` (Bảo) | mỗi file một từ điển `MODELS = {tên: {"make": hàm tạo mô hình mặc định, "dense": có cần ma trận đặc, "nan_ok": có nhận NaN, "score": "proba" hoặc "decision"}}`; `nan_ok` chỉ để runner cho phép cấu hình không imputer của E1a | runner | merge T4 07/10, chạy qua runner trước CN 11/10 |
 | `eda.py` (Thành) | các hàm trả bảng và hình EDA | notebook | CN 11/10 |
 | `tabnet_pipeline.py` (Bảo) | `prepare_tabnet_data(...)`; `train_tabnet(...)`; `tabnet_outputs(...)` | notebook | CN 11/10 |
 | `feature_engineering.py` (Quang Anh) | `FeatureBuilder(groups, min_group_size=30)`, có `fit` và `transform` | runner | CN 18/10 |
 | `feature_selection.py` (Quang Anh) | `make_selector(spec)` | runner | CN 08/11 |
-| `decision.py` (Bảo) | `oof_scores(pipe, X, y, cv_cfg)`; `best_threshold(y, scores)` | E6, E7 | T4 11/11 |
+| `decision.py` (Bảo) | `oof_scores(pipe, X, y, cv_cfg, fit_params=None)`; `best_threshold(y, scores)` | E6, E7 | T4 11/11 |
 
 Quy ước đi kèm:
 
 - Kết quả: mỗi đợt một file `reports/results/<đợt>.csv` (`E0.csv`, `E1a.csv`, …), và `load_results()` đọc rồi nối tất cả. Để chung một file thì hai nhánh cùng thêm dòng vào cuối file sẽ xung đột khi merge. Cột: `batch, config_hash, config, model, git_commit, run_by, run_at, n_rows, n_folds, fit_time_s`; rồi `<metric>_mean`, `<metric>_std` cho `f1_macro, accuracy, precision_kick, recall_kick, f1_kick, roc_auc, avg_precision`; cuối cùng `notes`. E7 (TabNet) ghi `E7.csv` với cùng tên metric, đo trên tập validation.
+- Ba file kết quả đặc biệt: `E10_thresholds.csv` (ngưỡng của từng mô hình, Bảo ghi), `E6_final.csv` (bảng số cuối mà báo cáo dùng, Quang Anh ghi, kèm mức lệch cho phép của TabNet do Bảo đưa), và cấu hình tốt nhất của từng mô hình trong `E5.csv`. Run all đọc lại từ đây, không từ tin nhắn.
 - Hình: `reports/figures/<đợt>_<nội-dung>.png`, vẽ từ CSV bằng `plotting.py`.
-- Cấu hình: `configs/kick.yaml`. Tuấn Anh giữ `seed`, `split`, `cv`, danh sách cột và `defaults`; mỗi người chỉ sửa khối `grid.<đợt>` và `models.<mô hình>` của mình.
-- Tập test: chỉ số các dòng test nằm trong `configs/split_kick.json`; không ai tự gọi `train_test_split` để tạo tập test.
-- Sau ColumnTransformer, tên cột giữ tiền tố mặc định `num__`, `cat__` của scikit-learn; E9 dựa vào tiền tố `cat__` để biết cột nào rời rạc.
+- Cấu hình: `configs/kick.yaml`. Tuấn Anh giữ `seed`, `split`, `cv`, danh sách cột nhiều mức và `defaults`; mỗi người chỉ sửa khối `grid.<đợt>` và `models.<mô hình>` của mình; Bảo sửa khối `tabnet`.
+- Tập test: chỉ số các dòng test nằm trong `configs/split_kick.json`, tách với seed 2026. Seed 42 không dùng cho việc này, vì lần chạy thử ngày 25/09 đã tách test bằng seed 42 và đã xem điểm trên tập ấy (kế hoạch §3.3). Không ai tự gọi `train_test_split` để tạo tập test.
+- ColumnTransformer chọn cột theo kiểu dữ liệu, không theo danh sách cố định, để cột mới của `FeatureBuilder` không bị bỏ và cột bị `clean` bỏ không làm vỡ pipeline. Sau ColumnTransformer, tên cột giữ tiền tố mặc định `num__`, `cat__` của scikit-learn; E9 dựa vào tiền tố `cat__` để biết cột nào rời rạc.
 
 ## Ai giao gì cho ai
 
@@ -131,18 +132,20 @@ Quy ước đi kèm:
 | CN 04/10 | Tuấn Anh → cả nhóm | khung runner; notebook khung có ô khởi động |
 | T4 07/10 | Thành → Tuấn Anh | `cleaning.py`, `missing.py` bản mặc định |
 | T4 07/10 | Quang Anh → Tuấn Anh | `encoding.py` bản mặc định |
-| CN 11/10 | cả bốn → runner | mô hình mặc định: LR và LinearSVC (Tuấn Anh), Random Forest (Thành), k-NN (Quang Anh), MLP (Bảo) |
-| CN 11/10 | Tuấn Anh → cả nhóm | pipeline nền và E0 |
+| T4 07/10 | Thành, Quang Anh, Bảo → Tuấn Anh | mục `MODELS` mặc định: Random Forest (Thành), k-NN (Quang Anh), MLP (Bảo) |
+| T6 09/10 | Tuấn Anh → cả nhóm | pipeline nền đã merge; mỗi người chạy thử mô hình của mình qua runner trước CN 11/10 |
+| CN 11/10 | Tuấn Anh → cả nhóm | E0 |
 | CN 11/10 | Thành → cả nhóm | bảng phát hiện → quyết định |
+| CN 18/10 | Quang Anh ↔ Tuấn Anh | `FeatureBuilder` và chỗ nối E8, E9 trong runner, thử cùng nhau |
 | CN 01/11 | Thành, Quang Anh, Tuấn Anh → Tuấn Anh | lựa chọn thắng của E1a, E2, E3, E4, E8; Tuấn Anh merge `defaults` mới trước T2 02/11 |
 | CN 08/11 | cả bốn → Quang Anh | cấu hình tốt nhất theo CV của từng mô hình (E5); Bảo gửi thêm cấu hình TabNet cuối |
 | T4 11/11 | Quang Anh → Bảo | dự đoán trên test của mô hình truyền thống tốt nhất (E6) |
-| T4 11/11 | Bảo → Quang Anh | ngưỡng E10 của các mô hình vào E6 |
-| T6 13/11 | Bảo → Quang Anh | kết quả TabNet trên test: metric, CI, McNemar |
-| CN 15/11, trước 17:00 | Quang Anh, Bảo → Tuấn Anh | PR có ô notebook của E6, E7, E10, để kịp gắn tag `v0.9` và diễn tập |
-| T6 20/11 | Tuấn Anh, Thành, Quang Anh → Bảo | các mục báo cáo của mình, bản đủ |
-| CN 22/11 | Thành → cả nhóm | đề xuất bảng đóng góp, chốt trong họp |
-| T4 25/11 | Bảo → Tuấn Anh | `reports/report.pdf` bản cuối |
+| T4 11/11 | Bảo → Quang Anh | ngưỡng E10 của các mô hình vào E6, lưu ở `E10_thresholds.csv` |
+| T6 13/11 | Bảo → Quang Anh | kết quả TabNet trên test: metric, CI, McNemar, mức lệch cho phép khi chạy lại |
+| CN 15/11, trước 17:00 | Quang Anh, Bảo → Tuấn Anh | PR có ô notebook của E6, E7, E10 và kiểm tra chia theo thời gian, để kịp gắn tag `v0.9` và diễn tập |
+| T6 20/11 | Tuấn Anh, Thành, Quang Anh → Bảo | các mục báo cáo của mình, bản đủ (cột % của mục 10 điền sau họp 22/11) |
+| CN 22/11 | Thành → cả nhóm | đề xuất bảng đóng góp, chốt trong họp; tối đó điền % vào mục 10 |
+| T4 25/11 | Bảo → Tuấn Anh | `reports/report.pdf` bản cuối; bản sửa sau Run all (nếu có) merge trước khi gắn tag `v1.0` T6 27/11 |
 | T6 27/11 | Tuấn Anh → Thành | file zip |
 | T7 28/11 | Thành → thầy | zip tải lên Drive của thầy |
 
