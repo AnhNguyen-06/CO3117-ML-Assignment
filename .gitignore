@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Data: the notebook downloads it from the public link in configs/datasets.yaml
+data/
+*.pq
+*.parquet
+
+# Feature files go to a GitHub Release (and into the submission zip); manifest.json stays in git
+features/**/*.npy
+features/**/*.h5
+
+# Submission build
+/submission/
+/*.zip
+
+# Secrets
+.env
+*.token
+
+# OS and editors
+.DS_Store
+Icon?
+.vscode/
+.idea/

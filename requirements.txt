@@ -1,0 +1,3 @@
+# Colab already ships numpy, pandas, scikit-learn, scipy, torch, matplotlib, pyarrow, h5py and PyYAML.
+# Pin only what Colab lacks. Never pin numpy: a numpy change forces a runtime restart and stops Run all.
+pytorch-tabnet==4.1.0
