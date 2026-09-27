@@ -40,7 +40,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật; riêng W1 bắt đầu thứ S�
 
 | Mốc | Hạn | Xong khi (kế hoạch §9.1) |
 |---|---|---|
-| M0 Khởi động lại | CN 27/09 | họp thông qua kế hoạch §3, §8, §9, có biên bản; repo, bảng việc, khung báo cáo đã có; ba người đã vào repo |
+| M0 Khởi động lại | CN 27/09 | họp thông qua kế hoạch §3, §8, §9, có biên bản; repo và khung báo cáo đã có; ba người đã nhận lời mời vào repo |
 | M1 Dataset đã xác nhận | T6 02/10 | thầy nhận Kick (xong 25/09); `fetch_dataset()` chạy trên Colab mới; hạn trên LMS đã ghi ở bảng trên |
 | M2 EDA và pipeline nền | CN 11/10 | đủ bảy mục EDA; bảng phát hiện → quyết định; `cleaning.py` xong; pipeline nền chạy qua runner, E0 đã ghi vào CSV; `evaluation.py` có CV và CI; mô hình mặc định của cả bốn người chạy được qua runner; TabNet nguyên mẫu huấn luyện được trên CPU của Colab, đã đo thời gian; notebook bản dev Run all sạch |
 | Chốt cấu hình nền mới | CN 01/11 | lựa chọn thắng của E1a, E2, E3, E4, E8 đã thay vào `defaults`, merge trước T2 02/11 |
@@ -60,7 +60,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật; riêng W1 bắt đầu thứ S�
 
 ## Quy trình
 
-- Thứ Hai, mỗi người tạo issue cho từng việc của mình trong tuần. Tiêu đề bắt đầu bằng mã việc (vd. `TA-2.1 data_download và tách test`); gắn milestone, tự assign, đưa vào board.
+- Đầu mỗi tuần, việc của tuần được nhắn lên nhóm Zalo, lấy nguyên từ mục tuần đó trong bốn file này. Nhóm không dùng board hay issue trên GitHub (quyết định ngày 27/09). Thành chép tin nhắn ấy vào mục "Việc tuần này" của biên bản tuần, để làm minh chứng.
 - Nhánh đặt theo công đoạn: `eda/…`, `prep/…`, `feat/…`, `model/…`, `dl/…`, `infra/…`, `docs/…`. Không push thẳng lên `main`.
 - Mỗi PR do một người khác duyệt: Tuấn Anh ↔ Quang Anh cho hạ tầng và đánh giá; Thành ↔ Bảo cho dữ liệu, làm sạch, MLP, TabNet và báo cáo. PR đụng notebook nộp thì Tuấn Anh duyệt.
 - Commit dạng `feat:`, `fix:`, `docs:`, `test:`, `chore:`.
@@ -76,7 +76,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật; riêng W1 bắt đầu thứ S�
 
 Mỗi người làm trong W1.
 
-1. Gửi GitHub username cho Tuấn Anh; nhận lời mời vào repo `PTAxHVA/co3117-ml-assignment` và vào board.
+1. Nhận lời mời vào repo `PTAxHVA/co3117-ml-assignment` (gửi ngày 27/09, hết hạn sau 7 ngày): mở email từ GitHub, hoặc vào https://github.com/PTAxHVA/co3117-ml-assignment/invitations.
 2. Tạo token để Colab clone được repo khi còn private: GitHub → Settings → Developer settings → Personal access tokens → **Tokens (classic)**, scope `repo`, hạn tới 31/12/2026. Không dùng fine-grained token được: tài liệu của GitHub ghi fine-grained token không hỗ trợ repo mà người dùng chỉ là collaborator. Token classic scope `repo` mở được mọi repo private của bạn, nên chỉ cất nó trong Colab Secrets.
 3. Colab → biểu tượng chìa khoá (Secrets) → thêm `GH_TOKEN` với giá trị là token, bật "Notebook access". Không dán token vào notebook, không commit nó.
 4. Làm trên máy mình (không bắt buộc): `git clone https://github.com/PTAxHVA/co3117-ml-assignment.git`; tạo môi trường Python cùng phiên bản với Colab (chạy `!python --version` trên Colab để xem); cài `numpy pandas scikit-learn matplotlib pyarrow h5py pyyaml pytest`; Bảo cài thêm `torch` và `pytorch-tabnet==4.1.0`. Máy mình chỉ để viết code cho nhanh; số đưa vào báo cáo phải chạy lại trên Colab.

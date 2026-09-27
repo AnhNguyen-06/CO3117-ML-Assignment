@@ -1,19 +1,19 @@
 # Hướng dẫn công việc: Thành
 
-Bạn lo phần dữ liệu từ lúc tải về tới lúc sạch: EDA, làm sạch, xử lý thiếu dữ liệu, cùng ba mô hình cây. Bạn cũng giữ nhịp cả nhóm: họp, biên bản, bảng việc, minh chứng, bảng đóng góp và nộp bài. Lịch, mốc, họp, quy trình và giao diện module của cả nhóm nằm ở [README hướng dẫn](README.md).
+Bạn lo phần dữ liệu từ lúc tải về tới lúc sạch: EDA, làm sạch, xử lý thiếu dữ liệu, cùng ba mô hình cây. Bạn cũng giữ nhịp cả nhóm: họp, biên bản, minh chứng, bảng đóng góp và nộp bài. Lịch, mốc, họp, quy trình và giao diện module của cả nhóm nằm ở [README hướng dẫn](README.md).
 
 | | |
 |---|---|
 | Công đoạn | EDA, làm sạch, thiếu dữ liệu: E1a, E1b |
 | Mô hình | Decision Tree, Random Forest, HistGradientBoosting |
-| Vai xuyên suốt | quản lý nhóm và minh chứng: lịch họp, agenda, biên bản, bảng việc, liên lạc thầy (bạn soạn, Quang Anh gửi tiếp trong luồng email cũ), bảng đóng góp, nộp bài |
+| Vai xuyên suốt | quản lý nhóm và minh chứng: lịch họp, agenda, biên bản (kèm tin nhắn việc đầu tuần), liên lạc thầy (bạn soạn, Quang Anh gửi tiếp trong luồng email cũ), bảng đóng góp, nộp bài |
 | File | `modules/eda.py`, `modules/cleaning.py`, `modules/missing.py`, `modules/models_tree.py`, `reports/evidence/` |
 | Mục báo cáo | 2 (phần cây), 3, 5.1, 6 (phần cây), 10 |
 | Review chéo | bạn duyệt PR của Bảo; Bảo duyệt PR của bạn |
 | Tiêu chí chấm gánh chính | hoàn thành pipeline (40%: EDA, tiền xử lý), làm việc nhóm (5%), bảng phân công trong báo cáo (20%) |
 | Giờ công ước tính | khoảng 47 giờ việc, cộng chừng 10 giờ họp (kế hoạch §8.2) |
 
-Mã việc `TH-<tuần>.<số>` dùng làm đầu tiêu đề issue và tên nhánh, ví dụ nhánh `eda/TH-2.1-data-dictionary`.
+Mã việc `TH-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tên nhánh và mô tả PR, ví dụ nhánh `eda/TH-2.1-data-dictionary`.
 
 ## W1 · T6 25/09 – CN 27/09 · Khởi động lại
 
@@ -61,7 +61,7 @@ Mốc: M1 · T6 02/10.
   1. Cả nhóm: note §7, §8, §9.5, §13.6, §14.3.
   2. Riêng bạn: Müller *Preprocessing and Scaling* (PDF 146–153), *Categorical Variables* (226–233); `HW/DecisionTree_Programming_EL.pdf` Problem 2 (điền thiếu); User Guide của scikit-learn, mục *Imputation of missing values*.
 - [ ] `TH-2.5` Nhịp nhóm · trong tuần
-  1. T2 nhắc mọi người tạo issue cho việc tuần này.
+  1. Chép tin nhắn việc đầu tuần vào mục "Việc tuần này" của biên bản; làm vậy mọi tuần.
   2. T6 02/10 (M1): hạn trên LMS đã nằm trong README hướng dẫn.
   3. T7 03/10 gửi agenda; CN 04/10 họp, biên bản trong 24 giờ.
 

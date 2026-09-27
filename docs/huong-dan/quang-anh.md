@@ -13,7 +13,7 @@ Bạn giữ chuẩn đánh giá của cả nhóm: metric, cross-validation, kho�
 | Tiêu chí chấm gánh chính | chất lượng phân tích (25%), hoàn thành pipeline (40%: trích và chọn đặc trưng, đánh giá) |
 | Giờ công ước tính | khoảng 45 giờ việc, cộng chừng 10 giờ họp (kế hoạch §8.2) |
 
-Mã việc `QA-<tuần>.<số>` dùng làm đầu tiêu đề issue và tên nhánh, ví dụ nhánh `infra/QA-2.1-evaluation`.
+Mã việc `QA-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tên nhánh và mô tả PR, ví dụ nhánh `infra/QA-2.1-evaluation`.
 
 ## W1 · T6 25/09 – CN 27/09 · Khởi động lại
 

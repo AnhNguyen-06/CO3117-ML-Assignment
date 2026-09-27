@@ -13,7 +13,7 @@ Bạn giữ repo và khả năng tái lập của cả bài. Ai clone repo về,
 | Tiêu chí chấm gánh chính | hoàn thành pipeline (40%), đủ sản phẩm (10%), repo GitHub (+5%) |
 | Giờ công ước tính | khoảng 48 giờ việc, cộng chừng 10 giờ họp (kế hoạch §8.2) |
 
-Mã việc `TA-<tuần>.<số>` dùng làm đầu tiêu đề issue và tên nhánh, ví dụ nhánh `infra/TA-2.1-data-download`.
+Mã việc `TA-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tên nhánh và mô tả PR, ví dụ nhánh `infra/TA-2.1-data-download`.
 
 ## W1 · T6 25/09 – CN 27/09 · Khởi động lại
 
@@ -21,10 +21,9 @@ Mốc: M0 · CN 27/09.
 
 - [ ] `TA-1.1` Nhận quản trị repo · hạn CN 27/09
   1. Repo `PTAxHVA/co3117-ml-assignment` (private) đã dựng đêm 26/09: khung thư mục theo kế hoạch §5.1, README khung, template PR, mẫu biên bản, nhật ký giờ công, nhật ký AI, milestone M0–M6 và nhãn theo công đoạn. Đọc lướt để biết thứ gì nằm đâu.
-  2. Settings → Collaborators: mời Thành, Quang Anh, Bảo bằng GitHub username họ gửi.
-  3. Tạo GitHub Project dạng Board (Todo, In progress, In review, Done), liên kết với repo, thêm ba người với quyền Write.
-  4. Nhánh `main` chưa khoá được: GitHub Free không cho bảo vệ nhánh ở repo private. Tới 15/11 cả nhóm giữ quy ước không push thẳng lên `main`; ngày repo chuyển public thì bật bảo vệ (`TA-8.2`).
-  - Xong khi: ba người đã vào repo và vào board.
+  2. Lời mời quyền Write đã gửi ngày 27/09 cho `thanhmcpe123` (Thành), `AnhNguyen-06` (Quang Anh), `nnbao19` (Bảo), hết hạn sau 7 ngày: nhắc ba bạn nhận trong họp tối 27/09. Nhóm không dùng GitHub Project; việc từng tuần theo dõi bằng tin nhắn đầu tuần lấy từ các file hướng dẫn.
+  3. Nhánh `main` chưa khoá được: GitHub Free không cho bảo vệ nhánh ở repo private. Tới 15/11 cả nhóm giữ quy ước không push thẳng lên `main`; ngày repo chuyển public thì bật bảo vệ (`TA-8.2`).
+  - Xong khi: ba người đã nhận lời mời vào repo.
 - [ ] `TA-1.2` Cài đặt một lần theo mục "Cài đặt một lần" của README hướng dẫn · hạn CN 27/09
 - [ ] `TA-1.3` Trình bày thiết kế trong họp 27/09 · CN 27/09 20:00
   1. Kế hoạch §5 trong khoảng 10 phút: cấu trúc repo, ô khởi động, cờ `FULL_RUN`, pipeline điều khiển bằng YAML, pipeline nền.

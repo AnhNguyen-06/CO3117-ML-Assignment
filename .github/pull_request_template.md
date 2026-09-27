@@ -1,6 +1,6 @@
 ## Việc
 
-Mã việc: <vd. TA-2.1> · Issue: #…
+Mã việc: <vd. TA-2.1>
 
 ## Thay đổi
 

@@ -19,7 +19,7 @@ Ba điều giữ suốt E7 (kế hoạch §3.3):
 - TabNet thua cũng là một kết quả hợp lệ. Đề cộng điểm khi pipeline deep learning được làm và đem so, không đòi nó thắng.
 - Không dò TabNet bằng cách nhìn tập test. Chọn cấu hình trên tập validation cắt từ train.
 
-Mã việc `BA-<tuần>.<số>` dùng làm đầu tiêu đề issue và tên nhánh, ví dụ nhánh `dl/BA-2.2-tabnet-data`.
+Mã việc `BA-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tên nhánh và mô tả PR, ví dụ nhánh `dl/BA-2.2-tabnet-data`.
 
 ## W1 · T6 25/09 – CN 27/09 · Khởi động lại
 
