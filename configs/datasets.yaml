@@ -1,0 +1,12 @@
+# Public sources for every dataset the notebook downloads. fetch_dataset() refuses a file whose sha256 differs.
+kick:
+  source: OpenML 41162 ("Don't Get Kicked"), https://www.openml.org/d/41162
+  license: CC0
+  url: https://data.openml.org/datasets/0004/41162/dataset_41162.pq
+  filename: dataset_41162.pq
+  sha256: 0cc49df3b51fbf8ad91f99d554304c3e50b82e03ce2e5d929094894a6fd9e310
+  target: IsBadBuy
+  # Checked by load_kick(); measured on the file above (plan §4.1)
+  n_rows: 72983
+  n_features: 32
+  n_positive: 8976
