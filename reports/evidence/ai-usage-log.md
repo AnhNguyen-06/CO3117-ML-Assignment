@@ -6,3 +6,4 @@
 |---|---|---|---|---|
 | 18/09–26/09/2026 | … (điền tên) | Claude (Anthropic) | đọc đề, khảo sát dataset, soạn kế hoạch nhóm và email hỏi thầy; chạy thử TabNet và vài mô hình đối chứng trên Kick để kiểm tính khả thi | chọn phạm vi, dataset, phân công; số chạy thử không đưa vào báo cáo |
 | 26–27/09/2026 | … (điền tên) | Claude (Anthropic) | dựng khung repo (thư mục, README khung, `.gitignore`, template PR, mẫu biên bản, file nhật ký); soạn bốn file hướng dẫn theo tuần ở `docs/huong-dan/` | toàn bộ code, thí nghiệm, hình và chữ trong báo cáo |
+| 18/10/2026 | … (điền tên) | Claude (Anthropic) | rà tiến độ repo (commit, PR, minh chứng); lập lại lịch sáu tuần từ 19/10, cắt phần "có thì tốt"; viết lại `docs/huong-dan/` và mục lịch của kế hoạch nhóm | quyết định cắt phạm vi; toàn bộ code, thí nghiệm, hình và chữ trong báo cáo |
