@@ -47,7 +47,7 @@ Mốc: M0 · T4 21/10; M1 · CN 25/10.
   1. Họp khởi động lại T4 21/10, ngay sau buổi học: gửi agenda trong nhóm chat tối T3 20/10 (lịch mới, giao diện module, nơi viết báo cáo, giờ họp cố định); chụp ảnh nhóm; biên bản `reports/evidence/meetings/2026-10-21.md` trong 24 giờ. Biên bản ghi thẳng việc lịch cũ trễ (tới 18/10 repo mới có PR #1) và lịch sáu tuần mới được thông qua.
   2. Chép tin nhắn việc đầu tuần vào mục "Việc tuần này" của biên bản; làm vậy mọi tuần.
   3. T7 24/10 gửi agenda; CN 25/10 20:00 họp (M1), biên bản trong 24 giờ.
-  4. Nhắc cả nhóm ghi giờ công tuần này vào `reports/evidence/hours/<tên>.csv`, và điền tên vào hai dòng tháng 9 của nhật ký AI.
+  4. Nhắc cả nhóm ghi giờ công tuần này vào `reports/evidence/hours/<tên>.csv`.
 
 ## W2 · T2 26/10 – CN 01/11 · Pipeline nền, E0, EDA xong
 
