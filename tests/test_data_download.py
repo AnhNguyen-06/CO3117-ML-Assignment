@@ -124,6 +124,13 @@ def test_holdout_split_rejects_wrong_row_count(tmp_path):
         holdout_split(pd.Series([0, 1] * 11), path=path)
 
 
+def test_holdout_split_rejects_labels_that_do_not_match(tmp_path):
+    y = pd.Series([0] * 16 + [1] * 4)
+    path = create_split_file(y, path=tmp_path / "split.json")  # 4 test rows, 1 of them positive
+    with pytest.raises(ValueError, match="positive labels"):
+        holdout_split(pd.Series([0] * 20), path=path)
+
+
 @pytest.mark.skipif(not (DATA_DIR / "dataset_41162.pq").exists(), reason="real Kick file not downloaded")
 def test_committed_split_matches_real_data():
     X, y = load_kick(DATA_DIR / "dataset_41162.pq")

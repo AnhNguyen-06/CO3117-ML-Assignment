@@ -121,7 +121,11 @@ def create_split_file(y: pd.Series, test_size: float = 0.2, seed: int = 2026, pa
 
 
 def holdout_split(y: pd.Series, path: Path | str = SPLIT_PATH) -> tuple[np.ndarray, np.ndarray]:
-    """Return (train_idx, test_idx) as row positions (use with .iloc), read from the committed split file."""
+    """Return (train_idx, test_idx) as row positions (use with .iloc), read from the committed split file.
+
+    Pass y exactly as load_kick returns it: the file stores positions, so filtered or reordered rows would point
+    at different cars. The row count and the number of positive labels in the test rows are checked.
+    """
     with open(path, encoding="utf-8") as f:
         record = json.load(f)
     n = len(y)
@@ -132,6 +136,10 @@ def holdout_split(y: pd.Series, path: Path | str = SPLIT_PATH) -> tuple[np.ndarr
         raise ValueError(f"{path}: test_idx is damaged (wrong length or duplicates)")
     if test_idx.min() < 0 or test_idx.max() >= n:
         raise ValueError(f"{path}: test_idx has positions outside 0..{n - 1}")
+    n_test_positive = int(np.asarray(y)[test_idx].sum())
+    if n_test_positive != record["n_test_positive"]:
+        raise ValueError(f"{path}: the test rows hold {n_test_positive} positive labels in y, but "
+                         f"{record['n_test_positive']} when the split was made; pass y unchanged from load_kick")
     is_test = np.zeros(n, dtype=bool)
     is_test[test_idx] = True
     return np.flatnonzero(~is_test), np.flatnonzero(is_test)
