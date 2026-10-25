@@ -105,3 +105,35 @@ def plot_missing_heatmap(X: pd.DataFrame, n: int = 3000, seed: int = 2026):
     ax.set_title("Missing values (black = NaN)")
     fig.tight_layout()
     return fig
+
+def label_distribution(y: pd.Series) -> pd.DataFrame:
+    """Row count and share of each class."""
+    counts = y.value_counts().sort_index()
+    return pd.DataFrame({"n_rows": counts, "pct": (counts / len(y) * 100).round(2)})
+
+
+def kick_rate_by_missing(X: pd.DataFrame, y: pd.Series) -> pd.DataFrame:
+    """For each column with NaN: % kick among rows where it is missing, and among rows where it is present."""
+    rows = []
+    for col in X.columns[X.isna().any()]:
+        missing = X[col].isna()
+        rows.append((col, int(missing.sum()), y[missing].mean() * 100, y[~missing].mean() * 100))
+    out = pd.DataFrame(rows, columns=["column", "n_missing", "kick_pct_missing", "kick_pct_present"]).round(2)
+    return out.sort_values("n_missing", ascending=False).reset_index(drop=True)
+
+
+def plot_kick_rate_by_missing(table: pd.DataFrame, overall_pct: float, min_missing: int = 30):
+    """Bars from kick_rate_by_missing; columns wiaN are left out as too noisy."""
+    t = table[table["n_missing"] >= min_missing]
+    x, w = np.arange(len(t)), 0.4
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    ax.bar(x - w / 2, t["kick_pct_missing"], w, label="column missing")
+    ax.bar(x + w / 2, t["kick_pct_present"], w, label="column present")
+    ax.axhline(overall_pct, color="gray", linestyle="--", linewidth=1, label=f"all train rows ({overall_pct:.1f}%)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(t["column"], rotation=45, ha="right", fontsize=8)
+    ax.set_ylabel("% kick (train)")
+    ax.set_title("Kick rate when a column is missing vs present")
+    ax.legend()
+    fig.tight_layout()
+    return fig
