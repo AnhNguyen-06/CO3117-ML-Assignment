@@ -4,6 +4,7 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.naive_bayes import GaussianNB
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 
@@ -125,6 +126,16 @@ def test_e5_per_model_file_and_e5final_top3(cfg, tmp_path):
     assert [c["model_params"] for c in final] == [json.loads(c)["model_params"] for c in best["config"]]
 
 
+def test_models_block_routes_pipeline_keys(cfg, tmp_path):
+    X, y = kick_like()
+    cfg["models"] = {"logreg": {"C": [0.1, 1], "subsample": [500]}}
+    configs = expand_grid("E5-logreg", cfg)
+    assert [c["model_params"] for c in configs] == [{"C": 0.1}, {"C": 1}]
+    assert all(c["subsample"] == 500 for c in configs)
+    run_batch("E5-logreg", cfg, X, y, run_by="test", results_dir=tmp_path)
+    assert all(c["subsample"] == 500 for c in expand_grid("E5final-logreg", cfg, tmp_path))
+
+
 def test_unknown_model_and_nan_rules(cfg):
     base = expand_grid("T", cfg)[0]
     with pytest.raises(ValueError, match="not in any MODELS"):
@@ -141,6 +152,17 @@ def test_dense_model_gets_dense_matrix(cfg):
     pipe, _ = pipeline_slots.assemble({**expand_grid("T", cfg)[0], "model": "gnb"}, registry)
     pipe.fit(X, y)  # GaussianNB raises TypeError on a sparse matrix
     assert pipe.predict_proba(X).shape == (len(X), 2)
+
+
+def test_no_imputer_path_keeps_nan_in_a_dense_matrix(cfg):
+    X, y = kick_like()
+    registry = {"rf": {"make": lambda: RandomForestClassifier(n_estimators=20, random_state=0), "dense": False,
+                       "nan_ok": True, "score": "proba"}}
+    run_cfg = {**expand_grid("T", cfg)[0], "model": "rf", "numeric_imputer": "none", "scaler": "none"}
+    pipe, _ = pipeline_slots.assemble(run_cfg, registry)
+    pipe.fit(X, y)  # RandomForest raises on NaN inside a sparse matrix
+    Xt = pipe[:-1].transform(X)
+    assert not hasattr(Xt, "toarray") and np.isnan(Xt).any()
 
 
 def test_svc_rbf_refuses_large_training_set(cfg, tmp_path):

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib
 
+from sklearn.base import clone
 from sklearn.compose import ColumnTransformer, make_column_selector
 from sklearn.dummy import DummyClassifier
 from sklearn.impute import SimpleImputer
@@ -111,7 +112,8 @@ def assemble(run_cfg: dict, registry: dict | None = None) -> tuple[Pipeline, lis
         raise ValueError("PCA cannot take NaN: numeric_imputer: none cannot go with pca_variance")
     selection = run_cfg["feature_selection"]
     pandas_out = selection is not None and "mutual_info" in str(selection)  # E9 needs the cat__ column names
-    dense = entry.get("dense", False) or pandas_out
+    # Random Forest takes NaN only in a dense matrix; pair numeric_imputer: none with a compact encoder (ordinal_nan)
+    dense = entry.get("dense", False) or pandas_out or no_impute
 
     clean = optional_attr("cleaning", "clean")
     if clean is not None:
@@ -169,5 +171,4 @@ def assemble(run_cfg: dict, registry: dict | None = None) -> tuple[Pipeline, lis
 
 
 def _clone_or_pass(step):
-    from sklearn.base import clone
-    return step if step == "passthrough" else clone(step)
+    return step if isinstance(step, str) else clone(step)

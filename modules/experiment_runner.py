@@ -76,6 +76,13 @@ def _product(grid: dict, allowed: set) -> list[dict]:
     return [dict(zip(keys, combo)) for combo in itertools.product(*(grid[k] for k in keys))]
 
 
+def _split_model_keys(model: str, combo: dict, pipeline_keys: set) -> dict:
+    """In a models.<model> block, keys of `defaults` (e.g. subsample) set the pipeline; the rest are hyperparameters."""
+    run = {"model": model, "model_params": {k: v for k, v in combo.items() if k not in pipeline_keys}}
+    run.update({k: v for k, v in combo.items() if k in pipeline_keys})
+    return run
+
+
 def expand_grid(batch: str, cfg: dict, results_dir: Path | str = RESULTS_DIR) -> list[dict]:
     """Every config of a batch: `defaults` plus exactly the keys that batch changes, without duplicates."""
     defaults = dict(cfg["defaults"])
@@ -84,11 +91,14 @@ def expand_grid(batch: str, cfg: dict, results_dir: Path | str = RESULTS_DIR) ->
         model = batch[3:]
         if model not in cfg["models"]:
             raise KeyError(f"No models.{model} block in the config for batch {batch}")
-        combos = [{"model": model, "model_params": p} for p in _product(cfg["models"][model], set(cfg["models"][model]))]
+        combos = [_split_model_keys(model, c, allowed)
+                  for c in _product(cfg["models"][model], set(cfg["models"][model]))]
     elif batch.startswith("E5final-"):
         model = batch[len("E5final-"):]
         top = load_results(f"E5-{model}", results_dir).nlargest(E5FINAL_TOP, "f1_macro_mean")
-        combos = [{"model": model, "model_params": json.loads(c)["model_params"]} for c in top["config"]]
+        keep = set(cfg["models"].get(model, {})) & allowed  # pipeline keys the E5 grid set, e.g. subsample
+        combos = [{"model": model, "model_params": c["model_params"], **{k: c[k] for k in keep}}
+                  for c in map(json.loads, top["config"])]
     else:
         if batch not in cfg["grid"]:
             raise KeyError(f"No grid.{batch} block in the config")

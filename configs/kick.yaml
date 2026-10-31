@@ -37,6 +37,7 @@ grid:
     - {model: [logreg]}
 
 # E5 grids, one block per model: E5-<model> tries every combination (plan §5.3). Owners add their own.
+# Keys are the estimator's hyperparameters; a key of `defaults` (e.g. subsample: [20000]) sets the pipeline instead.
 models: {}
 
 tabnet: {}
