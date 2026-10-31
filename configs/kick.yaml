@@ -1,0 +1,42 @@
+# Pipeline config for Task 1 (Kick). Owners: see docs/huong-dan/README.md, "Quy ước".
+# Tuấn Anh keeps seed, split, cv, high_cardinality_cols and defaults; each member edits only grid.<batch> and
+# models.<model> blocks of their own; Bảo edits the tabnet block.
+seed: 42                      # CV folds and models
+dataset: kick
+split: {test_size: 0.2, stratify: true, seed: 2026}   # made once, stored in configs/split_kick.json
+cv: {n_splits: 5, scoring: f1_macro, seed: 42, n_jobs: 1}
+
+# Categorical columns with many levels; the runner encodes them with defaults.high_cardinality_encoder.
+high_cardinality_cols: [Model, SubModel, VNZIP1, Trim, BYRNO]
+
+# defaults v0 (31/10): every slot's fallback, so a run on v0 means the same pipeline whether or not the owner's
+# module is on main yet (except cleaning; see the README). Each batch changes only its own keys.
+# The final defaults are chosen at the meeting on Sun 15/11.
+defaults:
+  zero_price_as_missing: true       # cleaning: MMR prices <= 1 become NaN (Thành)
+  drop_sparse: false                # cleaning: drop PRIMEUNIT, AUCGUART (Thành)
+  engineered_features: []           # FeatureBuilder groups: price_ratios, group_stats, usage (Quang Anh)
+  numeric_imputer: median           # mean | median | knn | iterative | none (Thành)
+  add_missing_indicator: false      # (Thành)
+  scaler: standard                  # none | standard | {minmax: [a, b]} (Tuấn Anh)
+  pca_variance: null                # null | 0 < v < 1, on the numeric block (Tuấn Anh)
+  categorical_missing: constant_missing   # constant_missing | most_frequent | none (Thành)
+  encoder: onehot_min_frequency           # low-cardinality columns (Quang Anh)
+  high_cardinality_encoder: onehot_min_frequency   # high_cardinality_cols (Quang Anh)
+  min_frequency: 10                 # for onehot_min_frequency
+  feature_selection: null           # spec for make_selector (Quang Anh)
+  model: logreg
+  model_params: {}                  # passed to the estimator's set_params
+  subsample: null                   # stratified training subsample size, for slow models (knn, svc_rbf)
+
+# Batches. A mapping is a full grid (every combination); a list of mappings is a union of small grids,
+# for batches that change one key at a time. Lists of values are the grid axes.
+grid:
+  E0:
+    - {model: [dummy], model_params: [{strategy: most_frequent}, {strategy: stratified}]}
+    - {model: [logreg]}
+
+# E5 grids, one block per model: E5-<model> tries every combination (plan §5.3). Owners add their own.
+models: {}
+
+tabnet: {}
