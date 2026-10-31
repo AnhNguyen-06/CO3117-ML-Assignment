@@ -37,7 +37,9 @@ def load_kick_split(
         expected_n_rows: Optional[int] = None, 
 ) -> Tuple[np.ndarray, np.ndarray, dict] : 
     
-    info = json.load(Path(split_json_path).read_text("encoding = utf-8"))
+    with Path(split_json_path).open(encoding="utf-8") as f:
+        info = json.load(f)
+
     n_rows = info["n_rows"]
     if expected_n_rows is not None and  expected_n_rows != n_rows:
         raise ValueError(
@@ -45,11 +47,17 @@ def load_kick_split(
             f"{split_json_path} ({n_rows})."
             )
 
-    test_index = np.asarray(info["test_idx"], dtype = np.int64)
-    if int(len(test_index)) != int(info["n_test"]): 
+    test_index = np.asarray(info["test_idx"], dtype=np.int64)
+    if test_index.ndim != 1:
+        raise ValueError("Test indices must be a one-dimensional array.")
+    if len(test_index) != int(info["n_test"]):
         raise ValueError(
             f"Number of test indices ({len(test_index)}) does not match with n_test ({info['n_test']})."
         )
+    if len(np.unique(test_index)) != len(test_index):
+        raise ValueError("Test indices contain duplicates.")
+    if np.any(test_index < 0) or np.any(test_index >= n_rows):
+        raise ValueError(f"Test indices must be within 0..{n_rows - 1}.")
 
     is_test =np.zeros(n_rows, dtype = bool)
     is_test[test_index] = True
@@ -103,6 +111,9 @@ class TabNetPreprocessor:
                 if cnt >= self.min_cat_freq
                 or (self.always_keep_missing_level and cat == self.missing_token)
             ]
+
+            if self.always_keep_missing_level and self.missing_token not in valid_cats:
+                valid_cats.append(self.missing_token)
         
             vocab = {cat: idx + 1 for idx, cat in enumerate(valid_cats)}
             self.cat_vocab[col] = vocab

@@ -49,8 +49,20 @@ def get_mlp_fit_params(
     weights = compute_sample_weight(class_weight="balanced", y=y)
     if not supports_mlp_sample_weight():
         warnings.warn(
-            "scikit-learn < 1.7 does not support sample_weight in MLPClassifier.fit(). "
-            "The model will run unweighted.",
+            "scikit-learn < 1.7 does not support sample_weight in "
+            "MLPClassifier.fit(). The model will run unweighted.",
             UserWarning,
         )
+        return {}
+
     return {f"{step_name}__sample_weight": weights}
+
+
+MODELS = {
+    "mlp": {
+        "make": build_mlp,
+        "dense": False,
+        "nan_ok": False,
+        "score": "proba",
+    }
+}
