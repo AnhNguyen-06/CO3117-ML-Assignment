@@ -16,7 +16,7 @@ def build_mlp (
         max_epoch: int = 200,
         early_stopping: bool = True,
         random_state: int = 42,
-        **kawrgs: Any,
+        **kwargs: Any,
 ) -> MLPClassifier:
     if isinstance(hidden_layer_size, list):
         hidden_layer_size = tuple(hidden_layer_size)
