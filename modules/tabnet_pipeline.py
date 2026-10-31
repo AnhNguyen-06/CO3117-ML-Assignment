@@ -51,7 +51,7 @@ def load_kick_split(
             f"Number of test indices ({len(test_index)}) does not match with n_test ({info['n_test']})."
         )
 
-    is_test =np.zeros(n_rows, dtpe = bool)
+    is_test =np.zeros(n_rows, dtype = bool)
     is_test[test_index] = True
     train_index = np.flatnonzero(~is_test).astype(np.int64)
 
