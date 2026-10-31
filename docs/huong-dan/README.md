@@ -124,7 +124,7 @@ Bảng này là hợp đồng: ai cũng viết code gọi hàm của người kh
 |---|---|---|---|
 | `data_download.py` (Tuấn Anh) | `fetch_dataset(name) -> Path`; `load_kick(path) -> (X, y)`; `holdout_split(y) -> (train_idx, test_idx)` | mọi người | đã merge 18/10 |
 | `config.py` (Tuấn Anh) | `load_config(path) -> dict`; `set_seed(seed)` | mọi người | CN 08/11 |
-| `experiment_runner.py` (Tuấn Anh) | `cv_evaluate(pipe, X, y, cv_cfg, fit_params=None) -> dict`; `expand_grid(batch, cfg)`; `build_pipeline(run_cfg)`; `run_batch(batch, cfg, X, y, run_by)`; `load_results(batch=None)` | mọi người | CN 08/11 |
+| `experiment_runner.py` (Tuấn Anh) | `cv_evaluate(pipe, X, y, cv_cfg, fit_params=None) -> dict`; `expand_grid(batch, cfg)`; `build_pipeline(run_cfg)`; `run_batch(batch, cfg, X, y, run_by, force=False)`; `load_results(batch=None)`. Phần đọc ghi CSV nằm ở `results_store.py`, phần mở rộng lưới ở `grid_expansion.py`; runner import lại nên cứ gọi qua `experiment_runner` | mọi người | CN 08/11 |
 | `scaling_reduction.py` (Tuấn Anh) | `make_scaler(spec)`; `make_pca(variance)` | runner | CN 08/11 |
 | `feature_io.py` (Tuấn Anh) | `save_dense`, `save_csr_h5`, `load_dense`, `load_csr_h5`, `write_manifest` | Tuấn Anh, Bảo | CN 15/11 |
 | `cleaning.py` (Thành) | `clean(X, zero_price_as_missing=True, drop_sparse=False) -> DataFrame`, không học gì từ dữ liệu | runner, TabNet | CN 08/11 (PR #1) |
@@ -139,9 +139,9 @@ Bảng này là hợp đồng: ai cũng viết code gọi hàm của người kh
 | `decision.py` (Bảo) | `oof_scores(pipe, X, y, cv_cfg, fit_params=None)`; `best_threshold(y, scores)` | mọi người ở E10 | CN 08/11 |
 | | `plot_thresholds()` | notebook | CN 22/11 |
 | `tabnet_pipeline.py` (Bảo) | `prepare_tabnet_data(...)`; `train_tabnet(...)`; `tabnet_outputs(...)` | notebook | CN 15/11 |
-| `models_linear.py` (Tuấn Anh), `models_tree.py` (Thành), `models_knn_nb.py` (Quang Anh), `models_mlp.py` (Bảo) | mỗi file một từ điển `MODELS = {tên: {"make": hàm tạo mô hình mặc định, "dense": có cần ma trận đặc, "nan_ok": có nhận NaN, "score": "proba" hoặc "decision"}}` | runner | CN 08/11 |
+| `models_linear.py` (Tuấn Anh), `models_tree.py` (Thành), `models_knn_nb.py` (Quang Anh), `models_mlp.py` (Bảo) | mỗi file một từ điển `MODELS = {tên: {"make": hàm tạo mô hình mặc định, "dense": có cần ma trận đặc, "nan_ok": có nhận NaN, "score": "proba" hoặc "decision"}}`; tuỳ chọn `"max_rows"` và `"fit_params"`: hàm `y -> dict` mà runner truyền vào `fit` ở mỗi fold, vd. `{"model__sample_weight": compute_sample_weight("balanced", y)}` cho MLP (runner cắt mảng theo dòng train của từng fold) | runner | CN 08/11 |
 
-Khe của runner và mặc định khi chủ module chưa merge (Tuấn Anh dựng ở `TA-3.2`). `defaults` v0 trong `kick.yaml` dùng đúng các mặc định này, nên ở mọi khe trừ khe làm sạch, số chạy bằng mặc định và số chạy bằng module thật ở cấu hình v0 là một. Khe làm sạch khác: mặc định không đổi giá MMR thiếu trá hình về NaN, nên cấu hình nào chạy khi `clean` chưa vào `main` thì chạy lại một lần sau đó:
+Khe của runner và mặc định khi chủ module chưa merge (Tuấn Anh dựng ở `TA-3.2`). `defaults` v0 trong `kick.yaml` dùng đúng các mặc định này, nên ở mọi khe trừ khe làm sạch, số chạy bằng mặc định và số chạy bằng module thật ở cấu hình v0 là một. Khe làm sạch khác: mặc định không đổi giá MMR thiếu trá hình về NaN, nên cấu hình nào chạy khi `clean` chưa vào `main` phải chạy lại sau đó. Runner tự làm việc này: dòng nào trong CSV có `notes` ghi `fallback: <khe>` mà khe ấy nay đã có module thật thì được chạy lại ở lần `run_batch` kế tiếp, không cần `force`; dòng cũ giữ nguyên trong CSV, `load_results()` lấy dòng mới nhất của mỗi `config_hash`. Commit CSV mới cùng PR đưa module vào:
 
 | Khe, theo thứ tự trong pipeline | Lấy từ | Mặc định khi chưa có |
 |---|---|---|
@@ -160,7 +160,7 @@ Quy ước đi kèm:
 - Hình: `reports/figures/<đợt>_<nội-dung>.png`, vẽ từ CSV bằng `plotting.py`.
 - Cấu hình: `configs/kick.yaml`. Tuấn Anh giữ `seed`, `split`, `cv`, danh sách cột nhiều mức và `defaults`; mỗi người chỉ sửa khối `grid.<đợt>` và `models.<mô hình>` của mình; Bảo sửa khối `tabnet`.
 - Tập test: chỉ số các dòng test nằm trong `configs/split_kick.json`, tách với seed 2026. Seed 42 không dùng cho việc này, vì lần chạy thử ngày 25/09 đã tách test bằng seed 42 và đã xem điểm trên tập ấy (kế hoạch §3.3). Không ai tự gọi `train_test_split` để tạo tập test.
-- ColumnTransformer chọn cột theo kiểu dữ liệu, không theo danh sách cố định, để cột mới của `FeatureBuilder` không bị bỏ và cột bị `clean` bỏ không làm vỡ pipeline. Sau ColumnTransformer, tên cột giữ tiền tố mặc định `num__`, `cat__`; E9 dựa vào tiền tố `cat__` để biết cột nào rời rạc.
+- ColumnTransformer chọn cột theo kiểu dữ liệu, không theo danh sách cố định, để cột mới của `FeatureBuilder` không bị bỏ và cột bị `clean` bỏ không làm vỡ pipeline. Sau ColumnTransformer, tên cột mang tiền tố của nhánh: `num__`, `cat__` (cột danh mục ít mức) và `cat_high__` (cột trong `high_cardinality_cols`). E9 coi cả `cat__` lẫn `cat_high__` là rời rạc: gọi `pipeline_slots.discrete_mask(tên_cột)` thay vì tự so tiền tố. Với encoder `target`, nhánh đó ra số thực; E9 chạy trên `defaults` v0 (one-hot ở cả hai nhánh) nên mặt nạ đúng.
 
 ## Quy trình E6 chung (W5, mỗi người cho mô hình của mình)
 

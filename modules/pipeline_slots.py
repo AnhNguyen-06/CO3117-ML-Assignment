@@ -8,58 +8,16 @@ value raises, because the fallback cannot honour it. Table of slots and fallback
 """
 from __future__ import annotations
 
-import importlib
-
 from sklearn.base import clone
 from sklearn.compose import ColumnTransformer, make_column_selector
-from sklearn.dummy import DummyClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
 
+from modules.model_registry import collect_models, model_entry, optional_attr
 from modules.scaling_reduction import make_pca, make_scaler
 
-MODEL_FILES = ("models_linear", "models_tree", "models_knn_nb", "models_mlp")
-BUILTIN_MODELS = {  # the E0 floor needs no owner
-    "dummy": {"make": lambda: DummyClassifier(strategy="most_frequent", random_state=42),
-              "dense": False, "nan_ok": True, "score": "proba"},
-}
-
-
-def optional_attr(module: str, attr: str):
-    """Return modules.<module>.<attr>, or None when the module file is not there yet.
-
-    Only a missing module counts as "not there": an import error raised inside an existing module surfaces.
-    """
-    name = f"modules.{module}"
-    try:
-        mod = importlib.import_module(name)
-    except ModuleNotFoundError as e:
-        if e.name != name:
-            raise
-        return None
-    if not hasattr(mod, attr):
-        raise AttributeError(f"{name} exists but has no {attr}; see the interface table in docs/huong-dan/README.md")
-    return getattr(mod, attr)
-
-
-def collect_models() -> dict:
-    """Merge MODELS from every models_*.py present; a name defined twice is an error."""
-    registry = dict(BUILTIN_MODELS)
-    for module in MODEL_FILES:
-        models = optional_attr(module, "MODELS") or {}
-        clash = set(models) & set(registry)
-        if clash:
-            raise ValueError(f"Model names {sorted(clash)} in modules/{module}.py are already defined elsewhere")
-        registry.update(models)
-    return registry
-
-
-def model_entry(name: str, registry: dict) -> dict:
-    if name not in registry:
-        raise ValueError(f"Model '{name}' is not in any MODELS (known: {sorted(registry)}); "
-                         "its models_*.py file may not be merged yet")
-    return registry[name]
+__all__ = ["DISCRETE_PREFIXES", "assemble", "collect_models", "discrete_mask", "model_entry", "optional_attr"]
 
 
 def _drop_wheeltypeid(X):
@@ -77,6 +35,17 @@ class CategoricalColumns:
     def __call__(self, X):
         cats = X.select_dtypes(include=["category", "object"]).columns
         return [c for c in cats if (c in self.high_cardinality_cols) == self.high]
+
+
+# Output names of the ColumnTransformer are "<branch>__<column>": num__, cat__ (low-cardinality categoricals) and
+# cat_high__ (high_cardinality_cols). E9 treats cat__ and cat_high__ columns as discrete; with encoder "target" a
+# branch outputs continuous means, so E9 on defaults v0 (one-hot in both branches) is where the mask is exact.
+DISCRETE_PREFIXES = ("cat__", "cat_high__")
+
+
+def discrete_mask(columns) -> list[bool]:
+    """True for each output column of the categorical branches (for mutual_info_classif's discrete_features)."""
+    return [str(c).startswith(DISCRETE_PREFIXES) for c in columns]
 
 
 def _slot(owner_fn, value, default, fallback, slot: str, fallbacks: list, needs: str):
@@ -100,50 +69,46 @@ def _encoder(name, run_cfg, dense, fallbacks, slot):
     return enc
 
 
-def assemble(run_cfg: dict, registry: dict | None = None) -> tuple[Pipeline, list[str]]:
-    """Return (pipeline, names of slots that used a fallback)."""
-    registry = collect_models() if registry is None else registry
-    entry = model_entry(run_cfg["model"], registry)
-    fallbacks: list[str] = []
-    no_impute = run_cfg["numeric_imputer"] == "none"
-    if no_impute and not entry.get("nan_ok", False):
-        raise ValueError(f"numeric_imputer: none leaves NaN, which model '{run_cfg['model']}' does not accept")
-    if no_impute and run_cfg["pca_variance"] is not None:
-        raise ValueError("PCA cannot take NaN: numeric_imputer: none cannot go with pca_variance")
-    selection = run_cfg["feature_selection"]
-    pandas_out = selection is not None and "mutual_info" in str(selection)  # E9 needs the cat__ column names
-    # Random Forest takes NaN only in a dense matrix; pair numeric_imputer: none with a compact encoder (ordinal_nan)
-    dense = entry.get("dense", False) or pandas_out or no_impute
-
+def _clean_step(run_cfg: dict, fallbacks: list[str]):
     clean = optional_attr("cleaning", "clean")
     if clean is not None:
-        clean_step = FunctionTransformer(clean, kw_args={"zero_price_as_missing": run_cfg["zero_price_as_missing"],
-                                                         "drop_sparse": run_cfg["drop_sparse"]})
-    elif run_cfg["drop_sparse"]:
+        return FunctionTransformer(clean, kw_args={"zero_price_as_missing": run_cfg["zero_price_as_missing"],
+                                                   "drop_sparse": run_cfg["drop_sparse"]})
+    if run_cfg["drop_sparse"]:
         raise ValueError("drop_sparse: true needs modules/cleaning.py, which is not on this branch")
-    else:
-        clean_step = FunctionTransformer(_drop_wheeltypeid)
-        fallbacks.append("clean")
+    fallbacks.append("clean")
+    return FunctionTransformer(_drop_wheeltypeid)
 
+
+def _feature_step(run_cfg: dict, fallbacks: list[str]):
     groups = run_cfg["engineered_features"]
+    if not groups:
+        return "passthrough"
     builder = optional_attr("feature_engineering", "FeatureBuilder")
-    features = _slot(builder and (lambda: builder(groups=list(groups))), list(groups), [], lambda: "passthrough",
-                     "engineered_features", fallbacks, "modules/feature_engineering.py") if groups else "passthrough"
+    return _slot(builder and (lambda: builder(groups=list(groups))), list(groups), [], lambda: "passthrough",
+                 "engineered_features", fallbacks, "modules/feature_engineering.py")
 
+
+def _imputers(run_cfg: dict, fallbacks: list[str]):
+    """(numeric imputer, categorical imputer); "passthrough" where the config asks for none."""
     make_num = optional_attr("missing", "make_numeric_imputer")
-    num_imputer = "passthrough" if no_impute else _slot(
+    num = "passthrough" if run_cfg["numeric_imputer"] == "none" else _slot(
         make_num and (lambda: make_num(run_cfg["numeric_imputer"], add_indicator=run_cfg["add_missing_indicator"])),
         (run_cfg["numeric_imputer"], run_cfg["add_missing_indicator"]), ("median", False),
         lambda: SimpleImputer(strategy="median"), "numeric_imputer", fallbacks, "modules/missing.py")
     make_cat = optional_attr("missing", "make_categorical_imputer")
     cat_name = run_cfg["categorical_missing"]
-    cat_imputer = "passthrough" if cat_name == "none" else _slot(
+    cat = "passthrough" if cat_name == "none" else _slot(
         make_cat and (lambda: make_cat(cat_name)), cat_name, "constant_missing",
         lambda: SimpleImputer(strategy="constant", fill_value="Missing"), "categorical_missing", fallbacks,
         "modules/missing.py")
+    return num, cat
 
+
+def _column_transformer(run_cfg: dict, dense: bool, fallbacks: list[str]) -> ColumnTransformer:
+    num_imputer, cat_imputer = _imputers(run_cfg, fallbacks)
     high = run_cfg["high_cardinality_cols"]
-    prep = ColumnTransformer(
+    return ColumnTransformer(
         [("num", Pipeline([("impute", num_imputer), ("scale", make_scaler(run_cfg["scaler"])),
                            ("pca", make_pca(run_cfg["pca_variance"]))]), make_column_selector(dtype_include="number")),
          ("cat", Pipeline([("impute", cat_imputer),
@@ -154,14 +119,36 @@ def assemble(run_cfg: dict, registry: dict | None = None) -> tuple[Pipeline, lis
                                                     "high_cardinality_encoder"))]),
           CategoricalColumns(high, high=True))],
         sparse_threshold=0 if dense else 0.3)
+
+
+def _check_nan_rules(run_cfg: dict, entry: dict) -> None:
+    if run_cfg["numeric_imputer"] != "none":
+        return
+    if not entry.get("nan_ok", False):
+        raise ValueError(f"numeric_imputer: none leaves NaN, which model '{run_cfg['model']}' does not accept")
+    if run_cfg["pca_variance"] is not None:
+        raise ValueError("PCA cannot take NaN: numeric_imputer: none cannot go with pca_variance")
+
+
+def assemble(run_cfg: dict, registry: dict | None = None) -> tuple[Pipeline, list[str]]:
+    """Return (pipeline, names of slots that used a fallback)."""
+    registry = collect_models() if registry is None else registry
+    entry = model_entry(run_cfg["model"], registry)
+    _check_nan_rules(run_cfg, entry)
+    fallbacks: list[str] = []
+    selection = run_cfg["feature_selection"]
+    pandas_out = selection is not None and "mutual_info" in str(selection)  # E9 reads column names: discrete_mask
+    # Random Forest takes NaN only in a dense matrix; pair numeric_imputer: none with a compact encoder (ordinal_nan)
+    dense = entry.get("dense", False) or pandas_out or run_cfg["numeric_imputer"] == "none"
+    clean_step = _clean_step(run_cfg, fallbacks)
+    features = _feature_step(run_cfg, fallbacks)
+    prep = _column_transformer(run_cfg, dense, fallbacks)
     if pandas_out:
         prep.set_output(transform="pandas")
-
     make_selector = optional_attr("feature_selection", "make_selector")
     select = "passthrough" if selection is None else _slot(
         make_selector and (lambda: make_selector(selection)), selection, None, None, "feature_selection", fallbacks,
         "modules/feature_selection.py")
-
     model = entry["make"]()
     if run_cfg["model_params"]:
         model.set_params(**run_cfg["model_params"])
