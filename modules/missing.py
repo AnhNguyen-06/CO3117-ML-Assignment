@@ -4,7 +4,7 @@ from sklearn.impute import KNNImputer, SimpleImputer
 from sklearn.experimental import enable_iterative_imputer
 from sklearn.impute import IterativeImputer
 
-def make_numeric_imputer(name: str = "mean", add_indicator: bool = False) -> BaseEstimator:
+def make_numeric_imputer(name: str = "mean", add_indicator: bool = False, random_state=42) -> BaseEstimator:
     if name == "mean":
         return SimpleImputer(strategy="mean", add_indicator=add_indicator)
     if name == "median":
@@ -14,7 +14,7 @@ def make_numeric_imputer(name: str = "mean", add_indicator: bool = False) -> Bas
     if name == "iterative":
         return IterativeImputer(
             max_iter=10,
-            random_state=42,
+            random_state=random_state,
             add_indicator=add_indicator,
         )
     raise ValueError(f"Unknown numeric imputer strategy: '{name}'")

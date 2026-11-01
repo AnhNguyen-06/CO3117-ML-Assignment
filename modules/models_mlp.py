@@ -64,5 +64,6 @@ MODELS = {
         "dense": False,
         "nan_ok": False,
         "score": "proba",
+        "fit_params": get_mlp_fit_params,
     }
 }
