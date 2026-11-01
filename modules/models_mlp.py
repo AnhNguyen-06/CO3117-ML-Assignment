@@ -66,4 +66,5 @@ MODELS = {
         "score": "proba",
         "fit_params": get_mlp_fit_params,
     }
+    
 }
