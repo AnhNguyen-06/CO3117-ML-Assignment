@@ -92,18 +92,23 @@ def mcnemar(y, pred_a, pred_b):
             "pvalue": float(pvalue)}
 
 
-def _continuous_scores(pipe, X):
-    """Return positive-class scores and their default threshold."""
-    if hasattr(pipe, "predict_proba"):
+def _continuous_scores(pipe, X, score=None):
+    """Use the requested MODELS score scale; None retains automatic detection."""
+    if score not in (None, "proba", "decision"):
+        raise ValueError("score must be None, proba or decision")
+    if score is None:
+        score = "proba" if hasattr(pipe, "predict_proba") else "decision"
+    method = "predict_proba" if score == "proba" else "decision_function"
+    if not hasattr(pipe, method):
+        raise TypeError(f"Classifier does not provide requested score method {method}")
+    if score == "proba":
         positive = np.flatnonzero(np.asarray(pipe.classes_) == 1)
         if len(positive) != 1:
             raise ValueError("Expected a classifier with positive class 1")
         return np.asarray(pipe.predict_proba(X))[:, positive[0]], "proba", 0.5
-    if hasattr(pipe, "decision_function"):
-        if not np.array_equal(pipe.classes_, [0, 1]):
-            raise ValueError("Binary decision scores require classes [0, 1]")
-        return np.asarray(pipe.decision_function(X)).ravel(), "decision", 0.0
-    raise TypeError("Classifier must provide predict_proba or decision_function")
+    if not np.array_equal(pipe.classes_, [0, 1]):
+        raise ValueError("Binary decision scores require classes [0, 1]")
+    return np.asarray(pipe.decision_function(X)).ravel(), "decision", 0.0
 
 
 def _feature_count(pipe, X):
@@ -113,17 +118,17 @@ def _feature_count(pipe, X):
     return int(pipe.n_features_in_)
 
 
-def _threshold_metrics(y, pred, scores, suffix, n_bootstraps, random_state):
+def _threshold_metrics(y, pred, scores, suffix, auc_ci, n_bootstraps, random_state):
     result = {f"{key}_{suffix}": value for key, value in test_scores(y, pred, scores).items()}
-    for metric in ("f1_macro", "roc_auc"):
-        ci = bootstrap_ci(y, pred, scores, metric, n_bootstraps=n_bootstraps,
-                          random_state=random_state)
+    f1_ci = bootstrap_ci(y, pred, metric="f1_macro", n_bootstraps=n_bootstraps,
+                         random_state=random_state)
+    for metric, ci in (("f1_macro", f1_ci), ("roc_auc", auc_ci)):
         result.update({f"{metric}_{suffix}_ci_{bound}": ci[bound] for bound in ("low", "high")})
     return result
 
 
 def final_eval(name, pipe, X_tr, y_tr, X_te, y_te, threshold, fit_params=None, *,
-               results_dir=None, n_bootstraps=1000, random_state=42):
+               score=None, results_dir=None, n_bootstraps=1000, random_state=42):
     """Fit on train, evaluate default/E10 thresholds, save two CSV snapshots.
 
     Returns one-row DataFrame. Metric suffixes: _default, _threshold; CI columns
@@ -131,7 +136,8 @@ def final_eval(name, pipe, X_tr, y_tr, X_te, y_te, threshold, fit_params=None, *
     pred_threshold. Indexed X_te preserves official row IDs; arrays use positions.
     Re-running replaces this model's snapshots, not experiment grid CSVs.
     fit_time_s measures fit; predict_time_s measures one score call. threshold=None
-    uses the default (e.g. Dummy). Extra keyword arguments support synthetic tests.
+    uses the default (e.g. Dummy). Pass score=MODELS[name]["score"] to use the
+    same scale as E10; None retains automatic detection for existing callers.
     """
     if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
         raise ValueError("name must contain only letters, digits, underscores or hyphens")
@@ -141,7 +147,7 @@ def final_eval(name, pipe, X_tr, y_tr, X_te, y_te, threshold, fit_params=None, *
     pipe.fit(X_tr, y_tr, **(fit_params or {}))
     fit_time = perf_counter() - start
     start = perf_counter()
-    scores, scale, default = _continuous_scores(pipe, X_te)
+    scores, scale, default = _continuous_scores(pipe, X_te, score)
     predict_time = perf_counter() - start
     threshold = default if threshold is None else float(threshold)
     if not np.isfinite(threshold):
@@ -151,8 +157,10 @@ def final_eval(name, pipe, X_tr, y_tr, X_te, y_te, threshold, fit_params=None, *
            "threshold": threshold, "n_train": len(y_tr), "n_test": len(y_te),
            "n_features": _feature_count(pipe, X_te), "fit_time_s": fit_time,
            "predict_time_s": predict_time}
+    auc_ci = bootstrap_ci(y_te, pred_default, scores, "roc_auc", n_bootstraps=n_bootstraps,
+                          random_state=random_state)
     for suffix, pred in (("default", pred_default), ("threshold", pred_threshold)):
-        row.update(_threshold_metrics(y_te, pred, scores, suffix, n_bootstraps, random_state))
+        row.update(_threshold_metrics(y_te, pred, scores, suffix, auc_ci, n_bootstraps, random_state))
     result = pd.DataFrame([row])
     root = RESULTS_DIR if results_dir is None else Path(results_dir)
     (root / "E6").mkdir(parents=True, exist_ok=True)

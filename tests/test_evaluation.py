@@ -61,11 +61,12 @@ def test_mcnemar_known_table():
     assert mcnemar(y, a, a)["pvalue"] == 1.0
 
 
-@pytest.mark.parametrize("estimator,default,scale", [
-    (LogisticRegression(random_state=42), 0.5, "proba"),
-    (LinearSVC(random_state=42), 0.0, "decision"),
+@pytest.mark.parametrize("estimator,default,scale,requested", [
+    (LogisticRegression(random_state=42), 0.5, "proba", None),
+    (LinearSVC(random_state=42), 0.0, "decision", None),
+    (LogisticRegression(random_state=42), 0.0, "decision", "decision"),
 ])
-def test_final_eval_files_thresholds_and_fit_params(tmp_path, estimator, default, scale):
+def test_final_eval_files_thresholds_and_fit_params(tmp_path, estimator, default, scale, requested):
     X, y = make_classification(n_samples=180, n_features=6, random_state=8)
     X = pd.DataFrame(X, index=np.arange(1000, 1180))
     pipe = make_pipeline(StandardScaler(), estimator)
@@ -73,7 +74,7 @@ def test_final_eval_files_thresholds_and_fit_params(tmp_path, estimator, default
     weights = np.linspace(0.5, 2, 120)
     result = final_eval("synthetic", pipe, X.iloc[:120], y[:120], X.iloc[120:], y[120:],
                         0.25, {f"{step}__sample_weight": weights},
-                        results_dir=tmp_path, n_bootstraps=40)
+                        score=requested, results_dir=tmp_path, n_bootstraps=40)
     stored = pd.read_csv(tmp_path / "E6/synthetic.csv")
     pred = pd.read_csv(tmp_path / "preds/synthetic.csv")
     pd.testing.assert_frame_equal(result, stored, check_dtype=False)
@@ -105,3 +106,28 @@ def test_final_eval_default_threshold_for_dummy(tmp_path):
                         None, results_dir=tmp_path, n_bootstraps=20)
     assert result.loc[0, "threshold"] == 0.5
     assert result.loc[0, "f1_macro_default"] == result.loc[0, "f1_macro_threshold"]
+
+
+def test_final_eval_bootstraps_auc_once(tmp_path, monkeypatch):
+    from modules import evaluation
+    calls, original = [], evaluation.bootstrap_ci
+
+    def recorded(*args, **kwargs):
+        calls.append(kwargs.get("metric", args[3] if len(args) > 3 else "f1_macro"))
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(evaluation, "bootstrap_ci", recorded)
+    X, y = make_classification(n_samples=100, n_features=4, random_state=42)
+    result = final_eval("lr", LogisticRegression(), X[:60], y[:60], X[60:], y[60:],
+                        0.3, results_dir=tmp_path, n_bootstraps=20)
+    assert calls.count("roc_auc") == 1 and calls.count("f1_macro") == 2
+    for bound in ("low", "high"):
+        assert result.loc[0, f"roc_auc_default_ci_{bound}"] == result.loc[0, f"roc_auc_threshold_ci_{bound}"]
+
+
+def test_explicit_score_does_not_silently_fall_back(tmp_path):
+    from sklearn.dummy import DummyClassifier
+    X, y = np.arange(40).reshape(20, 2), np.tile([0, 1], 10)
+    with pytest.raises(TypeError, match="requested score method decision_function"):
+        final_eval("dummy", DummyClassifier(), X[:10], y[:10], X[10:], y[10:],
+                   None, score="decision", results_dir=tmp_path, n_bootstraps=20)
