@@ -2,7 +2,7 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
@@ -24,6 +24,19 @@ class TabnetDataBundle:
     cat_dims: List[int]
     cat_emb_dim: List[int]
     cat_vocab: Dict[str, Dict[str, int]]
+
+
+@dataclass
+class TabNetTrainingResult:
+    model: Any
+    epoch_seconds: List[float]
+    total_seconds: float
+
+    @property
+    def mean_epoch_seconds(self) -> float:
+        if not self.epoch_seconds:
+            return 0.0
+        return sum(self.epoch_seconds) / len(self.epoch_seconds)
 
 
 def _clean_str_series(series: pd.Series, missing_token: str) -> pd.Series:
@@ -231,6 +244,75 @@ def prepare_tabnet_data(
         cat_vocab=prep.cat_vocab,
     )
 
+
+def train_tabnet(
+    bundle: TabnetDataBundle,
+    max_epochs: int = 60,
+    patience: int = 10,
+    seed: int = 42,
+) -> TabNetTrainingResult:
+    
+    import time
+
+    import torch
+    from pytorch_tabnet.callbacks import Callback
+    from pytorch_tabnet.tab_model import TabNetClassifier
+
+    class EpochTimer(Callback):
+        def __init__(self) -> None:
+            super().__init__()
+            self.epoch_seconds: List[float] = []
+            self._epoch_started_at: Optional[float] = None
+
+        def on_epoch_begin(self, epoch: int, logs: Optional[dict] = None) -> None:
+            self._epoch_started_at = time.perf_counter()
+
+        def on_epoch_end(self, epoch: int, logs: Optional[dict] = None) -> None:
+            if self._epoch_started_at is not None:
+                self.epoch_seconds.append(time.perf_counter() - self._epoch_started_at)
+
+    timer = EpochTimer()
+    model = TabNetClassifier(
+        n_d=16,
+        n_a=16,
+        n_steps=4,
+        gamma=1.5,
+        lambda_sparse=1e-4,
+        optimizer_fn=torch.optim.Adam,
+        optimizer_params={"lr": 0.02},
+        scheduler_fn=torch.optim.lr_scheduler.StepLR,
+        scheduler_params={"step_size": 10, "gamma": 0.9},
+        cat_idxs=bundle.cat_idxs,
+        cat_dims=bundle.cat_dims,
+        cat_emb_dim=bundle.cat_emb_dim,
+        seed=seed,
+        device_name="cpu",
+    )
+
+    start = time.perf_counter()
+    model.fit(
+        X_train=bundle.X_train,
+        y_train=bundle.y_train,
+        eval_set=[(bundle.X_val, bundle.y_val)],
+        eval_name=["valid"],
+        eval_metric=["auc"],
+        max_epochs=max_epochs,
+        patience=patience,
+        batch_size=1024,
+        virtual_batch_size=128,
+        weights=1,
+        callbacks=[timer],
+    )
+    total_seconds = time.perf_counter() - start
+
+    if not timer.epoch_seconds:
+        raise RuntimeError("TabNet fit finished without recording any epoch timings.")
+
+    return TabNetTrainingResult(
+        model=model,
+        epoch_seconds=timer.epoch_seconds,
+        total_seconds=total_seconds,
+    )
 
 
 
