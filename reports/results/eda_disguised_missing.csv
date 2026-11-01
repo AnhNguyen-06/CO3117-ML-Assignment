@@ -1,0 +1,9 @@
+column,kind,n_rows
+MMRAcquisitionAuctionAveragePrice,price <= 1,828
+MMRAcquisitionAuctionCleanPrice,price <= 1,828
+MMRAcquisitionRetailAveragePrice,price <= 1,828
+MMRAcquisitonRetailCleanPrice,price <= 1,828
+MMRCurrentAuctionAveragePrice,price <= 1,504
+MMRCurrentAuctionCleanPrice,price <= 1,504
+MMRCurrentRetailAveragePrice,price <= 1,504
+MMRCurrentRetailCleanPrice,price <= 1,504

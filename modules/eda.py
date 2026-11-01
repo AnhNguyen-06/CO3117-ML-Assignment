@@ -36,18 +36,6 @@ COLUMN_INFO = {
     "VNST": ("categorical", "State where the car was purchased"),
     "VehBCost": ("numeric", "Acquisition cost paid for the vehicle at time of purchase"),
     "IsOnlineSale": ("categorical", "Whether the vehicle was originally purchased online"),
-    "MMRAcquisitonRetailCleanPrice": ("numeric", "Retail price, above-average condition, at time of purchase"),
-    "MMRCurrentAuctionAveragePrice": ("numeric", "Auction price, average condition, as of current day"),
-    "MMRCurrentAuctionCleanPrice": ("numeric", "Auction price, above-average condition, as of current day"),
-    "MMRCurrentRetailAveragePrice": ("numeric", "Retail price, average condition, as of current day"),
-    "MMRCurrentRetailCleanPrice": ("numeric", "Retail price, above-average condition, as of current day"),
-    "PRIMEUNIT": ("categorical", "Whether the vehicle would have a higher demand than a standard purchase"),
-    "AUCGUART": ("ordinal", "Guarantee level given by the auction (green = guaranteed, red = sold as is)"),
-    "BYRNO": ("id", "Unique number of the buyer that purchased the vehicle"),
-    "VNZIP1": ("categorical", "Zip code where the car was purchased"),
-    "VNST": ("categorical", "State where the car was purchased"),
-    "VehBCost": ("numeric", "Acquisition cost paid for the vehicle at time of purchase"),
-    "IsOnlineSale": ("categorical", "Whether the vehicle was originally purchased online"),
     "WarrantyCost": ("numeric", "Warranty price (36 months, 36K miles)"),
 }
 
@@ -85,7 +73,7 @@ def disguised_missing(X: pd.DataFrame) -> pd.DataFrame:
     for col in X.columns:
         s = X[col].dropna()
         if col.startswith("MMR"):
-            rows.append((col, "price = 0", int((s == 0).sum())))
+            rows.append((col, "price <= 1", int((s <= 1).sum())))
         elif s.dtype == object or isinstance(s.dtype, pd.CategoricalDtype):
             tokens = s.astype(str).str.strip().str.lower()
             for token, n in tokens[tokens.isin(MISSING_TOKENS)].value_counts().items():
@@ -123,7 +111,7 @@ def kick_rate_by_missing(X: pd.DataFrame, y: pd.Series) -> pd.DataFrame:
 
 
 def plot_kick_rate_by_missing(table: pd.DataFrame, overall_pct: float, min_missing: int = 30):
-    """Bars from kick_rate_by_missing; columns wiaN are left out as too noisy."""
+    """Bars from kick_rate_by_missing; columns with fewer than min_missing NaN are left out as too noisy."""
     t = table[table["n_missing"] >= min_missing]
     x, w = np.arange(len(t)), 0.4
     fig, ax = plt.subplots(figsize=(8, 4.5))
