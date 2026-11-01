@@ -48,7 +48,7 @@ Nếu trễ thêm, hoặc hạn trên LMS sớm hơn 28/11, cắt theo thứ t�
 | Việc | Tình trạng |
 |---|---|
 | Hạn nộp chính thức | Đề §8 chỉ ghi "Specific submission deadlines are posted on the course LMS". Lịch dưới đây giả định hạn là T2 30/11 và tự đặt hạn nộp thật là **T7 28/11**. Thành xem trang môn trên LMS (`TH-3.7`) rồi điền dòng dưới |
-| Hạn trên LMS | … (ai xem, ngày xem) |
+| Hạn trên LMS | Chưa đăng (Thành kiểm tra trang môn LMS ngày 01/11/2026; nhóm giữ hạn tự đặt T7 28/11 và tiếp tục theo dõi) |
 | Nơi nộp | thư mục Google Drive thầy tạo và chia sẻ (đề §8); chưa có link, Thành theo dõi (`TH-5.3`) |
 
 ## Lịch tuần

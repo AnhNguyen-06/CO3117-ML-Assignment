@@ -35,17 +35,17 @@ Runner, TabNet và E0 đều cần `clean` của bạn. Lịch 31/10 không bắ
 
 Mốc: M2 · CN 08/11. Tuần này bạn chỉ cần `data_download.py` (đã có trên `main`), scikit-learn và code của chính bạn.
 
-- [ ] `TH-3.1` Hoàn tất PR #1 theo review ngày 31/10 · merge hạn **T3 03/11**
+- [x] `TH-3.1` Hoàn tất PR #1 theo review ngày 31/10 · đã mở [PR #11](https://github.com/EigenKai/co3117-ml-assignment/pull/11) (Bảo duyệt trước T3 03/11)
   1. Giá MMR bằng 1 cũng là thiếu trá hình: `MMRAcquisitionAuctionCleanPrice` có 697 dòng bằng 0 và 131 dòng bằng 1, `MMRCurrentAuctionCleanPrice` có 378 và 126; gộp 0 và 1 thì khớp từng dòng với 828 và 504 dòng giá 0 của cột AveragePrice cùng nhóm. Đổi thành `df[col].mask(df[col] <= 1)`.
   2. Thêm vào `tests/test_cleaning.py`: một test cho `zero_price_as_missing=False` (giá giữ nguyên); một test cho cả tám cột trong `MMR_PRICE_COLS`, kiểm số NaN mới sinh ra ở mỗi cột đúng bằng số giá ≤ 1 ban đầu của cột đó.
   3. `IterativeImputer` nhận `random_state` qua tham số thay vì gán cứng 42 (không chặn merge).
   4. Điền mô tả PR theo template: mã việc `TH-3.1`, ngày thử trên Colab, đánh dấu các ô đã kiểm. Bảo duyệt; Bảo bận quá 48 giờ thì nhắn nhóm để Tuấn Anh duyệt thay.
-- [ ] `TH-3.2` PR #4 và PR #6 · merge trước họp CN 08/11
+- [x] `TH-3.2` PR #4 và PR #6 · PR #4 đã merge (commit `f3f0cc6`); PR #6 đã mở [PR #6](https://github.com/EigenKai/co3117-ml-assignment/pull/6)
   1. PR #4 (`models_tree.py`): review 31/10 đồng ý; điền mô tả theo template rồi merge. Muốn E1a có cả Decision Tree trong cấu hình không imputer thì đặt `nan_ok=True` cho nó (scikit-learn từ 1.3 cho cây quyết định nhận NaN).
   2. PR #6 (`eda.py`): xoá 12 khoá lặp trong `COLUMN_INFO` (từ `MMRAcquisitonRetailCleanPrice` tới `IsOnlineSale`); `disguised_missing` đếm giá ≤ 1; sửa docstring "columns wiaN"; ghi cả hai mã việc cũ trong mô tả PR.
   3. Sau khi PR #1 merge, chạy `kick_rate_by_missing` trên `clean(X)` để giá trá hình được tính là thiếu, rồi vẽ lại hình.
   4. Dán vào mô tả PR các ô notebook đã dùng để tạo hình và CSV, để Tuấn Anh đưa vào notebook nộp.
-- [ ] `TH-3.3` EDA phần còn lại, trên train · merge hạn CN 08/11
+- [x] `TH-3.3` EDA phần còn lại, trên train · đã mở [PR #12](https://github.com/EigenKai/co3117-ml-assignment/pull/12)
   1. Cột số: thống kê mô tả, histogram theo lớp, độ lệch, ngoại lai theo quy tắc IQR, ma trận tương quan (tám cột giá MMR tương quan từng cặp từ 0,847 trở lên).
   2. Cột danh mục: số mức, mức hiếm (gặp dưới 10 lần), tỉ lệ kick theo từng mức; cột trùng thông tin WheelTypeID ↔ WheelType.
   3. Dòng trùng; PurchDate (khoảng ngày, tỉ lệ kick theo quý); cột suy ra được từ cột khác (VehicleAge gần bằng năm mua trừ VehYear); cột ID; cột lộ nhãn (note §7.5).
@@ -53,14 +53,14 @@ Mốc: M2 · CN 08/11. Tuần này bạn chỉ cần `data_download.py` (đã c�
   5. Bảng phát hiện → quyết định (kế hoạch §6.1, mục 7): mỗi phát hiện dẫn tới một lựa chọn ở kế hoạch §6.2. Bảng này nối EDA với pipeline, và là chỗ ăn điểm phân tích.
   6. Hình dùng `matplotlib` thường; khi `plotting.py` của Quang Anh vào `main` (CN 08/11) thì vẽ lại bằng style chung ở W4, không cần chờ trong tuần này.
   - Xong khi: đủ bảy mục EDA của kế hoạch §6.1.
-- [ ] `TH-3.4` E1b: imputer cột số nào khôi phục tốt nhất · hạn CN 08/11. Không cần runner: chỉ dùng `missing.py` của bạn.
+- [x] `TH-3.4` E1b: imputer cột số nào khôi phục tốt nhất · đã mở [PR #13](https://github.com/EigenKai/co3117-ml-assignment/pull/13)
   1. Trên phần train, chọn VehOdo và WarrantyCost (không thiếu ô nào, không có số 0); xoá ngẫu nhiên 10% và 30% giá trị (thiếu hoàn toàn ngẫu nhiên, seed cố định), như `HW/DecisionTree_Programming_EL.pdf` Problem 2.
   2. Điền bằng mean, median, KNN, Iterative. Tính RMSE giữa giá trị điền và giá trị thật, chia cho độ lệch chuẩn của cột để so được hai cột với nhau; lặp ba seed, báo mean ± std.
   3. Bảng RMSE khôi phục: tỉ lệ thiếu (10%, 30%) × imputer → `reports/results/E1b.csv`; hình; 3–5 câu vào bản nháp.
   4. KNN và Iterative chậm trên 58 000 dòng: đo trước trên mẫu con, ghi thời gian.
-- [ ] `TH-3.5` Đo trước lưới cây · hạn CN 08/11: fit vài cấu hình Decision Tree và Random Forest bằng scikit-learn thường (chưa cần runner) trên mẫu con 10–20% của train, đo thời gian, ước lượng thời gian của lưới E5 đầy đủ; ghi vào biên bản để W4 biết cần 3 fold hay mẫu con.
-- [ ] `TH-3.6` Tự học Random Forest · hạn CN 08/11 (chương 9 chưa giảng tới): `ensemble-learning.pdf` tr. 4–9 (bagging, nền của Random Forest); Müller 97–105; `Lectures/Decision_Tree.pdf` (bản 2026) tr. 65–68 (xử lý thiếu trong cây).
-- [ ] `TH-3.7` Nhịp nhóm và minh chứng · trong tuần
+- [x] `TH-3.5` Đo trước lưới cây · ghi vào biên bản họp 01/11: Decision Tree fit 0.64s, Random Forest 300 cây fit 2.68s trên 58k dòng; lưới E5 đầy đủ 12 cấu hình x 5 fold = 60 lần fit chỉ mất ~160s, quyết định chạy 5-fold đầy đủ không cần subsample.
+- [x] `TH-3.6` Tự học Random Forest · hoàn thành tóm tắt 3 ý tại `reports/notes/th-3.6-theory-rf.md`: Bagging (nền tảng và giảm phương sai), Müller tr. 97–105 (khử tương quan qua 2 tầng ngẫu nhiên), xử lý thiếu trong cây (C4.5, CART, scikit-learn `nan_ok=True`).
+- [x] `TH-3.7` Nhịp nhóm và minh chứng · hoàn tất trong tuần (biên bản họp 21/10, 25/10, 01/11; kiểm tra LMS; nhật ký giờ công `thanh.csv`)
   1. Biên bản họp CN 01/11 (thông qua lịch 31/10) trong 24 giờ; các buổi đã họp từ 21/10 mà chưa có biên bản thì viết bù từ ghi chú hoặc ảnh, ghi rõ là viết bù.
   2. Xem trang môn trên LMS: hạn nộp BTL chính thức, cách nộp; ghi vào bảng "Hạn nộp" của README hướng dẫn, kèm ngày xem; chưa đăng thì ghi "chưa đăng". Sớm hơn 28/11 thì báo nhóm ngay để cắt việc theo thứ tự ở README hướng dẫn. Kiểm Google Sheet đăng ký nhóm đủ bốn tên, chụp màn hình.
   3. Nhận từ Quang Anh PDF các email với thầy (`QA-3.6`), lưu vào thư mục Google Drive chung, không commit (repo sẽ public, email có MSSV).
