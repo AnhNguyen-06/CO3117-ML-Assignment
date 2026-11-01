@@ -8,6 +8,6 @@ def make_random_forest():
     return RandomForestClassifier(n_estimators=300, n_jobs=-1, random_state=42)
 
 MODELS = {
-    "decision_tree": {"make": make_decision_tree, "dense": False, "nan_ok": False, "score": "proba"},
+    "decision_tree": {"make": make_decision_tree, "dense": False, "nan_ok": True, "score": "proba"},
     "random_forest": {"make": make_random_forest, "dense": False, "nan_ok": True, "score": "proba"},
 }
