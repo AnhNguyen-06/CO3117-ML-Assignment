@@ -1,11 +1,11 @@
 """Expand a batch from configs/kick.yaml, cross-validate each config, append one CSV row per config.
 
     cfg = load_config("configs/kick.yaml")
-    run_batch("E3", cfg, X_train, y_train, run_by="Tuấn Anh")   # -> reports/results/E3.csv
+    run_batch("E3", cfg, X_train, y_train, run_by="Bảo")   # -> reports/results/E3.csv
     load_results("E3")
 
 Pass the training rows only (holdout_split); the test set is touched once, in E6. Batches E5-<model> and
-E5final-<model> write one file per model so that four branches never append to the same CSV.
+E5final-<model> write one file per model so that branches never append to the same CSV.
 A config already in its CSV is skipped, unless force=True or its last row used a fallback for a slot whose module
 is now on the branch (then it runs again and the new row supersedes the old one; see results_store.needs_run).
 """

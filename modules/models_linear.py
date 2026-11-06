@@ -1,4 +1,4 @@
-"""Logistic Regression and SVMs for the runner (Tuấn Anh).
+"""Logistic Regression and SVMs for the runner (Thành; written by Tuấn Anh before 06/11).
 
 MODELS follows the contract in docs/huong-dan/README.md: "make" builds the default estimator, "dense" says whether
 it needs a dense matrix, "nan_ok" whether it accepts NaN, "score" which continuous output AUC/AP use.

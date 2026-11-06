@@ -1,5 +1,5 @@
 # Pipeline config for Task 1 (Kick). Owners: see docs/huong-dan/README.md, "Quy ước".
-# Tuấn Anh keeps seed, split, cv, high_cardinality_cols and defaults; each member edits only grid.<batch> and
+# Quang Anh keeps seed, split, cv, high_cardinality_cols and defaults; each member edits only grid.<batch> and
 # models.<model> blocks of their own; Bảo edits the tabnet block.
 seed: 42                      # CV folds and models
 dataset: kick
@@ -18,8 +18,8 @@ defaults:
   engineered_features: []           # FeatureBuilder groups: price_ratios, group_stats, usage (Quang Anh)
   numeric_imputer: median           # mean | median | knn | iterative | none (Thành)
   add_missing_indicator: false      # (Thành)
-  scaler: standard                  # none | standard | {minmax: [a, b]} (Tuấn Anh)
-  pca_variance: null                # null | 0 < v < 1, on the numeric block (Tuấn Anh)
+  scaler: standard                  # none | standard | {minmax: [a, b]} (Bảo)
+  pca_variance: null                # null | 0 < v < 1, on the numeric block (Bảo)
   categorical_missing: constant_missing   # constant_missing | most_frequent | none (Thành)
   encoder: onehot_min_frequency           # low-cardinality columns (Quang Anh)
   high_cardinality_encoder: onehot_min_frequency   # high_cardinality_cols (Quang Anh)
