@@ -105,7 +105,8 @@ def train_tabnet(
     )
     fit_time_s = perf_counter() - started
 
-    valid_auc = model.history.get("valid_auc", [])
+    # pytorch-tabnet exposes History (subscriptable), not a plain dict.
+    valid_auc = model.history["valid_auc"]
     if not valid_auc:
         raise RuntimeError("TabNet did not record validation AUC in model.history.")
 
