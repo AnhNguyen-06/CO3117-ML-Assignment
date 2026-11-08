@@ -59,3 +59,21 @@ def test_clean_mmr_price_cols_handles_le_one():
         initial_le_one = (df[col] <= 1.0).sum()
         new_nans = df_clean[col].isna().sum() - df[col].isna().sum()
         assert new_nans == initial_le_one
+
+
+def test_run_e1b_benchmark():
+    from modules.missing import run_e1b_benchmark
+    data = {
+        "VehYear": [2005.0] * 30,
+        "VehicleAge": [4.0] * 30,
+        "VehOdo": [float(i * 1000) for i in range(30)],
+        "VehBCost": [float(i * 500) for i in range(30)],
+        "WarrantyCost": [float(i * 100) for i in range(30)],
+    }
+    df = pd.DataFrame(data)
+    res = run_e1b_benchmark(df, n_sample=30, seeds=(42,), drop_rates=(0.2,), imputers=("mean",))
+    assert not res.empty
+    assert "nrmse_avg_mean" in res.columns
+    assert "drop_rate" in res.columns
+    assert res.iloc[0]["drop_rate"] == "20%"
+
