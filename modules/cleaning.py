@@ -24,11 +24,7 @@ def clean(X: pd.DataFrame, zero_price_as_missing: bool = True, drop_sparse: bool
     if zero_price_as_missing:
         for col in MMR_PRICE_COLS:
             if col in df.columns:
-<<<<<<< HEAD
-                df[col] = df[col].replace(0.0, np.nan)
-=======
                 df[col] = df[col].mask(df[col] <= 1.0)
->>>>>>> origin/main
     
     if drop_sparse:
         cols_to_drop = [c for c in SPARSE_COLS if c in df.columns]

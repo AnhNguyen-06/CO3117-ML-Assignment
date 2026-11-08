@@ -1,12 +1,3 @@
-<<<<<<< HEAD
-from typing import Any
-from sklearn.base import BaseEstimator
-from sklearn.impute import KNNImputer, SimpleImputer
-from sklearn.experimental import enable_iterative_imputer
-from sklearn.impute import IterativeImputer
-
-def make_numeric_imputer(name: str = "mean", add_indicator: bool = False) -> BaseEstimator:
-=======
 import time
 from pathlib import Path
 from typing import Sequence
@@ -19,7 +10,6 @@ from sklearn.impute import IterativeImputer, KNNImputer, SimpleImputer
 
 
 def make_numeric_imputer(name: str = "mean", add_indicator: bool = False, random_state: int = 42) -> BaseEstimator:
->>>>>>> origin/main
     if name == "mean":
         return SimpleImputer(strategy="mean", add_indicator=add_indicator)
     if name == "median":
@@ -29,27 +19,16 @@ def make_numeric_imputer(name: str = "mean", add_indicator: bool = False, random
     if name == "iterative":
         return IterativeImputer(
             max_iter=10,
-<<<<<<< HEAD
-            random_state=42,
-=======
             random_state=random_state,
->>>>>>> origin/main
             add_indicator=add_indicator,
         )
     raise ValueError(f"Unknown numeric imputer strategy: '{name}'")
 
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/main
 def make_categorical_imputer(name: str = "constant_missing") -> BaseEstimator:
     if name == "constant_missing":
         return SimpleImputer(strategy="constant", fill_value="Missing")
     if name == "most_frequent":
         return SimpleImputer(strategy="most_frequent")
-<<<<<<< HEAD
-    raise ValueError(f"Unknown categorical imputer strategy: '{name}'")
-=======
     raise ValueError(f"Unknown categorical imputer strategy: '{name}'")
 
 
@@ -159,4 +138,3 @@ def plot_e1b_recovery(
     out_p.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_p, dpi=300, bbox_inches="tight")
     return fig, ax
->>>>>>> origin/main
