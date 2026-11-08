@@ -148,4 +148,8 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - Run all huấn luyện lại TabNet, và số có thể lệch nếu Colab đổi phiên bản torch; notebook in kèm số của báo cáo và mức lệch cho phép (kế hoạch §5.2).
 - Gọi MLP là pipeline deep learning trong báo cáo, trong khi thầy đã xếp nó vào pipeline truyền thống.
 - Đặt scaler sau ColumnTransformer: `MinMaxScaler` từ chối ma trận thưa; runner đã đặt scaler trong nhánh số, đừng dời nó.
+<<<<<<< HEAD
 - Lưu file đặc trưng bằng pipeline fit trên cả train lẫn test: rò rỉ.
+=======
+- Lưu file đặc trưng bằng pipeline fit trên cả train lẫn test: rò rỉ.
+>>>>>>> origin/main
