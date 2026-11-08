@@ -1,0 +1,14 @@
+column,mean,std,median,iqr,skew,n_outliers,outlier_pct
+VehYear,2005.34,1.73,2005.0,3.0,-0.34,0,0.0
+VehicleAge,4.18,1.71,4.0,2.0,0.4,524,0.9
+VehOdo,71489.21,14577.97,73320.0,20598.75,-0.45,265,0.45
+MMRAcquisitionAuctionAveragePrice,6196.35,2380.54,6142.0,3438.0,0.6,433,0.75
+MMRAcquisitionAuctionCleanPrice,7455.52,2614.18,7355.0,3557.0,0.67,686,1.19
+MMRAcquisitionRetailAveragePrice,8588.07,3038.53,8481.0,4309.0,0.37,264,0.46
+MMRAcquisitonRetailCleanPrice,9957.94,3234.66,9834.0,4565.0,0.41,343,0.59
+MMRCurrentAuctionAveragePrice,6172.07,2381.79,6083.0,3433.0,0.6,461,0.8
+MMRCurrentAuctionCleanPrice,7439.65,2616.59,7337.0,3556.0,0.65,679,1.18
+MMRCurrentRetailAveragePrice,8830.6,3010.36,8756.0,4338.0,0.31,237,0.41
+MMRCurrentRetailCleanPrice,10209.97,3207.69,10127.0,4483.0,0.35,344,0.6
+VehBCost,6729.07,1760.47,6705.0,2470.0,0.63,136,0.23
+WarrantyCost,1276.71,598.75,1169.0,786.0,2.06,666,1.14

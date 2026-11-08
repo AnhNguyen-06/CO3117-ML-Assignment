@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from modules.cleaning import MMR_PRICE_COLS
 
 MISSING_TOKENS = {"?", "unknown", "null", "none", "na", "n/a", ""}
 
@@ -53,12 +54,10 @@ def data_dictionary(X: pd.DataFrame) -> pd.DataFrame:
         "leak_suspect": [col in LEAK_SUSPECTS for col in X.columns],
     })
 
-
 def missing_table(X: pd.DataFrame) -> pd.DataFrame:
     counts = X.isna().sum()
     counts = counts[counts > 0].sort_values(ascending=False)
     return pd.DataFrame({"n_missing": counts, "missing_pct": (counts / len(X) * 100).round(2)})
-
 
 def co_missing_patterns(X: pd.DataFrame, top: int = 10) -> pd.DataFrame:
     na = X.loc[:, X.isna().any()].isna()
@@ -66,7 +65,6 @@ def co_missing_patterns(X: pd.DataFrame, top: int = 10) -> pd.DataFrame:
     patterns = na.apply(lambda row: ", ".join(row.index[row]), axis=1)
     counts = patterns.value_counts().head(top)
     return counts.rename_axis("missing_columns").reset_index(name="n_rows")
-
 
 def disguised_missing(X: pd.DataFrame) -> pd.DataFrame:
     rows = []
@@ -80,7 +78,6 @@ def disguised_missing(X: pd.DataFrame) -> pd.DataFrame:
                 rows.append((col, f"token '{token}'", int(n)))
     out = pd.DataFrame(rows, columns=["column", "kind", "n_rows"])
     return out[out["n_rows"] > 0].reset_index(drop=True)
-
 
 def plot_missing_heatmap(X: pd.DataFrame, n: int = 3000, seed: int = 2026):
     cols = X.columns[X.isna().any()]
@@ -99,7 +96,6 @@ def label_distribution(y: pd.Series) -> pd.DataFrame:
     counts = y.value_counts().sort_index()
     return pd.DataFrame({"n_rows": counts, "pct": (counts / len(y) * 100).round(2)})
 
-
 def kick_rate_by_missing(X: pd.DataFrame, y: pd.Series) -> pd.DataFrame:
     """For each column with NaN: % kick among rows where it is missing, and among rows where it is present."""
     rows = []
@@ -108,7 +104,6 @@ def kick_rate_by_missing(X: pd.DataFrame, y: pd.Series) -> pd.DataFrame:
         rows.append((col, int(missing.sum()), y[missing].mean() * 100, y[~missing].mean() * 100))
     out = pd.DataFrame(rows, columns=["column", "n_missing", "kick_pct_missing", "kick_pct_present"]).round(2)
     return out.sort_values("n_missing", ascending=False).reset_index(drop=True)
-
 
 def plot_kick_rate_by_missing(table: pd.DataFrame, overall_pct: float, min_missing: int = 30):
     """Bars from kick_rate_by_missing; columns with fewer than min_missing NaN are left out as too noisy."""
@@ -125,3 +120,69 @@ def plot_kick_rate_by_missing(table: pd.DataFrame, overall_pct: float, min_missi
     ax.legend()
     fig.tight_layout()
     return fig
+
+def numeric_summary(X: pd.DataFrame) -> pd.DataFrame:
+    num_cols = [c for c, (kind, _) in COLUMN_INFO.items() if kind == "numeric" and c in X.columns]
+    rows = []
+    for col in num_cols:
+        s = X[col].dropna()
+        q1 = s.quantile(0.25)
+        q3 = s.quantile(0.75)
+        iqr = q3 - q1
+        outliers = int(((s < q1 - 1.5 * iqr) | (s > q3 + 1.5 * iqr)).sum())
+        rows.append({
+            "column": col, "mean": round(float(s.mean()), 2), "std": round(float(s.std()), 2),
+            "median": round(float(s.median()), 2), "iqr": round(float(iqr), 2), "skew": round(float(s.skew()), 2),
+            "n_outliers": outliers, "outlier_pct": round(outliers / len(s) * 100, 2) if len(s) > 0 else 0.0,
+        })
+    return pd.DataFrame(rows)
+
+def mmr_correlation_matrix(X: pd.DataFrame) -> pd.DataFrame:
+    cols = [c for c in MMR_PRICE_COLS if c in X.columns]
+    return X[cols].corr().round(3)
+
+def categorical_summary(X: pd.DataFrame, min_freq: int = 10) -> pd.DataFrame:
+    cat_cols = [c for c, (kind, _) in COLUMN_INFO.items() if kind in ("categorical", "ordinal", "id") and c in X.columns]
+    rows = []
+    for col in cat_cols:
+        s = X[col].astype(str)
+        vc = s.value_counts()
+        n_unique = len(vc)
+        n_rare = int((vc < min_freq).sum())
+        rows.append({
+            "column": col,
+            "n_unique": n_unique,
+            "n_rare": n_rare,
+            "rare_pct": round(n_rare / n_unique * 100, 2) if n_unique > 0 else 0.0,
+            "top_level": str(vc.index[0]),
+            "top_count": int(vc.iloc[0]),
+        })
+    return pd.DataFrame(rows)
+
+def wheel_type_redundancy(X: pd.DataFrame) -> pd.DataFrame:
+    if "WheelTypeID" not in X.columns or "WheelType" not in X.columns:
+        return pd.DataFrame()
+    return pd.crosstab(X["WheelTypeID"].astype(str), X["WheelType"].astype(str), margins=True)
+
+def kick_rate_by_category(X: pd.DataFrame, y: pd.Series, col: str) -> pd.DataFrame:
+    s = X[col].astype(str)
+    res = y.groupby(s).agg(n_rows="count", kick_pct=lambda v: round(float(v.mean() * 100), 2)).reset_index()
+    res = res.rename(columns={"index": col, col: "level"})
+    return res.sort_values("n_rows", ascending=False).reset_index(drop=True)
+
+def temporal_and_derived_summary(X: pd.DataFrame, y: pd.Series) -> dict:
+    dates = pd.to_datetime(X["PurchDate"], unit="s")
+    quarters = dates.dt.to_period("Q").astype(str)
+    quarterly = (
+        y.groupby(quarters)
+        .agg(n_rows="count", kick_pct=lambda v: round(float(v.mean() * 100), 2))
+        .reset_index()
+    )
+    age_diff = (X["VehicleAge"] - (dates.dt.year - X["VehYear"])).abs()
+    return {
+        "n_duplicates": int(X.duplicated().sum()),
+        "purch_date_range": (str(dates.min().date()), str(dates.max().date())),
+        "quarterly_kick_rate": quarterly.rename(columns={"PurchDate": "quarter"}),
+        "age_match_pct": round(float((age_diff == 0).mean() * 100), 2),
+        "max_age_diff": int(age_diff.max()),
+    }

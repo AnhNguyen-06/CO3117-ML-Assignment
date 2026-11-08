@@ -1,0 +1,9 @@
+,MMRAcquisitionAuctionAveragePrice,MMRAcquisitionAuctionCleanPrice,MMRAcquisitionRetailAveragePrice,MMRAcquisitonRetailCleanPrice,MMRCurrentAuctionAveragePrice,MMRCurrentAuctionCleanPrice,MMRCurrentRetailAveragePrice,MMRCurrentRetailCleanPrice
+MMRAcquisitionAuctionAveragePrice,1.0,0.99,0.903,0.903,0.955,0.949,0.888,0.887
+MMRAcquisitionAuctionCleanPrice,0.99,1.0,0.894,0.91,0.943,0.952,0.878,0.889
+MMRAcquisitionRetailAveragePrice,0.903,0.894,1.0,0.99,0.866,0.863,0.935,0.927
+MMRAcquisitonRetailCleanPrice,0.903,0.91,0.99,1.0,0.864,0.872,0.928,0.931
+MMRCurrentAuctionAveragePrice,0.955,0.943,0.866,0.864,1.0,0.99,0.911,0.908
+MMRCurrentAuctionCleanPrice,0.949,0.952,0.863,0.872,0.99,1.0,0.903,0.917
+MMRCurrentRetailAveragePrice,0.888,0.878,0.935,0.928,0.911,0.903,1.0,0.989
+MMRCurrentRetailCleanPrice,0.887,0.889,0.927,0.931,0.908,0.917,0.989,1.0
