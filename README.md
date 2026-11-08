@@ -10,10 +10,9 @@ Instructor: Trương Vĩnh Lân (lantv@hcmut.edu.vn) · Lecturer in charge: Lê 
 
 | Full name | Student ID | Email | Role |
 |---|---|---|---|
-| TODO (Tuấn Anh) | TODO | TODO | Repository and reproducibility; baseline pipeline, scaling and PCA; Logistic Regression and SVM |
-| TODO (Thành) | TODO | TODO | EDA, cleaning and missing values; tree models; team coordination and evidence |
-| TODO (Quang Anh) | TODO | TODO | Evaluation protocol; encoding, statistical features and feature selection; k-NN and Naive Bayes |
-| TODO (Bảo) | TODO | TODO | TabNet deep learning pipeline; decision threshold; MLP; report lead |
+| TODO (Thành) | TODO | TODO | EDA, cleaning and missing values; tree models, Logistic Regression and SVM; team coordination and evidence |
+| TODO (Quang Anh) | TODO | TODO | Repository and reproducibility; experiment runner; evaluation protocol; encoding, statistical features and feature selection; k-NN and Naive Bayes |
+| TODO (Bảo) | TODO | TODO | TabNet deep learning pipeline; decision threshold; MLP; scaling and PCA; feature files; report lead |
 
 ## Objectives
 

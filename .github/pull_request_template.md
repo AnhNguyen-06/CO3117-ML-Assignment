@@ -1,6 +1,6 @@
 ## Việc
 
-Mã việc: <vd. TA-2.1>
+Mã việc: <vd. TH-4.6>
 
 ## Thay đổi
 
@@ -14,7 +14,7 @@ Mã việc: <vd. TA-2.1>
 - [ ] Seed cố định; kết quả ghi vào `reports/results/<đợt>.csv`, không xoá dòng cũ
 - [ ] Hình lưu ở `reports/figures/`, vẽ từ CSV bằng `plotting.py`
 - [ ] Mỗi file `.py` dưới 200 dòng, mỗi hàm dưới 50 dòng; chỉ sửa file của mình
-- [ ] Không sửa notebook nộp (chỉ Tuấn Anh sửa); ô cần thêm dán ở mục dưới
+- [ ] Không sửa notebook nộp (chỉ Quang Anh sửa); ô cần thêm dán ở mục dưới
 - [ ] Đã ghi 3–5 câu vào bản nháp báo cáo
 - [ ] Đã ghi nhật ký giờ công (và nhật ký AI nếu có dùng)
 
@@ -24,4 +24,4 @@ Mã việc: <vd. TA-2.1>
 # …
 ```
 
-Người duyệt theo cặp review chéo: Tuấn Anh ↔ Quang Anh, Thành ↔ Bảo; PR đụng notebook thì Tuấn Anh duyệt.
+Người duyệt theo vòng review chéo: PR của Thành do Bảo duyệt, PR của Bảo do Quang Anh duyệt, PR của Quang Anh (kể cả PR đụng notebook) do Thành duyệt.
