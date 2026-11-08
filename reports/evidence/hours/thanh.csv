@@ -1,1 +1,23 @@
 date,task_id,description,hours,link
+2026-10-05,TH-1.1,Khoi tao module cleaning.py va missing.py kem unit tests co ban,4.5,PR #1
+2026-10-11,TH-1.6,Hop nhom tuan 1 thao luan cau truc du lieu va pipeline tong the,1.5,reports/evidence/meetings/
+2026-10-18,TH-1.6,Hop nhom tuan 2 thong nhat pham vi cong viec va giam thieu feature thua,1.5,reports/evidence/meetings/
+2026-10-21,TH-1.6,Hop khoi dong lai tai phong C5-502 ra soat tien do sau giua ky,1.5,reports/evidence/meetings/2026-10-21.md
+2026-10-25,TH-1.3,Viet module eda.py trich xuat data dictionary va thong ke nhan,2.5,PR #6
+2026-10-25,TH-1.4,Phan tich gia tri thieu va missing patterns tren tap train,2.0,PR #6
+2026-10-25,TH-1.5,Viet models_tree.py dinh nghia Decision Tree va Random Forest,3.5,PR #4
+2026-10-25,TH-2.5,Hop nhom tuan M1 ra soat nghen cong viec va dinh huong tai cau truc,1.5,reports/evidence/meetings/2026-10-25.md
+2026-10-31,TH-3.1,Nghien cuu review 31/10 ve MMR price <= 1 va doi chieu 828 dong khuyet,2.0,thanh.md
+2026-11-01,TH-3.1,Sua cleaning.py (mask <= 1) va missing.py (seed), them unit tests,2.5,PR #11
+2026-11-01,TH-3.2,Sua nan_ok cho Decision Tree, merge PR #4 vao main,2.0,PR #4
+2026-11-01,TH-3.2,Don dep khoa lap eda.py, dem gia tra hinh, ve lai hinh kick rate by missing,2.0,PR #6
+2026-11-01,TH-3.3,Mo rong eda.py phan tich so, danh muc, thoi gian, xuat 7 CSV va bang phat hien,4.5,PR #12
+2026-11-01,TH-3.4,Thiet ke va chay E1b tren 4 imputer, xuat E1b.csv va ve bieu do NRMSE,3.5,PR #13
+2026-11-01,TH-3.5,Do thoi gian fit DT va RF tren mau train, uoc tinh luoi E5 5-fold,1.5,reports/evidence/meetings/2026-11-01.md
+2026-11-01,TH-3.6,Tong hop ly thuyet Random Forest (Bagging, Muller, xu ly NaN trong cay),2.0,reports/notes/th-3.6-theory-rf.md
+2026-11-01,TH-3.7,Hop nhom tuan 01/11, viet bu bien ban 21/10, 25/10, 01/11, kiem tra LMS,2.5,reports/evidence/meetings/2026-11-01.md
+2026-11-06,TH-3.7,Nhan thong bao Tuan Anh rut mon, hop dot xuat thong qua ban chia lai 06/11,2.0,docs/huong-dan/thanh.md
+2026-11-07,TH-3.8,Soan ban thao email gui thay ve nhom 3 nguoi, dong gop va xac nhan AI,1.5,reports/notes/th-3.8-email-to-instructor.md
+2026-11-08,TH-3.3,Chay lai eda_numeric_summary.csv bang clean moi (MMR <= 1), chinh bang E3/E8,3.0,PR #12
+2026-11-08,TH-3.4,Bo sung script chay thuc su E1b, cell notebook va unit test NRMSE tren masked,2.5,PR #13
+2026-11-08,TH-3.9,Kiem tra LMS (chua dang), mo PR bien ban, gio cong, ly thuyet va email bao thay,2.0,PR #17

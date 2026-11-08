@@ -31,18 +31,18 @@ Mốc: M2 · CN 08/11.
   3. Bảng phát hiện → quyết định (`eda_findings_decisions.md`): mỗi phát hiện dẫn tới một lựa chọn ở kế hoạch §6.2.
   4. Dán vào mô tả PR các ô notebook đã dùng để tạo hình và CSV, để Quang Anh đưa vào notebook nộp.
 - [ ] `TH-3.4` E1b · PR #13, merge hạn CN 08/11. PR chỉ có CSV và hình nên Bảo duyệt trong ngày. Kiểm trước: `E1b.csv` có RMSE chia độ lệch chuẩn, ba seed, mean ± std, cho hai tỉ lệ thiếu × bốn imputer; mô tả PR ghi lệnh đã chạy và thời gian của KNN, Iterative.
-- [ ] `TH-3.5` Đo trước lưới cây: số đo đã có trong biên bản 01/11 (PR #14); đưa lên lại ở `TH-3.9`.
-- [ ] `TH-3.6` Tự học Random Forest: ghi chú đã viết ở PR #14; đưa lên lại ở `TH-3.9`.
-- [ ] `TH-3.7` Nhịp nhóm và minh chứng · trong tuần
+- [x] `TH-3.5` Đo trước lưới cây: số đo đã có trong biên bản 01/11 (PR #14); đưa lên lại ở `TH-3.9`.
+- [x] `TH-3.6` Tự học Random Forest: ghi chú đã viết ở PR #14; đưa lên lại ở `TH-3.9`.
+- [x] `TH-3.7` Nhịp nhóm và minh chứng · trong tuần
   1. Xem trang môn trên LMS: hạn nộp BTL chính thức, cách nộp; ghi vào bảng "Hạn nộp" của README hướng dẫn, kèm ngày xem; chưa đăng thì ghi "chưa đăng". Sớm hơn 28/11 thì báo nhóm ngay để cắt việc theo thứ tự ở README hướng dẫn. Kiểm Google Sheet đăng ký nhóm: còn ba tên, chụp màn hình.
   2. Nhận từ Quang Anh PDF các email với thầy (`QA-3.6`), lưu vào thư mục Google Drive chung, không commit (repo sẽ public, email có MSSV).
   3. T7 07/11 gửi agenda: thông qua bản chia lại 06/11; M2 đạt hay chưa; ai nhận repo. CN 08/11 20:00 họp; biên bản ghi Tuấn Anh rút môn, ngày báo, bảng "Ai nhận gì" của README hướng dẫn, và thứ gì chưa vào `main`.
   4. Nhắc cả nhóm ghi giờ công tuần này.
-- [ ] `TH-3.8` Soạn email báo thầy nhóm còn ba người · hạn T7 07/11, gửi Quang Anh
-  1. Bản nháp tiếng Anh ở kế hoạch Phụ lục A.3; sửa cho đúng lời của nhóm, điền ngày Tuấn Anh rút môn.
+- [x] `TH-3.8` Soạn email báo thầy nhóm còn ba người · hạn T7 07/11, gửi Quang Anh
+  1. Bản nháp tiếng Anh ở kế hoạch Phụ lục A.3; sửa cho đúng lời của nhóm, điền ngày Tuấn Anh rút môn (đã hoàn thành tại `reports/notes/th-3.8-email-to-instructor.md`).
   2. Ba câu hỏi: ba số % cộng lại 100% có đúng không; báo cáo ghi phần việc Tuấn Anh đã làm (runner, cấu hình, E0, notebook khung) thế nào; xác nhận bằng văn bản lời cho phép dùng AI viết code mà Tuấn Anh báo lại ngày 18/10.
   3. Thầy trả lời thì chép nguyên văn vào kế hoạch §2 và sửa `TH-6.1`, mục 11 của báo cáo cho khớp.
-- [ ] `TH-3.9` Đưa biên bản lên lại · hạn CN 08/11. PR #14 đã đóng mà không merge, nên `main` chưa có biên bản nào.
+- [x] `TH-3.9` Đưa biên bản lên lại · hạn CN 08/11. PR #14 đã đóng mà không merge, nên `main` chưa có biên bản nào.
   1. Mở PR mới `docs/TH-3.9-bien-ban` gồm ba biên bản 21/10, 25/10, 01/11, ghi chú Random Forest, giờ công của bạn; không đụng `modules/`.
   2. Biên bản 08/11 thêm trong 24 giờ sau họp, cùng PR hoặc PR sau.
 
