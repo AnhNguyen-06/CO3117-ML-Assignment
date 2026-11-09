@@ -25,6 +25,8 @@ File này thay toàn bộ `docs/huong-dan/` cũ (vẫn còn trong lịch sử gi
 | Zip gồm `notebooks/ modules/ reports/ features/` (§5) | | Anh | mốc 3 |
 | Báo cáo PDF có bảng phân công và % đóng góp (§5, §6) | `reports/report.pdf` | Bảo ghép, Thành viết mục 8 | mốc 3 |
 | Minh chứng làm việc nhóm: biên bản, ảnh (§6, 5%) | `reports/evidence/meetings/` | Thành | 3 biên bản ✅, còn 3 buổi |
+| Báo cáo tiến độ định kỳ theo lịch thầy đăng (§7, Note) | lấy nội dung từ biên bản họp gần nhất | Thành | xem lịch trên LMS |
+| Đăng ký nhóm trên Google Sheet (§6) | sửa còn 3 tên | Thành | kiểm lại |
 | **+5%** pipeline DL so với pipeline truyền thống | TabNet (E7), so trên cùng tập test | Bảo | E7 đã chạy trên nhánh `bao` |
 | **+5%** repo GitHub public, README đủ mục (§5) | `README.md` | Anh | mốc 2–3 |
 
@@ -79,7 +81,8 @@ Sở hữu: `eda.py`, `cleaning.py`, `missing.py`, `models_linear.py`, `models_t
 M1 (CN 15/11):
 - [ ] E1a (3 cấu hình) → `E1a.csv` và hình.
 - [ ] E5 cho `logreg` (8 cấu hình), `linear_svm` (6), `random_forest` (8) → các file `E5-<mô hình>.csv` và một hình so sánh. Chạy Random Forest trước vì nó chậm nhất.
-- [ ] Xem LMS: hạn nộp và nơi nộp. Hạn sớm hơn 25/11 thì báo nhóm ngay.
+- [ ] Xem LMS: hạn nộp, nơi nộp, **lịch nộp báo cáo tiến độ** (đề §7). Hạn sớm hơn 25/11 thì báo nhóm ngay. Có lịch báo cáo tiến độ thì nộp đúng hạn, nội dung lấy từ biên bản họp gần nhất.
+- [ ] Kiểm Google Sheet đăng ký nhóm (đề §6): còn đúng 3 tên Thành, Bảo, Anh.
 - [ ] Biên bản họp 08/11 (nếu đã họp) và 15/11.
 
 M2 (CN 22/11):
