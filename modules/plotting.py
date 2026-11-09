@@ -1,7 +1,6 @@
 """Plotting styles and figures for ablation studies and experiment results.
 
 Owner: Quang Anh (QA-3.2)
-Rules: < 200 lines per file, < 50 lines per function.
 """
 
 from pathlib import Path
@@ -12,12 +11,10 @@ import pandas as pd
 MODEL_PALETTE: Dict[str, str] = {
     "logreg": "#2563eb",
     "linear_svm": "#3b82f6",
-    "svc_rbf": "#60a5fa",
     "decision_tree": "#15803d",
     "random_forest": "#16a34a",
     "knn": "#ea580c",
     "gaussian_nb": "#7c3aed",
-    "mlp": "#dc2626",
     "tabnet": "#db2777",
     "dummy": "#4b5563",
 }

@@ -1,25 +1,18 @@
-# Biên bản họp #<số> — <ngày>, <giờ bắt đầu>–<giờ kết thúc>, <Google Meet / phòng>
+# Biên bản họp — <ngày>, <giờ>–<giờ>, Google Meet
 
-Có mặt: … · Vắng (lý do): … · Người ghi: … · Link ghi hình hoặc ảnh: …
+Có mặt: … · Vắng (lý do): … · Người ghi: Thành · Ảnh chụp màn hình / link ghi hình: …
 
-## Việc tuần trước
+## Đã xong từ buổi trước
 
-| Mã việc | Việc | Người | Trạng thái | Link PR / commit |
-|---|---|---|---|---|
+- <người>: <việc> (<link commit hoặc file>)
 
-## Thảo luận và quyết định
-
-- …
-
-## Việc tuần này
-
-| Mã việc | Việc | Người | Hạn |
-|---|---|---|---|
-
-## Mốc
-
-<mốc của tuần: đạt hay chưa, thiếu gì, ai lo>
-
-## Cần hỏi thầy
+## Quyết định
 
 - …
+
+## Việc tới mốc sau
+
+| Việc | Người | Hạn |
+|---|---|---|
+
+## Mốc <số>: đạt / chưa (thiếu gì, ai lo)
