@@ -6,10 +6,9 @@ Instructor: Trương Vĩnh Lân (lantv@hcmut.edu.vn) · Lecturer in charge: Lê 
 
 > Work in progress. Sections marked TODO are completed during the project; the submitted version is the tag `v1.0`.
 
-Team rules: [docs/QUY-UOC.md](docs/QUY-UOC.md). The reduced task split in
-[docs/GIAO-VIEC.md](docs/GIAO-VIEC.md) is awaiting Thành's detailed revision and
-review before merging into `main`. Work on branches through reviewed PRs;
-preprocessing must be frozen before E5. The proposed 25 November deadline is internal,
+Team rules: [docs/QUY-UOC.md](docs/QUY-UOC.md). Task split and schedule (10–17 November 2026):
+[docs/GIAO-VIEC.md](docs/GIAO-VIEC.md). Work on branches through reviewed PRs;
+preprocessing is frozen before E5. The 25 November deadline is internal,
 pending confirmation of the official LMS deadline.
 
 ## Team
