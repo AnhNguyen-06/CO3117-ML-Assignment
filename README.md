@@ -51,7 +51,7 @@ co3117-ml-assignment/
 │   ├── results/            # one CSV per experiment batch
 │   └── evidence/           # meeting minutes, weekly hours, AI usage log
 ├── tests/                  # smoke tests
-└── docs/                   # QUY-UOC.md (agreed rules), GIAO-VIEC.md (task split, Vietnamese)
+└── docs/                   # QUY-UOC.md (agreed rules), GIAO-VIEC.md (task split), giao-viec/<name>.md (per-person checklists; Vietnamese)
 ```
 
 ## Results summary

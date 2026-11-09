@@ -82,7 +82,7 @@ Họp (khoảng 30 phút, Google Meet, có ảnh hoặc link ghi hình; Thành g
 
 ## 5. Việc từng người
 
-Cột *Hạn* là hạn của chính việc đó; với việc có PR thì là hạn **mở PR**.
+Cột *Hạn* là hạn của chính việc đó; với việc có PR thì là hạn **mở PR**. Mỗi người có checklist riêng kèm đầu ra và tiêu chí xong: [thanh.md](giao-viec/thanh.md), [anh.md](giao-viec/anh.md), [bao.md](giao-viec/bao.md); bảng dưới đây là bản gốc.
 
 ### Thành: thiếu dữ liệu, ba mô hình truyền thống, minh chứng, nộp bài
 
