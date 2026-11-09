@@ -6,6 +6,12 @@ Instructor: Trương Vĩnh Lân (lantv@hcmut.edu.vn) · Lecturer in charge: Lê 
 
 > Work in progress. Sections marked TODO are completed during the project; the submitted version is the tag `v1.0`.
 
+Team rules: [docs/QUY-UOC.md](docs/QUY-UOC.md). The reduced task split in
+[docs/GIAO-VIEC.md](docs/GIAO-VIEC.md) is awaiting Thành's detailed revision and
+review before merging into `main`. Work on branches through reviewed PRs;
+preprocessing must be frozen before E5. The proposed 25 November deadline is internal,
+pending confirmation of the official LMS deadline.
+
 ## Team
 
 | Full name | Student ID | Email | Role |
@@ -44,9 +50,9 @@ co3117-ml-assignment/
 │   ├── report.pdf
 │   ├── figures/
 │   ├── results/            # one CSV per experiment batch
-│   └── evidence/           # meeting minutes, AI usage log
+│   └── evidence/           # meeting minutes, weekly hours, AI usage log
 ├── tests/                  # smoke tests
-└── docs/GIAO-VIEC.md       # task split and deadlines for the team (Vietnamese)
+└── docs/                   # QUY-UOC.md (agreed rules), GIAO-VIEC.md (task split, Vietnamese)
 ```
 
 ## Results summary

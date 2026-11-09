@@ -11,7 +11,8 @@ high_cardinality_cols: [Model, SubModel, VNZIP1, Trim, BYRNO]
 
 # defaults v0 (31/10): every slot's fallback, so a run on v0 means the same pipeline whether or not the owner's
 # module is on main yet (except cleaning; see the README). Each batch changes only its own keys.
-# The final defaults are chosen at the meeting on Sun 15/11 (milestone 1) from the winners of E1a, E2, E3, E4, E8.
+# Freeze final defaults after E1a/E2/E3/E4/E8 (M1a, target 13/11), BEFORE E5.
+# E5 runs on that merged preprocessing (M1b, target 15/11); see docs/QUY-UOC.md.
 defaults:
   zero_price_as_missing: true       # cleaning: MMR prices <= 1 become NaN (Thành)
   drop_sparse: false                # cleaning: drop PRIMEUNIT, AUCGUART (Thành)
@@ -30,7 +31,8 @@ defaults:
 
 # Batches. A mapping is a full grid (every combination); a list of mappings is a union of small grids,
 # for batches that change one key at a time. Lists of values are the grid axes.
-# The grids below are the reduced scope of docs/GIAO-VIEC.md: about 50 CV runs in all.
+# Reduced scope: 53 primary CV configurations + 3 E0 = 56; TabNet is separate.
+# E2 RF results already run are reference-only, outside the required grid.
 grid:
   E0:   # floor (Anh)
     - {model: [dummy], model_params: [{strategy: most_frequent}, {strategy: stratified}]}
@@ -44,8 +46,8 @@ grid:
     high_cardinality_encoder: [onehot_min_frequency, ordinal, target]
     model: [logreg]
 
-  E8:   # statistical features: ratios, group mean/std, usage (Anh)
-    engineered_features: [[], [price_ratios, group_stats, usage]]
+  E8:   # four-way ablation: ratios and group mean/std, excluding usage (Anh)
+    engineered_features: [[], [price_ratios], [group_stats], [price_ratios, group_stats]]
     model: [logreg, random_forest]
 
   E3:   # scaling, MinMax with two feature ranges (Bảo). Trees ignore scale, so they are left out.
@@ -57,6 +59,7 @@ grid:
     model: [logreg, linear_svm, random_forest]
 
 # E5 grids, one block per model (Thành): E5-<model> tries every combination and writes E5-<model>.csv.
+# Run only after final preprocessing is frozen and merged; never swap it silently before E6.
 # Keys are the estimator's hyperparameters; a key of `defaults` (e.g. subsample: [20000]) sets the pipeline instead.
 models:
   logreg:
