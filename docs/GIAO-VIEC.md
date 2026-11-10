@@ -2,13 +2,18 @@
 
 Nhóm 9, lớp CC02, CO3117 HK261: **Thành, Bảo, Anh** (Quang Anh, GitHub `AnhNguyen-06`). Task 1, dữ liệu dạng bảng, dataset Kick (OpenML 41162).
 
-File này thay toàn bộ `docs/huong-dan/` cũ (vẫn còn trong lịch sử git). Nguyên tắc: làm **đủ từng yêu cầu** của đề `MLAssignment_ELv2.pdf`, lấy **cả hai phần điểm cộng** (pipeline deep learning, repo GitHub), giảm phạm vi thí nghiệm và giữ quy trình làm việc.
+File này tổng hợp lịch giảm tải; **không xóa lịch sử** trong `docs/huong-dan/`.
+Năm file quen thuộc giữ nội dung phân việc cũ, tiến độ có minh chứng và checklist
+hiện hành. Nguyên tắc: đủ yêu cầu của đề, giữ hai phần điểm cộng, giảm thí nghiệm
+và giữ quy trình làm việc. Bộ đồng bộ này chờ Quang Anh duyệt trước khi merge main.
 
-Bộ quy tắc chung nằm ở [QUY-UOC.md](QUY-UOC.md); file này là bản phân công và lịch chi tiết. Nếu có chỗ khác nhau, theo QUY-UOC.md. Bản PDF cùng nội dung: `BTL_PhanViec.pdf` (gửi trong nhóm).
+Bộ quy tắc ở [QUY-UOC.md](QUY-UOC.md); lịch sử và checklist ở
+[huong-dan/README.md](huong-dan/README.md). PDF [BTL_PhanViec.pdf](BTL_PhanViec.pdf)
+được xuất trực tiếp từ các phần Markdown hiện hành này, không có quy tắc riêng.
 
 > **Toàn bộ việc làm trong một tuần, T3 10/11 – T3 17/11/2026.**
 > 25/11 là hạn nộp nội bộ muộn nhất (dự kiến); hạn chính thức và lịch báo cáo tiến độ phải xác nhận trên LMS.
-> 18/11 – 25/11 chỉ là dự phòng, không lên lịch việc vào đó.
+> Nhóm đã chốt **hoàn thành 17/11**; 18/11 – 25/11 chỉ dự phòng.
 
 ## 1. Đối chiếu đề: yêu cầu nào, làm ở đâu, ai làm
 
@@ -50,7 +55,25 @@ Bộ quy tắc chung nằm ở [QUY-UOC.md](QUY-UOC.md); file này là bản ph�
 
 **Không cắt** quy trình PR/review chéo, người sở hữu file, giờ công, nhật ký AI, biên bản và giới hạn 200 dòng/file, 50 dòng/hàm (theo QUY-UOC.md). Code, CSV và hình của các phần đã bỏ được bảo toàn trên nhánh cũ; bỏ khỏi phạm vi bắt buộc không có nghĩa xóa công việc cũ.
 
-Lưới có **53 cấu hình CV chính + 3 E0 = 56**, cộng TabNet riêng. E5 có 22 cấu hình (110 lượt fit), chỉ chạy sau khi preprocessing đã chốt và merge.
+Lưới có **53 cấu hình CV chính + 3 E0 = 56**, cộng TabNet riêng. E5 có 22 cấu hình
+(110 lượt fit), trong đó RF giữ **8 cấu hình**, không tự giảm. PCA so F1, số chiều
+và thời gian fit; gần ngang điểm thì giải thích cách đơn giản hơn, không tự bật PCA.
+
+## Tiến trình đã có trước lịch 10–17/11
+
+| Phần việc | Người thực hiện | Trạng thái và minh chứng |
+|---|---|---|
+| Tải dữ liệu, split cố định | Tuấn Anh | Code đã merge, PR #3 |
+| Runner, config, scaler/PCA, LR/SVM, E0, notebook khung | Tuấn Anh | Code/kết quả đã merge, PR #7; bàn giao cho ba người |
+| Cleaning/imputation, mô hình cây | Thành | Code đã merge, PR #1, #4, #11 |
+| EDA và E1b | Thành | PR #6, #12, #13 đã merge; không cần làm lại từ đầu |
+| Evaluation, plotting, encoding, k-NN/NB, FeatureBuilder | Quang Anh | Code W3 đã merge, PR #8 |
+| E2/E8, E9 và E5 k-NN/NB | Quang Anh | 45 cấu hình đã chạy local 07/11; E2/E8 chờ bàn giao/xác nhận Colab; phần mở rộng được giữ riêng |
+| TabNet/E7 | Bảo | Có code và kết quả trên nhánh bàn giao; chưa coi hoàn tất trên main nếu PR chưa merge |
+| Email, hồ sơ và các việc ngoài repo chưa đủ minh chứng | Người phụ trách theo lịch cũ | Giữ trạng thái chờ xác nhận, không tự tick hoặc bỏ mất |
+
+Nội dung cũ được giữ nguyên trong mục lịch sử của từng file; trạng thái lịch sử
+không tự biến thành nghĩa vụ còn lại hoặc kết quả đã được xác nhận trên Colab.
 
 ## 3. Cách làm việc (tóm tắt QUY-UOC.md)
 
@@ -82,7 +105,11 @@ Họp (khoảng 30 phút, Google Meet, có ảnh hoặc link ghi hình; Thành g
 
 ## 5. Việc từng người
 
-Cột *Hạn* là hạn của chính việc đó; với việc có PR thì là hạn **mở PR**. Mỗi người có checklist riêng kèm đầu ra và tiêu chí xong: [thanh.md](giao-viec/thanh.md), [anh.md](giao-viec/anh.md), [bao.md](giao-viec/bao.md); bảng dưới đây là bản gốc.
+Cột *Hạn* là hạn mở PR nếu không ghi khác; **mốc cần sản phẩm đã merge**. Mỗi người
+có checklist và lịch sử: [Thành](huong-dan/thanh.md), [Quang Anh](huong-dan/quang-anh.md),
+[Bảo](huong-dan/bao.md). Bảng dưới đây là lịch tổng; hai nơi phải cùng mã việc.
+PR E6 đầu vào phải merge trước khi Anh tổng hợp bảng; nếu có nguy cơ trễ, báo nhóm
+điều phối trong mốc 17/11, không đánh dấu xong khi mới mở PR hoặc bỏ approval.
 
 ### Thành: thiếu dữ liệu, ba mô hình truyền thống, minh chứng, nộp bài
 
@@ -112,7 +139,7 @@ Sở hữu: `data_download.py`, `config.py`, `experiment_runner.py`, `pipeline_s
 | ID | Việc | Hạn |
 |---|---|---|
 | AN1.1 | Repo ở `AnhNguyen-06`, địa chỉ trong notebook/README đúng; Thành, Bảo có quyền Write; **giữ** bảo vệ nhánh `main` (cần 1 approval) | T3 10/11 |
-| AN1.2 | Sửa dòng nhật ký AI ngày 09/11 của Quang Anh trong `ai-usage-log.md`: đang mất dấu ("ch?t b? quy t?c …"), ghi lại bằng UTF-8 | T3 10/11 |
+| AN1.2 | Sửa dòng nhật ký AI ngày 09/11 của Quang Anh về UTF-8; bản đồng bộ đã sửa, chờ review/merge để xác nhận xong | T3 10/11 |
 | AN1.3 | E0 chạy lại (cấu hình đã bỏ `feature_selection`), E2 LR (3), E8 (8): bàn giao CSV, cấu hình, nguồn chạy của phần đã chạy local và xác nhận tái lập; RF của E2 bàn giao kèm, ghi "tham khảo". Số cột sau mã hoá, thời gian fit, hình, 3–5 câu mỗi đợt | T5 12/11, 12:00 |
 | AN1.4 | Notebook: hình `plot_ablation` dưới mỗi đợt; Run all bản dev (`FULL_RUN = False`); PR xoá output | T5 12/11 |
 | AN1.5 | Chốt `defaults` trong họp 12/11 từ E1a, E2, E3, E4, E8; ghi lý do từng khoá; mở PR ngay tối đó, merge trước T6 13/11, 10:00 | T5 12/11, 23:59 |
@@ -124,7 +151,7 @@ Sở hữu: `data_download.py`, `config.py`, `experiment_runner.py`, `pipeline_s
 | AN3.3 | Đưa `.h5`, `.npy` lên GitHub Release `features-v1` cùng file `.npy` của Bảo (file không commit) | T2 16/11 |
 | AN3.4 | README đủ mục đề §5: môn, mã môn, học kỳ, năm học; giảng viên; thành viên (mỗi người tự điền họ tên, MSSV, email); mục tiêu; cách chạy; cấu trúc thư mục; link báo cáo, Colab, Release | T2 16/11 |
 | AN3.5 | Nháp mục 5 (so sánh cuối trên test) và 7 (Conclusion and limitations), gửi nhóm trước họp; giờ công tuần | T2 16/11, 18:00 |
-| AN4.1 | Repo public; `REF = "v1.0"` trong notebook (qua PR), gắn tag `v1.0`; Run all trên runtime mới, không secret; ghi thời gian chạy và phiên bản thư viện vào README | T3 17/11, 19:00 |
+| AN4.1 | Soát lịch sử trước public; notebook/README/PDF được review, ghi môi trường và thời gian thử; đặt REF qua PR, gắn tag `v1.0` lên commit cuối, clone theo tag và Run all không secret; không dời tag đã push | T3 17/11, 19:00 |
 | AN4.2 | Đóng zip: `notebooks/` (bản đã chạy, giữ output), `modules/`, `reports/` (có `report.pdf`), `features/`. Gửi Thành; giờ công cuối | T3 17/11, 20:00 |
 
 ### Bảo: pipeline deep learning, co giãn và PCA, báo cáo

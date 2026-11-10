@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-10",
+  "historical_ref": "b6f1b250c1cf8b0ba45627b81723ad25d2478798",
+  "plan_ref": "0420d518a51c80f2a2abb27489aab0b957064d28",
+  "canonical_files": {
+    "README.md": {
+      "historical_sha256": "c88f15f49c08c4748715637d3fd79de92c20669e43fcd466433a8098a118fc43",
+      "historical_lines": 235,
+      "history_exact_after_heading_restore": true
+    },
+    "quang-anh.md": {
+      "historical_sha256": "e2e92b16c201e2c2a101ee4132f48cbc8fb61e0e8326e16d7b3b2f410691ba86",
+      "historical_lines": 134,
+      "history_exact_after_heading_restore": true
+    },
+    "thanh.md": {
+      "historical_sha256": "3b9ab3fc7fb1af327fef6127f09bf50a501db090416de47f83892e9cf2f44c07",
+      "historical_lines": 124,
+      "history_exact_after_heading_restore": true
+    },
+    "bao.md": {
+      "historical_sha256": "1919cb05b264bc897152fb05e5cf5e846484cd4babcf31017ee7c61074901952",
+      "historical_lines": 151,
+      "history_exact_after_heading_restore": true
+    },
+    "tuan-anh.md": {
+      "historical_sha256": "6ebe44e0bb216c778709b264bd3125f0d85de3dee91c46f6a16cdb79e02a4a37",
+      "historical_lines": 50,
+      "history_exact_after_heading_restore": true
+    }
+  },
+  "approval": "pending user review; not merged into main",
+  "history_lines_verified": 694,
+  "current_task_counts": {
+    "AN": 15,
+    "TH": 14,
+    "BA": 11
+  },
+  "current_authorized_changes": {
+    "quang-anh": [
+      "-   - Dòng đang mất dấu (\"ch?t b? quy t?c …\"); ghi lại bằng UTF-8. Xong khi: đọc được trên GitHub.",
+      "+   - Đã sửa nội dung về UTF-8 trong bản đồng bộ; chờ review/merge. Xong khi: đọc được trên GitHub.",
+      "-   - Repo public; `REF = \"v1.0\"` trong notebook (qua PR); gắn tag `v1.0` sau khi `report.pdf` đã merge.",
+      "-   - Run all trên runtime mới, không secret, clone ẩn danh; ghi thời gian chạy và phiên bản thư viện vào README.",
+      "+   - Soát lịch sử trước public theo QA-5.6 cũ. Notebook, README (phiên bản/thời gian thử) và PDF cuối đều qua review/merge; đặt `REF = \"v1.0\"` qua PR, gắn tag lên commit cuối đó.",
+      "+   - Clone theo tag, Run all runtime mới không secret. Không dời tag đã push; nếu cần sửa thì tạo phiên bản mới, kiểm và đóng gói đúng phiên bản đã đạt."
+    ],
+    "thanh": [
+      "-   - RF quá lâu: bỏ trục `min_samples_leaf` (còn 4 cấu hình), ghi rõ trong báo cáo.",
+      "+   - RF giữ đúng 8 cấu hình, E5 tổng 22 cấu hình/110 lượt fit. Không tự bỏ trục `min_samples_leaf`. Chậm thì báo nhóm điều phối thời gian/máy chạy trong hạn 17/11; đổi phạm vi cần quyết định nhóm mới."
+    ],
+    "bao": [
+      "-   - E4: PCA trên khối cột số: không, 90%, 95% × LR, LinearSVC, RF (9). Chỉ dùng PCA nếu F1 không giảm quá một fold std.",
+      "+   - E4: PCA trên khối cột số: không, 90%, 95% × LR, LinearSVC, RF (9). So cùng lúc F1-macro CV, số chiều giữ lại và thời gian fit. Nếu gần ngang điểm (trong một fold std), giải thích lựa chọn đơn giản hơn dựa trên số bước, số chiều và chi phí; không mặc định bật PCA chỉ vì mức giảm nằm trong một std."
+    ]
+  },
+  "pdf": {
+    "pages": 15,
+    "source_blocks_verified": 676,
+    "sha256": "beaeef529d954080fd94cc02b27848cd95dfd21e3f6137560be080e90528ce9f",
+    "all_current_sources_match": true
+  },
+  "links_valid": true,
+  "utf8_fixed": true,
+  "markdown_valid": true,
+  "visual_check": {
+    "pages": 15,
+    "out_of_bounds_spans": [],
+    "all_pages_rendered": true,
+    "pdf_sha256": "beaeef529d954080fd94cc02b27848cd95dfd21e3f6137560be080e90528ce9f",
+    "visual_review_completed": true,
+    "method": "all page renders inspected using two contact sheets, with full-size detail inspection; span bounds checked on all pages"
+  },
+  "main_worktree_check": {
+    "main_head_unchanged": true,
+    "main_status_unchanged": true,
+    "all_main_file_hashes_unchanged": true,
+    "files_compared": 99
+  }
+}

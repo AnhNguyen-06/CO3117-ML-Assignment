@@ -2,9 +2,10 @@
 
 Nhóm 9, CO3117 HK261: Thành, Quang Anh, Bảo. Task 1 trên Kick (OpenML 41162).
 Giảm phạm vi thí nghiệm, giữ quy trình PR, review và minh chứng đã thống nhất.
-Đây là bộ quy tắc chung; Thành sẽ cập nhật phân công, mã việc và lịch chi tiết
-trong [GIAO-VIEC.md](GIAO-VIEC.md). Nếu bản phân công nháp còn khác tài liệu này,
-áp dụng quy tắc ở đây và sửa bản nháp trước khi đưa lên `main`.
+Đây là bộ quy tắc chung; lịch và phân công nằm trong [GIAO-VIEC.md](GIAO-VIEC.md),
+tiến trình từ đầu dự án và checklist hiện hành ở [huong-dan/README.md](huong-dan/README.md).
+Nhóm đã chốt hoàn thành **17/11/2026**. Bản đồng bộ ngày 10/11 vẫn chờ Quang Anh
+duyệt trước khi merge `main`; nếu khác nhau, sửa thống nhất Markdown rồi xuất lại PDF.
 
 ## 1. Phạm vi chuyên môn
 
@@ -16,7 +17,7 @@ trong [GIAO-VIEC.md](GIAO-VIEC.md). Nếu bản phân công nháp còn khác tà
 | E3 | None, Standard, MinMax [0, 1], MinMax [-1, 1]; LR và LinearSVC | 8 |
 | E4 | Không PCA, PCA 90%, PCA 95% trên nhánh số; LR, LinearSVC, RF | 9 |
 | E8 | Không thêm, price_ratios, group_stats, cả hai; LR và RF | 8 |
-| E5 | LR 8, LinearSVC 6, RF 8; chỉ chạy sau khi chốt preprocessing | 22 |
+| E5 | LR 8, LinearSVC 6, RF 8; chỉ chạy sau khi chốt preprocessing, không tự cắt lưới | 22 |
 
 Tổng 53 cấu hình chính, cộng 3 E0 là 56; mỗi cấu hình CV 5 fold.
 Riêng E5 là 22 cấu hình, tương ứng 110 lượt fit. E1b giữ benchmark đã có;
@@ -40,12 +41,12 @@ TabNet/E7 là phần deep learning riêng, không cộng vào số cấu hình C
 2. E1a/E2/E3/E4/E8 so trên cùng nền v0; mỗi đợt chỉ thay công đoạn đang xét.
    Imputer, encoder, scaling, PCA và FeatureBuilder phải fit trong từng fold.
    TargetEncoder cross-fit; thống kê nhóm không học từ validation/test.
-3. **M1a, mục tiêu 13/11:** hoàn tất kết quả preprocessing, review và merge;
+3. **M1a, họp 12/11; defaults merge trước 13/11, 10:00:** hoàn tất preprocessing;
    nhóm chốt `defaults` từ E1a/E2/E3/E4/E8, ghi lý do từng khóa và commit.
    Chênh lệch dưới một fold std thì ưu tiên cách đơn giản hơn; đây là quy tắc
    lựa chọn của nhóm, không phải kiểm định ý nghĩa thống kê.
-4. **M1b, mục tiêu 15/11:** chạy E5 trên `defaults` đã chốt và đã merge ở M1a.
-   Nếu M1a trễ, dời E5 sang đầu M2; không dùng kết quả v0 rồi âm thầm đổi
+4. **M1b, 14/11, 23:59:** chạy E5 trên `defaults` đã chốt và đã merge ở M1a.
+   Nếu M1a trễ, báo nhóm điều phối trong hạn hoàn thành 17/11; không dùng v0 rồi đổi
    preprocessing khi đem đi test. Không đổi preprocessing sau E5; nếu buộc
    đổi thì phải đánh giá lại E5 của pipeline mới trước E6.
 5. Lưu cấu hình đầy đủ, seed, phiên bản/commit, mean và std qua fold, cảnh báo,
@@ -60,6 +61,22 @@ TabNet/E7 là phần deep learning riêng, không cộng vào số cấu hình C
    Hiển thị độ bất định đúng nguồn: fold std của CV khác CI bootstrap trên test.
    E7 validation một lần không có fold std đo được; số 0 trong CSV không chứng
    minh mô hình ổn định. Diễn giải do người chạy tự viết, dựa trên số đo.
+
+### Tiêu chí đã làm rõ ngày 10/11
+
+- RF ở E5 giữ **8 cấu hình**, tổng E5 **22 cấu hình / 110 lượt fit**. Không tự
+  bỏ trục `min_samples_leaf`, không tự bỏ RF khỏi E4/E8. Chậm thì báo nhóm điều
+  phối thời gian/máy chạy; thay phạm vi phải có quyết định mới được ghi nhận.
+- PCA: so cùng lúc **F1-macro CV, số chiều giữ lại và thời gian fit**. Nếu điểm
+  gần ngang (trong một fold std), giải thích lựa chọn đơn giản hơn dựa trên
+  chi phí và số bước/chiều; không mặc định bật PCA chỉ vì mức giảm trong một std.
+- E8 phải báo tác dụng trên cả LR và RF. Nếu hai mô hình cho kết quả trái chiều,
+  ghi rõ đánh đổi và lý do chốt defaults chung; không tự chọn nhóm chỉ vì nó tăng
+  hơn một std trên một mô hình. Kết quả không cải thiện vẫn được báo trung thực.
+- Dummy là đối chứng; không đặt điều kiện mọi mô hình bắt buộc phải vượt Dummy.
+- Thử trên phiên bản `giam-tai` được ghi rõ là sơ bộ, có commit/config nguồn và
+  thực hiện trên nhánh riêng theo mã việc; không cùng push trực tiếp nhánh chung.
+  E5 vẫn phải chờ defaults được review/merge. Không bỏ review để giữ mốc 17/11.
 
 ## 3. Nhánh, PR và review chéo
 
@@ -102,6 +119,9 @@ TabNet/E7 là phần deep learning riêng, không cộng vào số cấu hình C
   bốn thư mục `notebooks/`, `modules/`, `reports/`, `features/` và PDF báo cáo.
 - Giữ mục tiêu cả hai phần điểm cộng: TabNet có so sánh đúng và repo public,
   README đủ thông tin, link repo nằm trong notebook và báo cáo.
+- Trước khi public, soát lịch sử repo theo đầu việc cũ QA-5.6; xử lý các phát
+  hiện thật trước khi phát hành. Tag `v1.0` phải trỏ tới commit có PDF, notebook
+  và README đã review. Không dời tag đã push; cần sửa thì tạo phiên bản mới.
 
 ## 5. Giờ công, AI và minh chứng
 
@@ -119,9 +139,10 @@ TabNet/E7 là phần deep learning riêng, không cộng vào số cấu hình C
 
 ## 6. Hạn và việc cần xác nhận
 
-- **25/11/2026 là hạn nộp nội bộ dự kiến**, không phải hạn được PDF đề bài xác
-  nhận. Hạn và lịch báo cáo tiến độ chính thức theo LMS; Thành kiểm và ghi nguồn,
-  ngày xem. Nếu sớm hơn, nhóm cập nhật lịch ngay; không giả định có gia hạn.
+- **17/11/2026 là hạn hoàn thành nhóm đã chốt**, gồm báo cáo, Run all, tag và zip.
+  18–25/11 chỉ dự phòng. **25/11 là hạn nộp nội bộ muộn nhất**, không phải hạn
+  do đề PDF xác nhận. Hạn và lịch tiến độ chính thức theo LMS; Thành ghi nguồn,
+  ngày xem. Nếu sớm hơn thì nhóm cập nhật lịch, không tự cắt lưới hoặc giả định gia hạn.
 - Báo cáo tiến độ định kỳ theo lịch thầy công bố (§7), đăng ký nhóm ba người
   trên Google Sheet (§6), nộp đúng nơi thầy chỉ định (§8) vẫn phải thực hiện.
 - Email báo nhóm còn ba người và hạn 10/11 ở lịch cũ là việc nội bộ, không phải
