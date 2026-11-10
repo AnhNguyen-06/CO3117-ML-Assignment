@@ -1,6 +1,6 @@
 {
   "sources": {
-    "docs/GIAO-VIEC.md": "e7a4cf8b667f58cfc046b9359c2c65c028ae9fd85be64ffbf9792f3dc36e3d0e",
+    "docs/GIAO-VIEC.md": "c31547b9420e78fa31b54cdb8e28e8f931930b42fbdc50cbf1ccc03254a73686",
     "docs/QUY-UOC.md": "bcbe40bb8baa82da0c92f2d459f4c38509b62e2b38cd0a05394f3980831d55ae",
     "docs/huong-dan/quang-anh.md": "b9be7eccc5bf7a37f2213952d9206494de9b5f2a0d5ff2dd9016f896e300722b",
     "docs/huong-dan/thanh.md": "86cbd229b0b4dada59dad10dea583764ef7d2476596bdcfa1ecafe937ddf966b",
@@ -685,5 +685,6 @@
     "Tập test chỉ dùng ở BA3.1. Seed cố định; notebook in kèm số trong báo cáo để so khi chạy lại.",
     "Dùng AI thì thêm một dòng vào reports/evidence/ai-usage-log.md."
   ],
-  "note": "PDF is rendered from current Markdown only; historical rules stay in the five guides."
+  "note": "PDF is rendered from current Markdown only; historical rules stay in the five guides.",
+  "source_hash_normalization": "UTF-8 text with LF line endings"
 }

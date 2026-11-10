@@ -151,7 +151,8 @@ def main():
     SimpleDocTemplate(str(output), pagesize=A4, leftMargin=42, rightMargin=42,
                       topMargin=45, bottomMargin=42, title='CO3117 - Ke hoach hoan thanh 17/11',
                       author='Nhom 9').build(story, onFirstPage=footer, onLaterPages=footer)
-    record = {'sources': {s: hashlib.sha256((ROOT / s).read_bytes()).hexdigest() for s in SOURCES},
+    record = {'sources': {s: hashlib.sha256((ROOT / s).read_text(encoding='utf-8').encode('utf-8')).hexdigest() for s in SOURCES},
+              'source_hash_normalization': 'UTF-8 text with LF line endings',
               'pdf_sha256': hashlib.sha256(output.read_bytes()).hexdigest(), 'source_blocks': evidence,
               'note': 'PDF is rendered from current Markdown only; historical rules stay in the five guides.'}
     path = ROOT / 'reports/evidence/plans/2026-11-10-pdf.json'
