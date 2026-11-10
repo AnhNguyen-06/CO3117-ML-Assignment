@@ -6,13 +6,18 @@ Instructor: Trương Vĩnh Lân (lantv@hcmut.edu.vn) · Lecturer in charge: Lê 
 
 > Work in progress. Sections marked TODO are completed during the project; the submitted version is the tag `v1.0`.
 
+Team rules: [docs/QUY-UOC.md](docs/QUY-UOC.md). Task split and schedule (10–17 November 2026):
+[docs/GIAO-VIEC.md](docs/GIAO-VIEC.md). Work on branches through reviewed PRs;
+preprocessing is frozen before E5. The 25 November deadline is internal,
+pending confirmation of the official LMS deadline.
+
 ## Team
 
 | Full name | Student ID | Email | Role |
 |---|---|---|---|
-| TODO (Thành) | TODO | TODO | EDA, cleaning and missing values; tree models, Logistic Regression and SVM; team coordination and evidence |
-| TODO (Quang Anh) | TODO | TODO | Repository and reproducibility; experiment runner; evaluation protocol; encoding, statistical features and feature selection; k-NN and Naive Bayes |
-| TODO (Bảo) | TODO | TODO | TabNet deep learning pipeline; decision threshold; MLP; scaling and PCA; feature files; report lead |
+| TODO (Thành) | TODO | TODO | EDA; cleaning and missing values (E1a, E1b); Logistic Regression, linear SVM and Random Forest (E5); meeting minutes and submission |
+| TODO (Quang Anh) | TODO | TODO | Repository, notebook and reproducibility; experiment runner and evaluation; encoding and statistical features (E2, E8); final comparison on the test set; feature files |
+| TODO (Bảo) | TODO | TODO | TabNet deep learning pipeline (E7); scaling and PCA (E3, E4); report lead |
 
 ## Objectives
 
@@ -38,15 +43,15 @@ co3117-ml-assignment/
 ├── configs/                # kick.yaml (pipeline and experiment grids), datasets.yaml (URL + sha256), split_kick.json (test rows)
 ├── notebooks/
 │   └── kick_pipeline.ipynb # submitted notebook; thin, calls functions in modules/
-├── modules/                # pipeline code, one owner per file
+├── modules/                # pipeline code, one owner per file (see docs/GIAO-VIEC.md)
 ├── features/               # feature files (.npy, .h5) with manifest.json; large files are attached to a GitHub Release
 ├── reports/
 │   ├── report.pdf
 │   ├── figures/
 │   ├── results/            # one CSV per experiment batch
-│   └── evidence/           # meeting minutes, hours logs, AI usage log
+│   └── evidence/           # meeting minutes, weekly hours, AI usage log
 ├── tests/                  # smoke tests
-└── docs/huong-dan/         # weekly task guides for the team (Vietnamese)
+└── docs/                   # QUY-UOC.md (agreed rules), GIAO-VIEC.md (task split), huong-dan/ (five guides with history and current checklists; Vietnamese)
 ```
 
 ## Results summary
@@ -61,4 +66,4 @@ TODO
 
 ## AI usage statement
 
-TODO. Every use of an AI tool is logged in `reports/evidence/ai-usage-log.md`; the final statement is section 11 of the report.
+TODO. Every use of an AI tool is logged in `reports/evidence/ai-usage-log.md`; the final statement is a section of the report.

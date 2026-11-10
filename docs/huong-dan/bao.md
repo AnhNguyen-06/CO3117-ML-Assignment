@@ -1,5 +1,113 @@
 # Hướng dẫn công việc: Bảo
 
+Bản đồng bộ 10/11/2026. **Hoàn thành 17/11**, giữ review và minh chứng. Quy tắc ở [QUY-UOC](../QUY-UOC.md), lịch tổng ở [GIAO-VIEC](../GIAO-VIEC.md). Phần lịch sử được giữ đầy đủ phía cuối; checklist bên dưới là phần hiện hành.
+
+## Tiến trình và ánh xạ việc cũ → việc mới
+
+| Việc cũ | Trạng thái có bằng chứng | Liên hệ hiện tại |
+|---|---|---|
+| BA-3.2 | PR #10/#15 đã đóng, chưa merge; không coi là đã hoàn tất code vào main | BA1.1 dùng PR #17 hoặc PR thay thế |
+| BA-3.3, BA-3.4, BA-4.2 | Code và bảy lượt E7 đã có trên nhánh bàn giao; chưa tự tick hoàn tất trên main | BA1.1, BA2.1 |
+| BA-3.6 | Khung báo cáo cần link/quyền truy cập để xác nhận | BA1.3 |
+| BA-4.6, BA-4.7 | E3/E4 tiếp tục trên nền v0, giữ mô hình và số cấu hình đã chốt | BA1.2 |
+| BA-4.8, BA-5.7 | feature_io/lưu ma trận truyền thống chuyển cho Quang Anh | AN2.1, AN3.3; Bảo vẫn giữ biểu diễn TabNet |
+| BA-3.5, BA-4.1, BA-5.1, BA-5.4, BA-6.1 | Decision/E10/MLP không còn bắt buộc; giữ code/kết quả trên nhánh cũ | Không phải làm tiếp để tick lịch cũ |
+| BA-5.2, BA-5.3 | TabNet test và biểu diễn học được vẫn giữ | BA3.1, BA3.2 |
+| BA-6.3, BA-6.4 | Ghép/xuất báo cáo theo hạn 17/11 | BA4.1, BA4.2 |
+| Các mục review, tự học, hồ sơ chưa đủ minh chứng | Giữ nội dung nguồn, xác nhận thực tế, không tự tick | Review vẫn theo vòng ba người |
+
+<!-- CURRENT-BEGIN -->
+## Việc của Bảo: pipeline deep learning, co giãn và PCA, báo cáo
+
+Lịch 10/11 – 17/11/2026. Bản gốc: [GIAO-VIEC.md](../GIAO-VIEC.md); quy tắc: [QUY-UOC.md](../QUY-UOC.md). Có chỗ khác nhau thì theo hai file đó.
+
+### Tóm tắt
+
+- **File sở hữu:** `scaling_reduction.py`, `tabnet_data.py`, `tabnet_pipeline.py`, `tabnet_experiments.py`; trong `configs/kick.yaml` là `grid.E3`, `E4`, `tabnet`; khung và bản PDF của báo cáo.
+- **Thí nghiệm:** E3 (co giãn), E4 (PCA), E7 (TabNet: validation và test).
+- **Báo cáo:** mục 1, 4.3 (E3, E4), 6 (TabNet), 9 (AI usage), References; dựng khung, ghép, xuất PDF.
+- **Việc khác:** biểu diễn TabNet `.npy`.
+- **PR của bạn do Anh duyệt. Bạn duyệt PR của Thành** (trong ngày), kể cả PR `giam-tai`.
+
+### Mốc và họp
+
+| Mốc | Hạn | Phần của bạn |
+|---|---|---|
+| M1a: chốt preprocessing | T5 12/11, họp 21:00 | E3, E4 đã merge; PR TabNet đã mở; khung báo cáo |
+| M1b: xong CV mô hình | T7 14/11, 23:59 | TabNet trên `main` với cấu hình cuối; nháp 1, 4.3 |
+| M2: kết quả test, nháp báo cáo | T2 16/11, họp 21:00 | TabNet trên test, `.npy`, nháp 6 |
+| M3: hoàn tất bài | T3 17/11, 21:00 | ghép báo cáo, `report.pdf` merge trước 17:00 |
+
+Họp: T3 10/11 21:00 (khởi động), T5 12/11 21:00 (M1a, mang lựa chọn thắng của E3, E4), T2 16/11 21:00 (M2, chốt % đóng góp).
+
+### Checklist
+
+Hạn của việc có PR là hạn **mở PR**.
+
+#### M1a (T3 10/11 – T5 12/11)
+
+- [ ] **BA1.1. Đưa TabNet lên `main` qua PR riêng** — mở PR T4 11/11
+  - Cập nhật PR #17 hoặc mở PR mới. Từ nhánh `bao` chỉ lấy file TabNet:
+    ```bash
+    git checkout origin/bao -- modules/tabnet_data.py modules/tabnet_pipeline.py modules/tabnet_experiments.py reports/results/E7.csv
+    ```
+  - **Không** mang `cleaning.py`, `missing.py` (bản trên `main` mới hơn), `decision.py`, `models_mlp.py`, `mlp.csv`. Các phần này để nguyên trên nhánh cũ.
+  - Xong khi: Anh approve; `pytest -q` đạt; import được trong notebook.
+- [ ] **BA1.2. E3 và E4** — mở PR T5 12/11, 12:00
+  - E3: none, standard, MinMax [0, 1], MinMax [−1, 1] × LR, LinearSVC (8). Hoà thì giữ standard.
+  - E4: PCA trên khối cột số: không, 90%, 95% × LR, LinearSVC, RF (9). So cùng lúc F1-macro CV, số chiều giữ lại và thời gian fit. Nếu gần ngang điểm (trong một fold std), giải thích lựa chọn đơn giản hơn dựa trên số bước, số chiều và chi phí; không mặc định bật PCA chỉ vì mức giảm nằm trong một std.
+  - Đầu ra: `E3.csv`, `E4.csv`, hình, bảng số thành phần PCA giữ lại ở 90% và 95%; 3–5 câu mỗi đợt.
+  - Xong khi: 17 dòng; Anh approve.
+- [ ] **BA1.3. Khung báo cáo** (Google Docs hoặc Overleaf) — hạn T4 11/11
+  - Theo khung 9 mục ở mục 6 của [GIAO-VIEC.md](../GIAO-VIEC.md); dưới mỗi mục ghi tên người viết; cả ba mở và sửa được; gửi link nhóm.
+- [ ] **BA1.4. Duyệt PR của Thành** (`giam-tai`, E1a, sau đó E5, E6) — trong ngày
+  - Đọc diff, kiểm cấu hình, nguồn số, không xoá dòng cũ.
+
+#### M1b (T6 13/11 – T7 14/11)
+
+- [ ] **BA2.1. Cấu hình TabNet cuối** — mở PR T6 13/11
+  - Chọn từ 7 lần chạy trong `E7.csv` theo AUC và F1-macro trên **validation** (không nhìn test); ghi vào khối `tabnet`.
+  - Vẽ đường loss train và AUC validation theo epoch → `reports/figures/E7_curves.png`.
+  - Ghi rõ: E7 chỉ có một lần validation, không có fold std (số 0 trong CSV không có nghĩa là ổn định).
+- [ ] **BA2.2. Nháp mục 1 và 4.3** (E3, E4) — hạn T7 14/11
+  - Mỗi đợt có bảng hoặc hình mean ± std và 3–5 câu.
+
+#### M2 (CN 15/11 – T2 16/11)
+
+- [ ] **BA3.1. TabNet trên test, đúng một lần** — mở PR CN 15/11, 18:00
+  - Dùng cấu hình chốt ở BA2.1.
+  - `reports/results/E6/tabnet.csv`, cùng tên cột với `final_eval`: `accuracy_default`, `precision_kick_default`, `recall_kick_default`, `f1_macro_default`, `roc_auc_default`, `fit_time_s`.
+  - `reports/results/preds/tabnet.csv`: `test_idx`, `y_true`, `score`, `pred_default`.
+  - Gửi Anh ô notebook qua PR. Xong khi: Anh gộp được vào bảng cuối.
+- [ ] **BA3.2. Biểu diễn TabNet** (đầu ra encoder cho train và test) lưu `features/tabnet_*.npy`, giao Anh đưa lên Release — hạn CN 15/11
+  - Shape khớp số dòng train/test.
+- [ ] **BA3.3. Nháp mục 6** — hạn T2 16/11
+  - TabNet so với mô hình truyền thống tốt nhất trên **cùng tập test**: metric, thời gian huấn luyện, nhận xét. TabNet thua cũng là kết quả hợp lệ.
+  - Giờ công tuần vào `reports/evidence/hours/bao.csv`.
+
+#### M3 (T3 17/11)
+
+- [ ] **BA4.1. Ghép báo cáo** — xong 12:00
+  - Nhận mục 8 từ Thành lúc 10:00. Viết mục 9 (AI usage, lấy từ `ai-usage-log.md`) và References.
+  - Trang đầu có link GitHub và Colab; hình và bảng đánh số, chú thích ghi rõ metric và số mẫu; mọi số khớp CSV.
+- [ ] **BA4.2. PDF cuối** — mở PR 14:00, merge trước 17:00
+  - Xuất `reports/report.pdf`, mở PR; Anh approve, Thành đọc chéo. Merge trước 17:00 để Anh gắn tag.
+  - Giờ công cuối.
+
+### Nhắc
+
+- Không push thẳng `main`, không tự merge; nhánh có mã việc (ví dụ `dl/BA1.1-tabnet`), chỉ stage file của việc đó.
+- Tập test chỉ dùng ở BA3.1. Seed cố định; notebook in kèm số trong báo cáo để so khi chạy lại.
+- Dùng AI thì thêm một dòng vào `reports/evidence/ai-usage-log.md`.
+<!-- CURRENT-END -->
+
+## Lịch sử phân công trước giảm tải - giữ nguyên nội dung
+
+> Nguồn: `b6f1b250c1cf8b0ba45627b81723ad25d2478798`. Phần dưới là tư liệu lịch sử, **không áp dụng lịch/phạm vi cũ** cho công việc hiện tại. Giữ nguyên checkbox và nội dung nguồn; chỉ lùi cấp tiêu đề để trình bày. Trạng thái mới được ghi ở phía trên, không sửa ngược lịch sử.
+
+<!-- HISTORY-BEGIN -->
+### Hướng dẫn công việc: Bảo
+
 Bạn làm phần điểm cộng deep learning: pipeline TabNet (E7). Thầy đã nhận TabNet (kế hoạch §2.2, câu 14) sau khi bác MLP, vì thầy xếp MLP vào pipeline truyền thống (câu 13). Ngoài E7, bạn làm MLP trong pipeline truyền thống, công cụ chọn ngưỡng quyết định (E10) mà cả nhóm dùng, và giữ báo cáo: khung, ghép nội dung, thống nhất hình bảng, xuất PDF. Từ 06/11 bạn nhận thêm phần co giãn và PCA Tuấn Anh để lại (E3, E4, mục 5.3), cùng `feature_io.py` và việc lưu mọi file đặc trưng nộp kèm. Lịch, luật ranh giới tuần, mốc, họp, quy trình, giao diện module và quy trình E6 chung nằm ở [README hướng dẫn](README.md).
 
 | | |
@@ -23,7 +131,7 @@ Mã việc `BA-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tê
 
 `clean` đã có trên `main` (PR #1, #11), nên E7 không cần bản chép trên nhánh `bao` nữa. `scaling_reduction.py` cũng đã có trên `main` từ PR #7; E3, E4 không cần viết module mới, chỉ cần lưới trong `kick.yaml` và lệnh chạy qua runner.
 
-## W3 · T2 02/11 – CN 08/11 · Dựng, cộng việc chia lại
+#### W3 · T2 02/11 – CN 08/11 · Dựng, cộng việc chia lại
 
 Mốc: M2 · CN 08/11. `models_mlp.py`, `decision.py` và link khung báo cáo phải có trước họp CN 08/11, vì hai người kia dùng chúng từ W4.
 
@@ -57,7 +165,7 @@ Mốc: M2 · CN 08/11. `models_mlp.py`, `decision.py` và link khung báo cáo p
   4. Chia link, quyền sửa cho cả nhóm.
 - [ ] `BA-3.7` Đọc · hạn CN 08/11: Arik & Pfister (2021), "TabNet: Attentive Interpretable Tabular Learning", AAAI, arXiv:1908.07442; README của `pytorch-tabnet` (github.com/dreamquark-ai/tabnet); Guo & Berkhahn (2016), "Entity Embeddings of Categorical Variables", arXiv:1604.06737.
 
-## W4 · T2 09/11 – CN 15/11 · Chạy trên CV, cấu hình nền v0
+#### W4 · T2 09/11 – CN 15/11 · Chạy trên CV, cấu hình nền v0
 
 Mốc: M3 · CN 15/11. Tuần này bạn dùng runner, `defaults` v0 và mọi mô hình có trên `main` từ CN 08/11, cùng code của chính bạn.
 
@@ -90,7 +198,7 @@ Mốc: M3 · CN 15/11. Tuần này bạn dùng runner, `defaults` v0 và mọi m
 - [ ] `BA-4.9` Tự học co giãn và PCA · hạn CN 15/11: Müller *Preprocessing and Scaling* (PDF 146–153) và *PCA* (154–169); Murphy §20.1 (687–695).
 - [ ] `BA-4.10` Nháp mục 5.3 · hạn CN 15/11: gạch đầu dòng và số của E3, E4. Mang lựa chọn thắng của E3, E4 tới họp (`QA-4.8`).
 
-## W5 · T2 16/11 – CN 22/11 · Lên tập test, đóng băng code
+#### W5 · T2 16/11 – CN 22/11 · Lên tập test, đóng băng code
 
 Mốc: M4 · CN 22/11. Tuần này bạn dùng `defaults` cuối, `final_eval` (Quang Anh) và `feature_io.py` của chính bạn, đều đã có trên `main` từ CN 15/11.
 
@@ -114,7 +222,7 @@ Mốc: M4 · CN 22/11. Tuần này bạn dùng `defaults` cuối, `final_eval` (
   4. References; Appendix (bảng cấu hình đầy đủ).
 - [ ] `BA-5.6` Họp M4 (CN 22/11): nhận mục 1–6 và 11 của hai người, bắt đầu thống nhất thuật ngữ, ký hiệu, hình, bảng, trích dẫn; trình bày khoảng 10 phút.
 
-## W6 · T2 23/11 – CN 29/11 · Tổng hợp, chốt báo cáo, chạy thử cuối, đóng gói, nộp
+#### W6 · T2 23/11 – CN 29/11 · Tổng hợp, chốt báo cáo, chạy thử cuối, đóng gói, nộp
 
 Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 
@@ -130,7 +238,7 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - [ ] `BA-6.4` PDF cuối · hạn T5 26/11, 20:00: xuất `reports/report.pdf`, mở PR để nó nằm trong tag `v1.0`, báo Quang Anh.
 - [ ] `BA-6.5` T6 27/11: Run all in ra số khác báo cáo thì sửa báo cáo ngay trong buổi sáng, xuất lại PDF và merge trước khi Quang Anh gắn tag `v1.0`.
 
-## Checklist 10 điểm của bạn
+#### Checklist 10 điểm của bạn
 
 - [ ] +5% · E7 là pipeline riêng theo các bước deep learning của đề §2, đánh giá trên cùng tập test, cùng metric, có CI và McNemar với pipeline truyền thống tốt nhất.
 - [ ] 40% · Scaler cấu hình được feature range của MinMax; PCA 90% và 95% (thêm 99%).
@@ -139,7 +247,7 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - [ ] 10% · File đặc trưng của cấu hình cuối (`.npy` hoặc `.h5` CSR) và biểu diễn TabNet, kèm manifest, trên Release `features-v1`.
 - [ ] Mục 1, 2 (MLP, TabNet), 5.3, 6 (MLP), 11 đúng hạn CN 22/11; mục 7 (E10), 8 đúng hạn T3 24/11; `report.pdf` giao Quang Anh trước 20:00 T5 26/11.
 
-## Lỗi hay gặp
+#### Lỗi hay gặp
 
 - Dò E7 bằng cách nhìn tập test tới khi TabNet thắng: rò rỉ.
 - Đưa NaN vào TabNet: phải điền trước.
@@ -149,3 +257,4 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - Gọi MLP là pipeline deep learning trong báo cáo, trong khi thầy đã xếp nó vào pipeline truyền thống.
 - Đặt scaler sau ColumnTransformer: `MinMaxScaler` từ chối ma trận thưa; runner đã đặt scaler trong nhánh số, đừng dời nó.
 - Lưu file đặc trưng bằng pipeline fit trên cả train lẫn test: rò rỉ.
+<!-- HISTORY-END -->

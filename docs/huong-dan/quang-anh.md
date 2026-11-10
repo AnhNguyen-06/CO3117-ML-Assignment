@@ -1,5 +1,120 @@
 # Hướng dẫn công việc: Quang Anh
 
+Bản đồng bộ 10/11/2026. **Hoàn thành 17/11**, giữ review và minh chứng. Quy tắc ở [QUY-UOC](../QUY-UOC.md), lịch tổng ở [GIAO-VIEC](../GIAO-VIEC.md). Phần lịch sử được giữ đầy đủ phía cuối; checklist bên dưới là phần hiện hành.
+
+## Tiến trình và ánh xạ việc cũ → việc mới
+
+| Việc cũ | Trạng thái có bằng chứng | Liên hệ hiện tại |
+|---|---|---|
+| QA-3.1 đến QA-3.5 | Code W3 đã merge qua PR #8; giữ ghi nhận đóng góp | Nền evaluation, plotting, encoding, FeatureBuilder |
+| QA-3.9 | Repo đã chuyển chủ; quyền, địa chỉ và Run all cần kiểm riêng | AN1.1, không tự tick toàn bộ việc cũ |
+| QA-4.1, QA-4.2 | Đã chạy E2/E8 local ngày 07/11; chưa coi hoàn tất theo chuẩn Colab/review/merge | AN1.3 |
+| QA-4.3, QA-4.4 | E9 và dò k-NN/NB đã chạy local; code/test/CSV/hình được bảo toàn, không xóa | Phần mở rộng, không bắt buộc test/báo cáo |
+| QA-4.8, QA-4.9 | Chuyển việc chốt defaults và notebook theo chuỗi mới | AN1.5, AN1.4 |
+| TA-4.4 → BA-4.8; BA-5.7 | Chuyển chủ feature_io/lưu đặc trưng theo giảm tải | AN2.1, AN3.3; bản local đã có không được ghi đè |
+| QA-5.2 | Bỏ yêu cầu module tổng hợp riêng/McNemar, giữ bảng E6 | AN3.2 |
+| QA-5.5, QA-5.6, QA-6.8 đến QA-6.10 | README, soát lịch sử, phát hành và zip vẫn phải làm | AN3.4, AN4.1, AN4.2 |
+| QA-3.6, QA-3.11; các việc tự học/hồ sơ | Chưa đủ minh chứng trong repo; giữ chờ xác nhận với người phụ trách | Không tự tick hoặc xóa khi đổi lịch |
+
+<!-- CURRENT-BEGIN -->
+## Việc của Anh (Quang Anh): repo, notebook, mã hoá và đặc trưng, so sánh cuối, đóng gói
+
+Lịch 10/11 – 17/11/2026. Bản gốc: [GIAO-VIEC.md](../GIAO-VIEC.md); quy tắc: [QUY-UOC.md](../QUY-UOC.md). Có chỗ khác nhau thì theo hai file đó.
+
+### Tóm tắt
+
+- **File sở hữu:** runner (`experiment_runner.py`, `pipeline_slots.py`, `grid_expansion.py`, `results_store.py`, `model_registry.py`), `config.py`, `data_download.py`, `encoding.py`, `feature_engineering.py`, `evaluation.py`, `plotting.py`, `feature_io.py` (mới); `notebooks/kick_pipeline.ipynb`; trong `configs/kick.yaml` là khoá chung, `defaults`, `grid.E0`, `E2`, `E8`; `README.md`, `requirements.txt`.
+- **Thí nghiệm:** E0 (mức sàn), E2 (mã hoá), E8 (đặc trưng thống kê), E6 của Dummy và bảng tổng hợp.
+- **Báo cáo:** mục 3 (thiết kế pipeline), 4.2 (E2, E8), 5 (so sánh cuối), 7 (kết luận).
+- **Việc khác:** README, repo public, tag, Run all, zip, Release file đặc trưng.
+- **PR của bạn do Thành duyệt. Bạn duyệt PR của Bảo** (trong ngày), và kiểm PR `giam-tai` của Thành.
+
+### Mốc và họp
+
+| Mốc | Hạn | Phần của bạn |
+|---|---|---|
+| M1a: chốt preprocessing | T5 12/11, họp 21:00 | E0, E2, E8 đã merge; PR `defaults` merge trước T6 13/11, 10:00 |
+| M1b: xong CV mô hình | T7 14/11, 23:59 | `feature_io.py` đã merge; nháp 3, 4.2 |
+| M2: kết quả test, nháp báo cáo | T2 16/11, họp 21:00 | E6 Dummy, bảng so sánh cuối, Release, README, nháp 5, 7 |
+| M3: hoàn tất bài | T3 17/11, 21:00 | tag `v1.0`, Run all, zip gửi Thành 20:00 |
+
+Họp: T3 10/11 21:00 (khởi động), T5 12/11 21:00 (M1a, bạn chốt `defaults`), T2 16/11 21:00 (M2, chốt % đóng góp).
+
+### Checklist
+
+Hạn của việc có PR là hạn **mở PR**.
+
+#### M1a (T3 10/11 – T5 12/11)
+
+- [ ] **AN1.1. Repo** — hạn T3 10/11
+  - Repo ở `AnhNguyen-06`; địa chỉ trong notebook và README đúng; Thành, Bảo có quyền Write.
+  - **Giữ** bảo vệ nhánh `main` (cần 1 approval). Xong khi: không ai push thẳng được `main`.
+- [ ] **AN1.2. Sửa dòng nhật ký AI ngày 09/11** của bạn trong `reports/evidence/ai-usage-log.md` — hạn T3 10/11
+  - Đã sửa nội dung về UTF-8 trong bản đồng bộ; chờ review/merge. Xong khi: đọc được trên GitHub.
+- [ ] **AN1.3. E0, E2, E8** — mở PR T5 12/11, 12:00
+  - E0 chạy lại (cấu hình đã bỏ `feature_selection`); số E0 của LR giữ khoảng 0,655.
+  - E2: one-hot (`min_frequency` 10), ordinal, target × LR (3). Ghi số cột sau mã hoá và thời gian fit.
+  - E8: không thêm / `price_ratios` / `group_stats` / cả hai × LR, RF (8), không bật `usage`. Bàn giao CSV, cấu hình, nguồn chạy của phần đã chạy local và xác nhận tái lập.
+  - RF của E2 đã chạy: bàn giao kèm, ghi rõ "tham khảo", không nằm trong lưới bắt buộc.
+  - Đầu ra: `E0.csv`, `E2.csv`, `E8.csv`, hình; 3–5 câu mỗi đợt. Thành approve.
+- [ ] **AN1.4. Notebook** — mở PR T5 12/11
+  - Hình `plot_ablation` dưới mỗi đợt; Run all bản dev (`FULL_RUN = False`), ghi thời gian chạy. PR xoá output.
+- [ ] **AN1.5. Chốt `defaults` cuối** — mở PR T5 12/11, 23:59; merge trước T6 13/11, 10:00
+  - Trong họp 12/11, từ lựa chọn thắng của E1a, E2, E3, E4, E8: F1-macro CV cao nhất; chênh dưới một fold std thì giữ cách đơn giản hơn.
+  - Ghi lý do từng khoá (biên bản và mô tả PR). Thành duyệt ngay để E5 chạy được.
+- [ ] **AN1.6. Duyệt PR của Bảo** (TabNet, E3, E4, cấu hình TabNet) — trong ngày
+  - PR TabNet: kiểm chỉ có file TabNet, không mang `cleaning.py`, `missing.py`, `decision.py`, `models_mlp.py`, `mlp.csv`; `pytest -q` đạt.
+- [ ] Kiểm chuyên môn và quy trình PR `giam-tai` của Thành (T3 10/11).
+
+#### M1b (T6 13/11 – T7 14/11)
+
+- [ ] **AN2.1. `feature_io.py`** — mở PR T6 13/11
+  - Lưu ma trận sau tiền xử lý của cấu hình cuối: `build_pipeline(...)[:-1]`, fit trên train, test chỉ `transform`.
+  - `.h5` dạng CSR (`h5py`: `data`, `indices`, `indptr`, `shape`), nhãn ở `.npy`. Có test đọc lại đúng shape.
+- [ ] **AN2.2. Nháp mục 3 và 4.2** — hạn T7 14/11
+  - Mục 3: sơ đồ pipeline, các khoá cấu hình, CV 5 fold, tập test cố định. Mục 4.2: E2, E8.
+
+#### M2 (CN 15/11 – T2 16/11)
+
+- [ ] **AN3.1. E6 cho Dummy**: gọi thẳng `final_eval` (không có E5) → `reports/results/E6/dummy.csv` — hạn CN 15/11
+- [ ] **AN3.2. Bảng so sánh cuối** trong notebook — mở PR T2 16/11, 12:00
+  - Gộp `reports/results/E6/*.csv` thành `E6_final.csv`; bảng accuracy, precision, recall, F1 lớp kick, F1-macro, ROC-AUC, thời gian fit.
+  - Confusion matrix của LR, SVM, RF, TabNet → `reports/figures/E6_confusion.png`. Thêm ô TabNet do Bảo gửi.
+  - Xong khi: Run all trên runtime mới đạt.
+- [ ] **AN3.3. Release đặc trưng** — hạn T2 16/11
+  - Chạy `feature_io.py` trên cấu hình cuối; đưa `.h5`, `.npy` lên GitHub Release `features-v1` cùng file `.npy` của Bảo (file không commit). Link ghi vào README.
+- [ ] **AN3.4. README** đủ mục đề §5 — hạn T2 16/11
+  - Môn, mã môn, học kỳ, năm học; giảng viên; thành viên (mỗi người tự điền họ tên, MSSV, email); mục tiêu; cách chạy; cấu trúc thư mục; link báo cáo, Colab, Release.
+  - Xong khi: không còn TODO, trừ link báo cáo.
+- [ ] **AN3.5. Nháp mục 5 và 7**, gửi nhóm trước họp — hạn T2 16/11, 18:00
+  - Mục 7 có giới hạn: một seed, một tập test, lưới nhỏ; mỗi người góp 2–3 ý trong họp.
+  - Giờ công tuần vào `reports/evidence/hours/quang-anh.csv`.
+
+#### M3 (T3 17/11)
+
+- [ ] **Duyệt PR `report.pdf`** của Bảo (approve trước 17:00).
+- [ ] **AN4.1. Phát hành** — xong 19:00
+  - Soát lịch sử trước public theo QA-5.6 cũ. Notebook, README (phiên bản/thời gian thử) và PDF cuối đều qua review/merge; đặt `REF = "v1.0"` qua PR, gắn tag lên commit cuối đó.
+  - Clone theo tag, Run all runtime mới không secret. Không dời tag đã push; nếu cần sửa thì tạo phiên bản mới, kiểm và đóng gói đúng phiên bản đã đạt.
+- [ ] **AN4.2. Đóng zip** `CO3117_CC02_Group09.zip` — gửi Thành trước 20:00
+  - `notebooks/` (bản đã chạy, giữ output), `modules/`, `reports/` (có `report.pdf`), `features/` (file trên Release).
+  - Giờ công cuối.
+
+### Nhắc
+
+- Không push thẳng `main`, không tự merge; nhánh có mã việc, chỉ stage file của việc đó.
+- Notebook là của bạn: người khác gửi ô cần thêm qua PR.
+- Run all lỗi trên runtime mới: `requirements.txt` chỉ pin `pytorch-tabnet`; `FULL_RUN = False` đọc CSV đã có; thử từ M2, không đợi ngày cuối.
+- Dùng AI thì thêm một dòng vào `reports/evidence/ai-usage-log.md`.
+<!-- CURRENT-END -->
+
+## Lịch sử phân công trước giảm tải - giữ nguyên nội dung
+
+> Nguồn: `b6f1b250c1cf8b0ba45627b81723ad25d2478798`. Phần dưới là tư liệu lịch sử, **không áp dụng lịch/phạm vi cũ** cho công việc hiện tại. Giữ nguyên checkbox và nội dung nguồn; chỉ lùi cấp tiêu đề để trình bày. Trạng thái mới được ghi ở phía trên, không sửa ngược lịch sử.
+
+<!-- HISTORY-BEGIN -->
+### Hướng dẫn công việc: Quang Anh
+
 Bạn giữ hai thứ. Thứ nhất là chuẩn đánh giá của cả nhóm: metric, khoảng tin cậy, kiểm định, phong cách hình, bảng tổng hợp cuối mà báo cáo lấy số, cùng phần đặc trưng: mã hoá (E2), đặc trưng thống kê (E8), chọn đặc trưng (E9). Thứ hai, từ 06/11, là phần hạ tầng Tuấn Anh để lại: bạn làm chủ repo, giữ runner và notebook nộp, chốt `defaults` cuối, và lo để ai clone repo về, mở notebook trên Colab mới rồi bấm Run all cũng ra đúng số trong báo cáo. Lịch, luật ranh giới tuần, mốc, họp, quy trình, giao diện module và quy trình E6 chung nằm ở [README hướng dẫn](README.md).
 
 | | |
@@ -17,7 +132,7 @@ Mã việc `QA-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tê
 
 Việc bạn nhận thêm nặng nhất ở W6, khi bạn vừa tổng hợp E6 vừa gắn tag và đóng zip. Vì vậy hai việc soát số liệu và README bản cuối có Thành làm cùng (`TH-6.9`), và notebook nên có đủ ô cho mọi đợt từ cuối W5, để W6 chỉ còn chạy.
 
-## W3 · T2 02/11 – CN 08/11 · Dựng, cộng bàn giao từ Tuấn Anh
+#### W3 · T2 02/11 – CN 08/11 · Dựng, cộng bàn giao từ Tuấn Anh
 
 Mốc: M2 · CN 08/11.
 
@@ -40,7 +155,7 @@ Mốc: M2 · CN 08/11.
   3. Viết ra ba điều bạn chưa hiểu và hỏi trong họp CN 08/11; Tuấn Anh để lại giải thích trong mô tả PR #7.
 - [ ] `QA-3.11` Gửi email báo thầy nhóm còn ba người (Thành soạn, `TH-3.8`) trong luồng email cũ · ngay trong ngày nhận bản soạn, muộn nhất T3 10/11. Chép nguyên văn câu trả lời vào kế hoạch §2 và báo nhóm.
 
-## W4 · T2 09/11 – CN 15/11 · Chạy trên CV, cấu hình nền v0
+#### W4 · T2 09/11 – CN 15/11 · Chạy trên CV, cấu hình nền v0
 
 Mốc: M3 · CN 15/11. Tuần này bạn dùng runner, `defaults` v0, LR và Random Forest có trên `main` từ CN 08/11, cùng code của chính bạn.
 
@@ -69,7 +184,7 @@ Mốc: M3 · CN 15/11. Tuần này bạn dùng runner, `defaults` v0, LR và Ran
   4. Run all trên runtime mới: không lỗi; xoá output rồi mới commit.
 - [ ] `QA-4.10` Nháp mục 4.1–4.3 (trước là `TA-4.6`) · hạn CN 15/11: repo, cấu hình, runner, pipeline nền, tái lập; sơ đồ pipeline nền. Lấy từ code bạn vừa đọc ở `QA-3.10`.
 
-## W5 · T2 16/11 – CN 22/11 · Lên tập test, đóng băng code
+#### W5 · T2 16/11 – CN 22/11 · Lên tập test, đóng băng code
 
 Mốc: M4 · CN 22/11. Tuần này bạn dùng `defaults` cuối và `decision.py` (Bảo), đã có trên `main` từ ranh giới trước.
 
@@ -88,7 +203,7 @@ Mốc: M4 · CN 22/11. Tuần này bạn dùng `defaults` cuối và `decision.p
 - [ ] `QA-5.6` Chuẩn bị chuyển public (trước là `TA-5.5`) · hạn CN 22/11: soát lịch sử commit xem có token, mật khẩu, file lớn hay thông tin cá nhân không muốn công khai (`git log -p | grep -n -i -E "ghp_|gho_|token|password"` rồi đọc từng chỗ khớp). Giữ `docs/huong-dan/`, vì nó là minh chứng làm việc nhóm và việc dùng AI đã khai.
 - [ ] `QA-5.7` Ô notebook cho W5 · hạn CN 22/11: mục E6 (đọc `E6_final.csv`, ô đối chiếu cuối gọi `compare_with_final`), TabNet (Bảo dán ô trong PR của mình), E10 (`plot_thresholds`), lưu đặc trưng (Bảo dán ô gọi `feature_io.py`). Run all trên runtime mới; ghi thời gian chạy.
 
-## W6 · T2 23/11 – CN 29/11 · Tổng hợp, chốt báo cáo, chạy thử cuối, đóng gói, nộp
+#### W6 · T2 23/11 – CN 29/11 · Tổng hợp, chốt báo cáo, chạy thử cuối, đóng gói, nộp
 
 Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11. Tuần này là chuỗi nối tiếp có giờ cố định (README hướng dẫn, mục "Phải có trên `main`").
 
@@ -112,7 +227,7 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11. Tuần 
 - [ ] `QA-6.5` Nếu nhóm cần hỏi thầy (nơi nộp, cách quy đổi % đóng góp), gửi email trong luồng cũ ngay trong ngày Thành soạn xong.
 - [ ] `QA-6.11` T7 28/11 – T2 30/11: trực sự cố (trước là `TA-6.8`). Phải sửa sau khi nộp thì gắn `v1.1`, đổi `REF`, báo Thành nộp lại.
 
-## Checklist 10 điểm của bạn
+#### Checklist 10 điểm của bạn
 
 - [ ] 40% · Mã hoá chọn được (one-hot, ordinal, target); đặc trưng thống kê đúng chữ "mean, std" của đề; chọn đặc trưng nằm trong pipeline; mọi bước chọn được bằng `kick.yaml`.
 - [ ] 25% · E2, E8, E9 có CSV, hình có thanh sai số, 3–5 câu giải thích; E6 có CI bootstrap và McNemar; mọi hình vẽ từ CSV.
@@ -121,7 +236,7 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11. Tuần 
 - [ ] +5% · Repo public, README bảy mục, link repo nằm trong notebook và trong báo cáo.
 - [ ] Mọi số trong báo cáo khớp `E6_final.csv` và Run all.
 
-## Lỗi hay gặp
+#### Lỗi hay gặp
 
 - Chọn mô hình, ngưỡng hay cột dựa vào test. Mỗi mô hình chỉ đánh giá trên test một lần, ở W5.
 - TargetEncoder hay thống kê nhóm fit ngoài Pipeline: rò nhãn, điểm CV đẹp giả.
@@ -132,3 +247,4 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11. Tuần 
 - Sửa mặc định của một khe trong `pipeline_slots.py` mà không sửa `defaults` v0 (hoặc ngược lại): số chạy trước và sau khi module thật vào `main` sẽ khác nhau mà không ai biết vì sao.
 - `requirements.txt` kéo NumPy về bản khác bản của Colab: Colab bắt khởi động lại runtime và Run all dừng giữa chừng.
 - Để token trong notebook, hoặc in token ra output khi clone lỗi. Commit notebook còn output. Dời một tag đã push.
+<!-- HISTORY-END -->

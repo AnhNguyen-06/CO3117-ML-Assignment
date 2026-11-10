@@ -87,13 +87,10 @@ def test_set_seed_is_reproducible():
     assert np.allclose(a, np.random.rand(3))
 
 
-def test_discrete_mask_marks_both_categorical_branches(cfg):
-    """E9's mutual_info needs cat__ and cat_high__ columns as discrete, num__ as continuous."""
+def test_column_transformer_has_three_branches(cfg):
+    """Output columns carry the branch prefix: num__, cat__ (low cardinality) and cat_high__."""
     X, y = kick_like()
     pipe, _ = pipeline_slots.assemble({**expand_grid("T", cfg)[0], "high_cardinality_cols": ["Model"]})
     pipe.fit(X, y)
     names = pipe.named_steps["prep"].get_feature_names_out()
-    mask = pipeline_slots.discrete_mask(names)
-    prefixes = {n.split("__")[0] for n in names}
-    assert prefixes == {"num", "cat", "cat_high"}
-    assert all(m == (not n.startswith("num__")) for n, m in zip(names, mask))
+    assert {n.split("__")[0] for n in names} == {"num", "cat", "cat_high"}

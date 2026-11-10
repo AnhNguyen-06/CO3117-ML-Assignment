@@ -1,5 +1,119 @@
 # Hướng dẫn công việc: Thành
 
+Bản đồng bộ 10/11/2026. **Hoàn thành 17/11**, giữ review và minh chứng. Quy tắc ở [QUY-UOC](../QUY-UOC.md), lịch tổng ở [GIAO-VIEC](../GIAO-VIEC.md). Phần lịch sử được giữ đầy đủ phía cuối; checklist bên dưới là phần hiện hành.
+
+## Tiến trình và ánh xạ việc cũ → việc mới
+
+| Việc cũ | Trạng thái có bằng chứng | Liên hệ hiện tại |
+|---|---|---|
+| TH-3.1, TH-3.2 (cây) | Code đã merge qua PR #1, #4, #11 | Nền cleaning/imputation và mô hình cây |
+| TH-3.2 (EDA), TH-3.3, TH-3.4 | PR #6, #12, #13 đã merge; giữ công việc và kết quả EDA/E1b | TH1.3 so thêm F1, không làm lại EDA/E1b từ đầu |
+| TH-4.1 | Thu gọn E1a còn ba imputer trên LR | TH1.3 |
+| TH-4.2 (RF), TH-4.6 (LR/SVM) | Chuyển E5 sang defaults cuối; bỏ DT/SVC-RBF khỏi phạm vi bắt buộc | TH2.1, RF vẫn tám cấu hình |
+| TH-5.1, TH-5.6 | E6 của LR/LinearSVC/RF; bỏ DT/SVC-RBF và E10 | TH3.1 |
+| TH-3.7, TH-3.9, TH-5.3, TH-6.4 | Minh chứng/LMS vẫn giữ; ba biên bản cũ có trên nhánh, chờ merge; không suy ra ảnh/email đã đủ | TH1.2, TH1.5, TH3.4 |
+| TH-3.8 | Hồ sơ/email chưa có xác nhận đầy đủ trong main; không bỏ mất việc | Xác nhận trong biên bản, Quang Anh gửi theo luồng cũ nếu chưa gửi |
+| TH-5.4, TH-6.1, TH-6.3 | Chuyển chốt đóng góp và mục Teamwork theo lịch mới | TH4.1 |
+| TH-6.5, TH-6.6 | Kiểm zip và nộp bài vẫn giữ | TH4.3 |
+
+<!-- CURRENT-BEGIN -->
+## Việc của Thành: thiếu dữ liệu, ba mô hình truyền thống, minh chứng, nộp bài
+
+Lịch 10/11 – 17/11/2026. Bản gốc: [GIAO-VIEC.md](../GIAO-VIEC.md); quy tắc: [QUY-UOC.md](../QUY-UOC.md). Có chỗ khác nhau thì theo hai file đó.
+
+### Tóm tắt
+
+- **File sở hữu:** `eda.py`, `cleaning.py`, `missing.py`, `models_linear.py`, `models_tree.py`; trong `configs/kick.yaml` là `grid.E1a` và `models.*`; thư mục `reports/evidence/`.
+- **Thí nghiệm:** E1a (điền thiếu), E5 (LR, LinearSVC, RF), E6 của ba mô hình đó.
+- **Báo cáo:** mục 2 (EDA), 4.1 (E1a, E1b), 4.4 (E5), 8 (Teamwork).
+- **Việc khác:** biên bản họp, báo cáo tiến độ, theo dõi LMS, nộp bài.
+- **PR của bạn do Bảo duyệt. Bạn duyệt PR của Anh** (trong ngày).
+
+### Mốc và họp
+
+| Mốc | Hạn | Phần của bạn |
+|---|---|---|
+| M1a: chốt preprocessing | T5 12/11, họp 21:00 | E1a đã merge; duyệt PR `defaults` của Anh trước T6 13/11, 10:00 |
+| M1b: xong CV mô hình | T7 14/11, 23:59 | E5 ba mô hình đã merge, chạy trên `defaults` cuối |
+| M2: kết quả test, nháp báo cáo | T2 16/11, họp 21:00 | E6 ba mô hình; nháp 2, 4.1, 4.4 |
+| M3: hoàn tất bài | T3 17/11, 21:00 | mục 8; kiểm zip; nộp nếu nơi nộp đã mở |
+
+Họp: T3 10/11 21:00 (khởi động), T5 12/11 21:00 (M1a), T2 16/11 21:00 (M2, chốt % đóng góp). Bạn ghi biên bản theo `reports/evidence/meetings/_template.md`, lưu trong 24 giờ.
+
+### Checklist
+
+Hạn của việc có PR là hạn **mở PR**.
+
+#### M1a (T3 10/11 – T5 12/11)
+
+- [ ] **TH1.1. Đưa `giam-tai` vào `main`** — hạn T3 10/11
+  - Push nhánh, mở PR `giam-tai` → `main`. Anh kiểm chuyên môn và quy trình, Bảo approve.
+  - Xong khi: PR merge; ba người pull về, `pytest -q` đạt.
+- [ ] **TH1.2. LMS và đăng ký nhóm** — hạn T3 10/11
+  - Xem hạn nộp, nơi nộp, lịch báo cáo tiến độ (đề §7); ghi nguồn và ngày xem vào biên bản.
+  - Kiểm Google Sheet đăng ký nhóm còn đúng 3 tên (đề §6), chụp ảnh.
+  - Hạn sớm hơn 17/11 thì báo nhóm ngay.
+- [ ] **TH1.3. E1a** — mở PR T4 11/11
+  - `run_batch("E1a", cfg, X_train, y_train, run_by="Thành")`: mean, median, iterative × LR (3 cấu hình).
+  - Đầu ra: `reports/results/E1a.csv`, `reports/figures/E1a_imputer.png` (có thanh sai số).
+  - 3–5 câu: đặt cạnh E1b (RMSE) để xem khôi phục tốt hơn có làm F1 tốt hơn không. Hoà thì giữ median.
+  - Xong khi: 3 dòng trong CSV; Bảo approve, đã merge.
+- [ ] **TH1.4. Duyệt PR của Anh** (E0, E2, E8, notebook, `defaults`) — trong ngày
+  - Kiểm cấu hình, nguồn số, tên file, không xoá dòng cũ; chạy test phù hợp.
+- [ ] **TH1.5. Biên bản** họp 10/11 và 12/11 (`meetings/2026-11-10.md`, `2026-11-12.md`) — hạn T6 13/11
+  - Biên bản 12/11 ghi `defaults` cuối và lý do từng khoá.
+
+#### M1b (T6 13/11 – T7 14/11)
+
+- [ ] **TH2.1. E5 cho ba mô hình** — mở PR T7 14/11, 18:00
+  - Chỉ chạy **sau khi PR `defaults` đã merge**: `git pull` trước.
+  - Chạy `E5-random_forest` (8) trước vì chậm nhất, rồi `E5-logreg` (8), `E5-linear_svm` (6).
+  - Đầu ra: `E5-logreg.csv`, `E5-linear_svm.csv`, `E5-random_forest.csv`; hình F1-macro theo `C` cho LR và SVM, theo cấu hình cho RF.
+  - Xong khi: 22 dòng trên `defaults` cuối; ghi cấu hình thắng; Bảo approve.
+  - RF giữ đúng 8 cấu hình, E5 tổng 22 cấu hình/110 lượt fit. Không tự bỏ trục `min_samples_leaf`. Chậm thì báo nhóm điều phối thời gian/máy chạy trong hạn 17/11; đổi phạm vi cần quyết định nhóm mới.
+- [ ] **TH2.2. Nháp mục 2 và 4.1** trong lúc E5 chạy — hạn T7 14/11
+  - Mục 2 dùng các `eda_*.csv`, hình và `eda_findings_decisions.md` đã có.
+  - Mỗi đợt có bảng hoặc hình mean ± std và 3–5 câu.
+
+#### M2 (CN 15/11 – T2 16/11)
+
+- [ ] **TH3.1. E6 cho LR, SVM, RF** — mở PR CN 15/11, 18:00
+  - Dùng đoạn code ở mục 7 của [GIAO-VIEC.md](../GIAO-VIEC.md) (chỉ xét dòng E5 chạy trên `defaults` cuối).
+  - Mỗi mô hình đánh giá test **đúng một lần**.
+  - Đầu ra: `reports/results/E6/<mô hình>.csv`, `reports/results/preds/<mô hình>.csv` (3 cặp file).
+- [ ] **TH3.2. Hình diễn giải** — hạn T2 16/11
+  - `reports/figures/E6_rf_importance.png` (độ quan trọng đặc trưng RF), `E6_logreg_coef.png` (hệ số LR lớn nhất theo trị tuyệt đối).
+- [ ] **TH3.3. Nháp mục 4.4** (E5, có bảng cấu hình thắng); tổng hợp giờ công tuần vào `reports/evidence/hours/thanh.csv` — hạn T2 16/11
+- [ ] **TH3.4. Biên bản họp 16/11** (kết quả E6, ý cho mục 7, % đóng góp); nộp báo cáo tiến độ nếu lịch LMS rơi vào tuần này — hạn T3 17/11
+
+#### M3 (T3 17/11)
+
+- [ ] **TH4.1. Mục 8 Teamwork** — gửi Bảo trước 10:00
+  - Bảng phân công, % đóng góp đã chốt 16/11 (ba số cộng lại 100%).
+  - Ghi việc Tuấn Anh rút môn ngày 06/11 và phần bạn ấy đã làm (runner, cấu hình, E0, notebook khung).
+  - Dẫn link các biên bản và ảnh họp.
+- [ ] **TH4.2. Duyệt PR `report.pdf`** cùng Anh, đọc chéo các mục mình không viết — trước 16:00
+  - Xong khi: mọi số khớp CSV.
+- [ ] **TH4.3. Kiểm zip và nộp** — trước 21:00
+  - Nhận zip từ Anh lúc 20:00; giải nén thử: đủ `notebooks/`, `modules/`, `reports/`, `features/`; PDF mở được.
+  - Nơi nộp đã mở thì nộp, chụp màn hình gửi nhóm; chưa mở thì giữ zip, nộp muộn nhất hạn LMS.
+  - Giờ công cuối.
+
+### Nhắc
+
+- Không push thẳng `main`, không tự merge; nhánh có mã việc (ví dụ `exp/TH1.3-e1a`), chỉ stage file của việc đó.
+- Không chạy E5 trên `defaults` v0. Nếu M1a trễ thì E5 trễ theo.
+- Tập test chỉ dùng ở TH3.1.
+- Dùng AI thì thêm một dòng vào `reports/evidence/ai-usage-log.md`.
+<!-- CURRENT-END -->
+
+## Lịch sử phân công trước giảm tải - giữ nguyên nội dung
+
+> Nguồn: `b6f1b250c1cf8b0ba45627b81723ad25d2478798`. Phần dưới là tư liệu lịch sử, **không áp dụng lịch/phạm vi cũ** cho công việc hiện tại. Giữ nguyên checkbox và nội dung nguồn; chỉ lùi cấp tiêu đề để trình bày. Trạng thái mới được ghi ở phía trên, không sửa ngược lịch sử.
+
+<!-- HISTORY-BEGIN -->
+### Hướng dẫn công việc: Thành
+
 Bạn lo phần dữ liệu từ lúc tải về tới lúc sạch: EDA, làm sạch, xử lý thiếu dữ liệu, cùng các mô hình cây. Từ 06/11 bạn nhận thêm các mô hình tuyến tính Tuấn Anh để lại (Logistic Regression, LinearSVC, SVC kernel RBF) và mục 9 của báo cáo. Bạn vẫn giữ nhịp cả nhóm: họp, biên bản, minh chứng, bảng đóng góp và nộp bài. Lịch, luật ranh giới tuần, mốc, họp, quy trình, giao diện module và quy trình E6 chung nằm ở [README hướng dẫn](README.md).
 
 | | |
@@ -17,7 +131,7 @@ Mã việc `TH-<tuần>.<số>` dùng trong tin nhắn việc đầu tuần, tê
 
 `models_linear.py` đã có trên `main` từ PR #7 và đã chạy trong E0 (LR v0 F1-macro 0,655). Bạn không phải viết lại nó: bạn làm chủ để dò siêu tham số (E5), đưa lên test (E6) và viết phần LR, SVM của báo cáo.
 
-## W3 · T2 02/11 – CN 08/11 · Dựng, cộng việc chia lại
+#### W3 · T2 02/11 – CN 08/11 · Dựng, cộng việc chia lại
 
 Mốc: M2 · CN 08/11.
 
@@ -46,7 +160,7 @@ Mốc: M2 · CN 08/11.
   1. Mở PR mới `docs/TH-3.9-bien-ban` gồm ba biên bản 21/10, 25/10, 01/11, ghi chú Random Forest, giờ công của bạn; không đụng `modules/`.
   2. Biên bản 08/11 thêm trong 24 giờ sau họp, cùng PR hoặc PR sau.
 
-## W4 · T2 09/11 – CN 15/11 · Chạy trên CV, cấu hình nền v0
+#### W4 · T2 09/11 – CN 15/11 · Chạy trên CV, cấu hình nền v0
 
 Mốc: M3 · CN 15/11. Tuần này bạn dùng runner, `defaults` v0 và mọi mô hình có trên `main` từ CN 08/11.
 
@@ -69,7 +183,7 @@ Mốc: M3 · CN 15/11. Tuần này bạn dùng runner, `defaults` v0 và mọi m
   3. LR và LinearSVC chạy nhanh (E0 cho thời gian một lần fit); SVC-RBF chậm nhất, chạy trước, trên Colab, để còn giờ nếu phải giảm mẫu con. Nếu cả nhóm trễ, SVC-RBF là việc thứ hai trong thứ tự cắt.
 - [ ] `TH-4.7` Tự học LR và SVM · hạn CN 15/11: `Lectures/C3-LogisticRegression.pdf` (2026); `Lectures/SVM.pdf` (2026) và `2016-SVM.pdf` tr. 5–13, 29–38; Müller *Linear Models* (PDF 59–81) và *Support Vector Machines* (106–118); Murphy §17.3 (615–626) nếu cần.
 
-## W5 · T2 16/11 – CN 22/11 · Lên tập test, đóng băng code
+#### W5 · T2 16/11 – CN 22/11 · Lên tập test, đóng băng code
 
 Mốc: M4 · CN 22/11. Tuần này bạn dùng `defaults` cuối, `final_eval` (Quang Anh) và `decision.py` (Bảo), đều đã có trên `main` từ ranh giới trước.
 
@@ -84,7 +198,7 @@ Mốc: M4 · CN 22/11. Tuần này bạn dùng `defaults` cuối, `final_eval` (
   2. Nếu có số lệch khỏi chia đều, soạn ngay tối 22/11 câu hỏi cho thầy về cách quy đổi (kế hoạch §2.4, câu 15), nhờ Quang Anh gửi.
 - [ ] `TH-5.5` Nhịp nhóm: biên bản CN 22/11 ghi M4 đạt hay chưa.
 
-## W6 · T2 23/11 – CN 29/11 · Tổng hợp, chốt báo cáo, chạy thử cuối, đóng gói, nộp
+#### W6 · T2 23/11 – CN 29/11 · Tổng hợp, chốt báo cáo, chạy thử cuối, đóng gói, nộp
 
 Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 
@@ -103,7 +217,7 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - [ ] `TH-6.6` Nộp · T7 28/11: tải zip lên thư mục Drive của thầy; chụp màn hình xác nhận, gửi nhóm, lưu làm minh chứng.
 - [ ] `TH-6.7` CN 29/11 – T2 30/11: trực sự cố; nộp lại nếu Quang Anh phải gắn `v1.1`.
 
-## Checklist 10 điểm của bạn
+#### Checklist 10 điểm của bạn
 
 - [ ] 40% · EDA có đủ năm thứ đề kể (descriptive statistics, visualization, missing value detection, outlier detection, distribution analysis), gói trong bảy mục của kế hoạch §6.1.
 - [ ] 40% · Dữ liệu thiếu được điền thật và so nhiều cách; cột danh mục được mã hoá (cùng Quang Anh). Đó là hai ràng buộc dataset của đề §4.1.
@@ -113,7 +227,7 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - [ ] 5% · Biên bản mọi buổi họp, ảnh hoặc video, lịch sử PR có review.
 - [ ] Nộp đúng hạn, đúng chỗ, có ảnh xác nhận.
 
-## Lỗi hay gặp
+#### Lỗi hay gặp
 
 - EDA có nhãn chạy trên cả tập test, kể cả chỉ để "xem qua": đó là rò rỉ.
 - Điền thiếu trước khi chia dữ liệu, hoặc ngoài Pipeline: imputer học luôn thống kê của phần validation.
@@ -122,3 +236,4 @@ Mốc: v0.9 · T2 23/11; M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11.
 - Tính AUC của LinearSVC từ nhãn 0/1 thay vì từ `decision_function`; chọn ngưỡng 0,5 cho SVM, trong khi ngưỡng mặc định của nó là 0.
 - Chạy SVC kernel RBF trên toàn bộ 58 000 dòng: mất hàng giờ.
 - Để dồn biên bản tới cuối kỳ mới viết: mất chi tiết, và mất giá trị minh chứng.
+<!-- HISTORY-END -->

@@ -1,8 +1,8 @@
 """Model registry for the runner: the built-in dummy plus MODELS of every models_*.py on the branch.
 
-Contract of a MODELS entry (docs/huong-dan/README.md): "make" builds the estimator, "dense" whether it needs a dense
-matrix, "nan_ok" whether it accepts NaN, "score" proba|decision, optional "max_rows", and optional "fit_params":
-a function y -> dict passed to Pipeline.fit, e.g. {"model__sample_weight": weights} for the MLP.
+Contract of a MODELS entry: "make" builds the estimator, "dense" whether it needs a dense matrix, "nan_ok" whether
+it accepts NaN, "score" proba|decision, optional "max_rows" (the runner refuses more training rows), and optional
+"fit_params": a function y -> dict passed to Pipeline.fit, e.g. {"model__sample_weight": weights}.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import importlib
 
 from sklearn.dummy import DummyClassifier
 
-MODEL_FILES = ("models_linear", "models_tree", "models_knn_nb", "models_mlp")
+MODEL_FILES = ("models_linear", "models_tree", "models_knn_nb")
 BUILTIN_MODELS = {  # the E0 floor needs no owner
     "dummy": {"make": lambda: DummyClassifier(strategy="most_frequent", random_state=42),
               "dense": False, "nan_ok": True, "score": "proba"},
@@ -30,7 +30,7 @@ def optional_attr(module: str, attr: str):
             raise
         return None
     if not hasattr(mod, attr):
-        raise AttributeError(f"{name} exists but has no {attr}; see the interface table in docs/huong-dan/README.md")
+        raise AttributeError(f"{name} exists but has no {attr}")
     return getattr(mod, attr)
 
 

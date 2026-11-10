@@ -1,8 +1,34 @@
-# Bàn giao: Tuấn Anh (rút môn, báo nhóm ngày 06/11/2026)
+# Bàn giao và đóng góp: Tuấn Anh
+
+Tuấn Anh rút môn ngày 06/11/2026. Giữ đầy đủ bản bàn giao cũ phía dưới; không
+giao việc mới hoặc xóa đóng góp đã làm. Bảng này chỉ nối phần còn lại sang lịch mới.
+
+## Liên hệ bàn giao với lịch giảm tải 10–17/11
+
+| Việc | Chuỗi bàn giao | Mã hiện hành |
+|---|---|---|
+| Repo, runner, notebook, README, tag và zip | Tuấn Anh → Quang Anh | AN1.1, AN1.4, AN3.2, AN3.4, AN4.1, AN4.2 |
+| Chốt defaults | TA-4.5 → QA-4.8 → Quang Anh | AN1.5, trước E5 |
+| LR/SVM và E5/E6 | Tuấn Anh → Thành | TH2.1, TH3.1; SVC-RBF không còn bắt buộc |
+| Scaling/PCA | TA-4.1/4.2 → BA-4.6/4.7 → Bảo | BA1.2 |
+| feature_io và ma trận truyền thống | TA-4.4 → BA-4.8/5.7 → Quang Anh | AN2.1, AN3.3; Bảo giữ biểu diễn TabNet BA3.2 |
+| Phần rút ra/giới hạn và báo cáo cuối | Mục cũ đổi số theo khung mới | Mục 7: Quang Anh, cả nhóm góp ý; Bảo ghép |
+
+Code và kết quả đã merge của Tuấn Anh vẫn được ghi nguyên trong bản nguồn:
+PR #3, #7; phần soạn lịch/review ở PR #2/#9 và nhật ký AI. Bảng % đóng góp của
+ba thành viên hiện tại không làm mất ghi nhận phần Tuấn Anh đã thực hiện.
+Quy tắc và lịch hiện hành: [QUY-UOC](../QUY-UOC.md), [GIAO-VIEC](../GIAO-VIEC.md).
+
+## Lịch sử phân công trước giảm tải - giữ nguyên nội dung
+
+> Nguồn: `b6f1b250c1cf8b0ba45627b81723ad25d2478798`. Phần dưới là tư liệu lịch sử, **không áp dụng lịch/phạm vi cũ** cho công việc hiện tại. Giữ nguyên checkbox và nội dung nguồn; chỉ lùi cấp tiêu đề để trình bày. Trạng thái mới được ghi ở phía trên, không sửa ngược lịch sử.
+
+<!-- HISTORY-BEGIN -->
+### Bàn giao: Tuấn Anh (rút môn, báo nhóm ngày 06/11/2026)
 
 Tuấn Anh đã rút môn CO3117 và không còn trong nhóm 9. File này không còn là hướng dẫn công việc: nó ghi bạn ấy đã làm gì cho tới 06/11, và mỗi việc còn lại chuyển cho ai, với mã việc mới. Bản cũ của file (lịch 31/10) xem trong lịch sử git, commit trước nhánh `docs/chia-lai-ba-nguoi-261106`. Cách chia và lý do nằm ở [README hướng dẫn](README.md), mục "Chia lại ngày 06/11".
 
-## Đã làm và đã merge
+#### Đã làm và đã merge
 
 | Mã | Việc | Ở đâu |
 |---|---|---|
@@ -16,7 +42,7 @@ Tuấn Anh đã rút môn CO3117 và không còn trong nhóm 9. File này không
 
 Phần code này soạn với Claude (Anthropic) và đã ghi trong `reports/evidence/ai-usage-log.md`. Nhật ký giờ công `reports/evidence/hours/tuan-anh.csv` giữ nguyên làm minh chứng. Báo cáo ghi phần này thế nào (mục 10, bảng đóng góp) là câu hỏi trong email `TH-3.8`; chờ thầy trả lời rồi mới viết.
 
-## Việc còn lại và người nhận
+#### Việc còn lại và người nhận
 
 | Mã cũ | Việc | Người nhận | Mã mới |
 |---|---|---|---|
@@ -44,7 +70,8 @@ Phần code này soạn với Claude (Anthropic) và đã ghi trong `reports/evi
 | `TA-6.7` | đóng zip | Quang Anh | `QA-6.10` |
 | `TA-6.8` | trực sự cố 28–30/11 | Quang Anh | `QA-6.11` |
 
-## Việc Tuấn Anh còn làm trước khi rời
+#### Việc Tuấn Anh còn làm trước khi rời
 
 - Chuyển repo sang `AnhNguyen-06`: Settings → General → Danger Zone → Transfer ownership. Quang Anh nhận lời mời chuyển trong email (`QA-3.9`).
 - Không còn review, merge hay push sau khi chuyển.
+<!-- HISTORY-END -->
