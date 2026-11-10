@@ -122,8 +122,9 @@ def check_supplementary(pdf):
 
 def check_pdf():
     record = json.loads(read('reports/evidence/plans/2026-11-10-pdf.json'))
+    assert record['source_hash_normalization'] == 'UTF-8 text with LF line endings'
     for path, expected in record['sources'].items():
-        assert sha((ROOT / path).read_bytes()) == expected, 'PDF source changed: ' + path
+        assert sha(read(path).encode('utf-8')) == expected, 'PDF source changed: ' + path
     pdf = ROOT / 'docs/BTL_PhanViec.pdf'
     assert sha(pdf.read_bytes()) == record['pdf_sha256']
     reader = PdfReader(pdf)
