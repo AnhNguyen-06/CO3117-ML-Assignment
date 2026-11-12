@@ -1,0 +1,244 @@
+{
+  "recorded_at_utc": "2026-11-12T19:18:25.085996+00:00",
+  "runtime": "local CPU, not Colab",
+  "python": "3.13.5",
+  "sklearn": "1.6.1",
+  "numpy": "2.2.6",
+  "pandas": "2.3.1",
+  "cpu_limit": 4,
+  "native_threads": 1,
+  "config": {
+    "seed": 42,
+    "dataset": "kick",
+    "split": {
+      "test_size": 0.2,
+      "stratify": true,
+      "seed": 2026
+    },
+    "cv": {
+      "n_splits": 5,
+      "scoring": "f1_macro",
+      "seed": 42,
+      "n_jobs": 1
+    },
+    "high_cardinality_cols": [
+      "Model",
+      "SubModel",
+      "VNZIP1",
+      "Trim",
+      "BYRNO"
+    ],
+    "defaults": {
+      "zero_price_as_missing": true,
+      "drop_sparse": false,
+      "engineered_features": [],
+      "numeric_imputer": "median",
+      "add_missing_indicator": false,
+      "scaler": "standard",
+      "pca_variance": null,
+      "categorical_missing": "constant_missing",
+      "encoder": "onehot_min_frequency",
+      "high_cardinality_encoder": "onehot_min_frequency",
+      "min_frequency": 10,
+      "model": "logreg",
+      "model_params": {},
+      "subsample": null
+    },
+    "grid": {
+      "E0": [
+        {
+          "model": [
+            "dummy"
+          ],
+          "model_params": [
+            {
+              "strategy": "most_frequent"
+            },
+            {
+              "strategy": "stratified"
+            }
+          ]
+        },
+        {
+          "model": [
+            "logreg"
+          ]
+        }
+      ],
+      "E1a": {
+        "numeric_imputer": [
+          "mean",
+          "median",
+          "iterative"
+        ],
+        "model": [
+          "logreg"
+        ]
+      },
+      "E2": {
+        "high_cardinality_encoder": [
+          "onehot_min_frequency",
+          "ordinal",
+          "target"
+        ],
+        "model": [
+          "logreg"
+        ]
+      },
+      "E8": {
+        "engineered_features": [
+          [],
+          [
+            "price_ratios"
+          ],
+          [
+            "group_stats"
+          ],
+          [
+            "price_ratios",
+            "group_stats"
+          ]
+        ],
+        "model": [
+          "logreg",
+          "random_forest"
+        ]
+      },
+      "E3": {
+        "scaler": [
+          "none",
+          "standard",
+          {
+            "minmax": [
+              0,
+              1
+            ]
+          },
+          {
+            "minmax": [
+              -1,
+              1
+            ]
+          }
+        ],
+        "model": [
+          "logreg",
+          "linear_svm"
+        ]
+      },
+      "E4": {
+        "pca_variance": [
+          null,
+          0.9,
+          0.95
+        ],
+        "model": [
+          "logreg",
+          "linear_svm",
+          "random_forest"
+        ]
+      }
+    },
+    "models": {
+      "logreg": {
+        "C": [
+          0.01,
+          0.1,
+          1,
+          10
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      },
+      "linear_svm": {
+        "C": [
+          0.01,
+          0.1,
+          1
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      },
+      "random_forest": {
+        "max_depth": [
+          null,
+          20
+        ],
+        "min_samples_leaf": [
+          1,
+          5
+        ],
+        "class_weight": [
+          null,
+          "balanced_subsample"
+        ]
+      }
+    },
+    "tabnet": {}
+  },
+  "train_rows": 58386,
+  "train_positions_sha256": "f044e41f486f1cd19ee7d56d49ccd8ac105bd4bdef71ab7bfe4a932e1677b870",
+  "holdout_evaluated": false,
+  "elapsed_s": 1250.2857191000003,
+  "batches": {
+    "E0": {
+      "config_hashes": [
+        "64ceca2baed5",
+        "662848a4e0c9",
+        "58776ca3b2b2"
+      ],
+      "n_configs": 3
+    },
+    "E2": {
+      "config_hashes": [
+        "58776ca3b2b2",
+        "4908dc3e63de",
+        "40983487abda"
+      ],
+      "n_configs": 3
+    },
+    "E8": {
+      "config_hashes": [
+        "58776ca3b2b2",
+        "8ea8916cd7a8",
+        "07ae1eba2609",
+        "486665ca8559",
+        "eb589a3a2949",
+        "f3d7ef7c7f65",
+        "1db07bd9d3d8",
+        "ab175debba03"
+      ],
+      "n_configs": 8
+    }
+  },
+  "git_head": "1f30d6765995ce763cdfe5c4d7f98bf904b8fe7a",
+  "source_sha256": {
+    "configs/kick.yaml": "3c9355ff698a4cf4c01d56b631281f3d9a9d6416611094dcc45ddd7c702d35ab",
+    "modules/__init__.py": "7e0efa68b595661ef20a763a2f8eee208e6a28ceb987932cbfa60f4fa20fde3f",
+    "modules/ablation_artifacts.py": "dd05e0c53f1bd66251ecb66f7aae9f31cbddc072ba10b334dcb0a94267f0436d",
+    "modules/cleaning.py": "bda733875e14e9c8e72747f9f09fb3b950a2988eef19b901957d6cc78129a0e2",
+    "modules/config.py": "b7ec98daddd4e1010c048a6ccbf0b23ea69670e2fbe078b694a56ce679c4ce69",
+    "modules/data_download.py": "e38bc87eb811aefffdbedc38b45819140dfbaf3c8060c07a5d88c6d59d708b1d",
+    "modules/eda.py": "659fb221ac761e501c206820a74c8011228f61178a6e1a56db63f7dbbd230e8a",
+    "modules/encoding.py": "e5e46fa4592559c908c44ab84c26a12b2fa221e09b3b1efaf558f1459dc51345",
+    "modules/evaluation.py": "45ead05239966f4d7d176d802ee6776a1ba45893879bffadfeaf11e24988b87f",
+    "modules/experiment_runner.py": "f03aa241d5e2ab03b8878b375d1efdbb1e99d3fc5660cf4a9eb353082a411892",
+    "modules/feature_engineering.py": "edc26a9f93656f140332b8dce67ab9cfb2c2aee6ca1af9d955c97fdb7a260f17",
+    "modules/feature_io.py": "a4757bb15ac081b8b5e56a915da2f5ada37e56035a8bdaf922e879844db98a25",
+    "modules/grid_expansion.py": "4b9350359034830aed832113ef2551376d0b8899f0cd88be90ba1f39ce03c744",
+    "modules/missing.py": "902b96c18d2194189463ac9d8fff10ee43935314dc21d6e23fe87224e38d8feb",
+    "modules/model_registry.py": "c58e489527a837903deb2dc67f771b812962a8a6ad0426f4b3da5b64fb95183c",
+    "modules/models_knn_nb.py": "35f8eec2f70234317f87aada8eb8923d11b70531a69151142ebb701292cd80af",
+    "modules/models_linear.py": "343b7c261154f974dbe4cc27aef59159a6adcafe58ffe3508c29048fa40e3a1e",
+    "modules/models_tree.py": "126e2168e92cf0e136812166efd3917d2ae3f05bb3c8e49b0f9a2ebd3de97bfb",
+    "modules/pipeline_slots.py": "95a694617a69ed2ccc00b2dfc8194967aa2f72916a15bf7a9d758b9ef0e0475a",
+    "modules/plotting.py": "0c6042c43765c1cb789211c8248226f56c00853c9e5af9464b7c5a5c5341136a",
+    "modules/results_store.py": "1f5a83dcd285aa929656d8d1931aa83779aedea23d5d051d266596f5f9ed67e5",
+    "modules/scaling_reduction.py": "a20bc7a892e1e54f05656c656d03f26200ac26f550004a57fd1684f1ca8e77e7",
+    "scripts/run_qa_ablation.py": "a713f0472c6089d971d96e9bc9c2aa02918598933286fd76f8cef87b911fb770"
+  }
+}

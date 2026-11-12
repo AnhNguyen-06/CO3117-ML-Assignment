@@ -1,0 +1,12 @@
+{
+  "archive_commit": "3ab4bb4d0a79145e5bd316cef516134a951e65e5",
+  "archive_scope": "local-only preservation; original run was dbdb3b8+dirty",
+  "original_execution_date": "2026-11-07",
+  "role": "historical reference, not current required grid",
+  "sha256": {
+    "E2.csv": "6c13e6bd7b5e4085136b430feec612b444c642c2bd67678dd4472d1a2587e8c1",
+    "E8.csv": "8213fffeaede5f8e9e7ca520210f7b3fc6cd4d7b61e747d9af477b2e1384cbb7",
+    "diagnostics/E2_dimensions.csv": "378fc2cf53d26c3f6fe3f54837c510f7e9b0aec2b4e6f8a9abf3777f992ef346",
+    "diagnostics/E8_dimensions.csv": "32124d81a84a03269140086bd0cf4104c63724ce9370da6b25c6a564f4e9269c"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "runtime": "fresh local Jupyter kernel, CPU; not Colab",
+  "elapsed_s": 15.473030799999833,
+  "full_run": false,
+  "heldout_evaluated": false,
+  "status": "PASS development notebook",
+  "pending_batches": [
+    "E1a (PR20 not merged)",
+    "E3",
+    "E4",
+    "E5-logreg",
+    "E5-linear_svm",
+    "E5-random_forest"
+  ],
+  "pending_sections": [
+    "E6",
+    "TabNet E7",
+    "final feature export",
+    "fresh Colab certification"
+  ],
+  "outputs_kept_only_locally": "data/qa-notebook-smoke.ipynb"
+}

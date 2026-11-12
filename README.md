@@ -32,7 +32,22 @@ Task 1 (tabular data). Predict whether a used car bought at auction is a "kick" 
 
 ## How to run
 
-TODO: Open in Colab link, then Runtime → Run all. The notebook downloads the data from the public link above (no Google Drive), installs `requirements.txt`, and by default (`FULL_RUN = False`) loads the experiment results already in `reports/results/` and refits only the best configuration of each model. Expected runtime and tested library versions are recorded here before submission.
+Open [the notebook on Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb), then select Runtime → Run all. Until the repo is public, members need a Colab secret named `GH_TOKEN` with read access. During PR review, select the PR branch in Colab and set notebook `REF` to that branch. The submitted tag will be recorded after final verification.
+
+The notebook downloads and verifies the public parquet (no Google Drive). With `FULL_RUN = False`, it reads saved CSVs and renders EDA/ablation figures; missing or incompatible batches are reported and skipped, **never trained implicitly**. This development notebook does not evaluate the heldout test set. E5 requires frozen, reviewed preprocessing; E6 will be integrated after E5.
+
+On a local CPU machine, from the repository root, use an environment with NumPy, pandas, scikit-learn ≥1.4, SciPy, Matplotlib, PyArrow, PyYAML and h5py. Install `requirements.txt` when running the TabNet portion. Open `notebooks/kick_pipeline.ipynb` in that environment. Traditional experiments need no GPU.
+
+```powershell
+# Explicit AN1.3 runs only (full train, stratified 5-fold CV); resumes existing configs.
+python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
+# Small feature-file and current-grid checks; no GPU or full-data training.
+python -m pytest -q tests/test_feature_io.py tests/test_ablation_artifacts.py
+```
+
+`--force` appends reruns without deleting previous rows. Do not rerun E5 or E6 to display results. Current local runtime evidence, source hashes and versions are in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/). Fresh Colab verification and final end-to-end runtime remain pending; local checks do not certify Colab.
+
+Local verification on 13 November 2026: Python 3.13.5, scikit-learn 1.6.1, NumPy 2.2.6, pandas 2.3.1. The cached development notebook completed in **15.5 seconds** in a fresh local kernel, explicitly skipping the pending team batches. The explicit 14-config E0/E2/E8 CV run took **20 minutes 50 seconds** with the four-worker CPU limit; these are local measurements, not final submission or Colab runtimes.
 
 ## Project structure
 
@@ -56,14 +71,14 @@ co3117-ml-assignment/
 
 ## Results summary
 
-TODO
+E0/E2/E8 are the Quang Anh preprocessing handoff, evaluated on the fixed 58,386 training rows only. The technical handoff is in [the AN1.3 notes](reports/notes/an1.3-handoff.md). It separates current required results from the earlier E2 Random Forest reference runs; none of these are heldout test metrics. Final defaults and E6 comparison remain pending group review and the other preprocessing batches.
 
 ## Links
 
-- Report (PDF): TODO
-- Colab notebook: TODO
-- Feature files (GitHub Release): TODO
+- Report (PDF): pending review and delivery by the team.
+- [Colab notebook](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
+- Feature files: planned Release `features-v1`; not published until final preprocessing is frozen.
 
 ## AI usage statement
 
-TODO. Every use of an AI tool is logged in `reports/evidence/ai-usage-log.md`; the final statement is a section of the report.
+AI assistance for implementation and checks is logged in [the AI usage log](reports/evidence/ai-usage-log.md). Report interpretations are written and checked by the responsible members; the final report will include the consolidated disclosure.
