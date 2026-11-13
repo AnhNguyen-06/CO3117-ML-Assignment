@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-13",
+  "scope": "AN1.3, AN1.4, AN2.1; preparation AN2.2/AN3.4/AN1.5",
+  "tests": {
+    "command": "python -B -m pytest -q tests/test_feature_io.py tests/test_ablation_artifacts.py tests/test_runner.py tests/test_pipeline_slots.py tests/test_encoding.py tests/test_features.py -p no:cacheprovider --basetemp=data/qa-reduced-pytest",
+    "passed": 38,
+    "warnings": "4 upstream SciPy L-BFGS deprecation warnings",
+    "elapsed_s": 12.08
+  },
+  "pyflakes": "PASS",
+  "python_files_under_200_lines": true,
+  "functions_under_50_lines": true,
+  "pr17_review": "https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/17#pullrequestreview-5880281309",
+  "pr17_validation": "synthetic CPU unknown/missing category transform; no training/vocabulary update",
+  "fresh_colab_verified": false,
+  "heldout_evaluated": false,
+  "defaults_changed": false,
+  "additional_environment": {
+    "scipy": "1.16.1",
+    "joblib": "1.5.2",
+    "h5py": "3.12.1"
+  },
+  "notebook_schema": "PASS; missing cell IDs added without changing executed source"
+}

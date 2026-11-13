@@ -1,0 +1,4 @@
+batch,config_hash,model,n_rows,n_features,preprocessing_fit_time_s,scope
+E2,58776ca3b2b2,logreg,58386,1254,1.145561400000588,descriptive full-train fit_transform; not a CV fold mean
+E2,4908dc3e63de,logreg,58386,144,0.9567698999962886,descriptive full-train fit_transform; not a CV fold mean
+E2,40983487abda,logreg,58386,144,0.9620054000042728,descriptive full-train fit_transform; not a CV fold mean
