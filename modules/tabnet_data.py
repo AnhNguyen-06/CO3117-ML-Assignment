@@ -1,19 +1,17 @@
 """Leakage-safe train/validation preparation for the TabNet pipeline."""
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 from modules.cleaning import CATEGORY_COLS, clean
+from modules.tabnet_split import split_kick_indices
 
 
 @dataclass
@@ -35,35 +33,6 @@ def _clean_str_series(series: pd.Series, missing_token: str) -> pd.Series:
     mask_na = series.isna()
     values = series.astype(object).astype(str).str.replace(r"\.0$", "", regex=True)
     return values.where(~mask_na, other=missing_token)
-
-
-def load_kick_split(
-    split_json_path: str = "configs/split_kick.json",
-    expected_n_rows: Optional[int] = None,
-) -> Tuple[np.ndarray, np.ndarray, dict]:
-    with Path(split_json_path).open(encoding="utf-8") as file:
-        info = json.load(file)
-
-    n_rows = int(info["n_rows"])
-    if expected_n_rows is not None and expected_n_rows != n_rows:
-        raise ValueError(
-            f"Expected {expected_n_rows} rows, but {split_json_path} records {n_rows}."
-        )
-
-    test_idx = np.asarray(info["test_idx"], dtype=np.int64)
-    if test_idx.ndim != 1:
-        raise ValueError("Test indices must be one-dimensional.")
-    if len(test_idx) != int(info["n_test"]):
-        raise ValueError("The number of test indices does not match n_test.")
-    if len(np.unique(test_idx)) != len(test_idx):
-        raise ValueError("Test indices contain duplicates.")
-    if np.any(test_idx < 0) or np.any(test_idx >= n_rows):
-        raise ValueError(f"Test indices must be within 0..{n_rows - 1}.")
-
-    is_test = np.zeros(n_rows, dtype=bool)
-    is_test[test_idx] = True
-    train_idx = np.flatnonzero(~is_test).astype(np.int64)
-    return train_idx, test_idx, info
 
 
 class TabNetPreprocessor:
@@ -179,25 +148,23 @@ def prepare_tabnet_data(
         zero_price_as_missing=zero_price_as_missing,
         drop_sparse=drop_sparse,
     )
-    train_idx, test_idx, split_info = load_kick_split(
+    train_idx, val_idx, test_idx, split_info = split_kick_indices(
+        y_all,
         split_json_path=split_json_path,
-        expected_n_rows=len(X_all),
+        val_size=val_size,
+        seed=seed,
     )
 
-    if "n_test_positive" in split_info:
+    # Avoid inspecting test labels before the final evaluation stage (W5).
+    if include_test and "n_test_positive" in split_info:
         actual_pos = int(y_all[test_idx].sum())
         if actual_pos != int(split_info["n_test_positive"]):
             raise ValueError("The target labels do not match the committed test split.")
 
-    X_train_full = X_all.iloc[train_idx].reset_index(drop=True)
-    y_train_full = y_all[train_idx]
-    X_train, X_val, y_train, y_val = train_test_split(
-        X_train_full,
-        y_train_full,
-        test_size=val_size,
-        stratify=y_train_full,
-        random_state=seed,
-    )
+    X_train = X_all.iloc[train_idx].reset_index(drop=True)
+    X_val = X_all.iloc[val_idx].reset_index(drop=True)
+    y_train = y_all[train_idx]
+    y_val = y_all[val_idx]
 
     preprocessor = TabNetPreprocessor(min_cat_freq=10)
     X_train_array = preprocessor.fit_transform(X_train)
