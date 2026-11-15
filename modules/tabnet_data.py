@@ -125,16 +125,15 @@ class TabNetPreprocessor:
         return self.fit(df_train).transform(df_train)
 
 
-def prepare_tabnet_data(
+def _prepare_tabnet_inputs(
     raw_df: pd.DataFrame,
-    target_col: str = "IsBadBuy",
-    split_json_path: str = "configs/split_kick.json",
-    val_size: float = 0.10,
-    seed: int = 42,
-    zero_price_as_missing: bool = True,
-    drop_sparse: bool = False,
-    include_test: bool = False,
-) -> TabnetDataBundle:
+    target_col: str,
+    split_json_path: str,
+    val_size: float,
+    seed: int,
+    zero_price_as_missing: bool,
+    drop_sparse: bool,
+):
     if target_col not in raw_df.columns:
         raise KeyError(f"Cannot find column '{target_col}' in DataFrame.")
     if not 0 < val_size < 1:
@@ -153,6 +152,28 @@ def prepare_tabnet_data(
         split_json_path=split_json_path,
         val_size=val_size,
         seed=seed,
+    )
+    return X_all, y_all, train_idx, val_idx, test_idx, split_info
+
+
+def prepare_tabnet_data(
+    raw_df: pd.DataFrame,
+    target_col: str = "IsBadBuy",
+    split_json_path: str = "configs/split_kick.json",
+    val_size: float = 0.10,
+    seed: int = 42,
+    zero_price_as_missing: bool = True,
+    drop_sparse: bool = False,
+    include_test: bool = False,
+) -> TabnetDataBundle:
+    X_all, y_all, train_idx, val_idx, test_idx, split_info = _prepare_tabnet_inputs(
+        raw_df,
+        target_col,
+        split_json_path,
+        val_size,
+        seed,
+        zero_price_as_missing,
+        drop_sparse,
     )
 
     # Avoid inspecting test labels before the final evaluation stage (W5).
