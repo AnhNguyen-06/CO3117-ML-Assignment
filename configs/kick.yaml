@@ -1,6 +1,6 @@
-# Pipeline config for Task 1 (Kick). Owners: see docs/huong-dan/README.md, "Quy ước".
-# Quang Anh keeps seed, split, cv, high_cardinality_cols and defaults; each member edits only grid.<batch> and
-# models.<model> blocks of their own; Bảo edits the tabnet block.
+# Pipeline config for Task 1 (Kick). Who runs what: docs/GIAO-VIEC.md.
+# Anh (Quang Anh) keeps seed, split, cv, high_cardinality_cols and defaults; each member edits only the grid.<batch>
+# and models.<model> blocks of their own; Bảo edits the tabnet block.
 seed: 42                      # CV folds and models
 dataset: kick
 split: {test_size: 0.2, stratify: true, seed: 2026}   # made once, stored in configs/split_kick.json
@@ -11,7 +11,8 @@ high_cardinality_cols: [Model, SubModel, VNZIP1, Trim, BYRNO]
 
 # defaults v0 (31/10): every slot's fallback, so a run on v0 means the same pipeline whether or not the owner's
 # module is on main yet (except cleaning; see the README). Each batch changes only its own keys.
-# The final defaults are chosen at the meeting on Sun 15/11.
+# Freeze final defaults after E1a/E2/E3/E4/E8 (M1a, target 13/11), BEFORE E5.
+# E5 runs on that merged preprocessing (M1b, target 15/11); see docs/QUY-UOC.md.
 defaults:
   zero_price_as_missing: true       # cleaning: MMR prices <= 1 become NaN (Thành)
   drop_sparse: false                # cleaning: drop PRIMEUNIT, AUCGUART (Thành)
@@ -24,20 +25,52 @@ defaults:
   encoder: onehot_min_frequency           # low-cardinality columns (Quang Anh)
   high_cardinality_encoder: onehot_min_frequency   # high_cardinality_cols (Quang Anh)
   min_frequency: 10                 # for onehot_min_frequency
-  feature_selection: null           # spec for make_selector (Quang Anh)
   model: logreg
   model_params: {}                  # passed to the estimator's set_params
-  subsample: null                   # stratified training subsample size, for slow models (knn, svc_rbf)
+  subsample: null                   # stratified training subsample size, for slow models
 
 # Batches. A mapping is a full grid (every combination); a list of mappings is a union of small grids,
 # for batches that change one key at a time. Lists of values are the grid axes.
+# Reduced scope: 53 primary CV configurations + 3 E0 = 56; TabNet is separate.
+# E2 RF results already run are reference-only, outside the required grid.
 grid:
-  E0:
+  E0:   # floor (Anh)
     - {model: [dummy], model_params: [{strategy: most_frequent}, {strategy: stratified}]}
     - {model: [logreg]}
 
-# E5 grids, one block per model: E5-<model> tries every combination (plan §5.3). Owners add their own.
-# Keys are the estimator's hyperparameters; a key of `defaults` (e.g. subsample: [20000]) sets the pipeline instead.
-models: {}
+  E1a:  # numeric imputer and its effect on F1 (Thành); E1b already measures recovery error
+    numeric_imputer: [mean, median, iterative]
+    model: [logreg]
 
-tabnet: {}
+  E2:   # encoder for the high-cardinality columns (Anh)
+    high_cardinality_encoder: [onehot_min_frequency, ordinal, target]
+    model: [logreg]
+
+  E8:   # four-way ablation: ratios and group mean/std, excluding usage (Anh)
+    engineered_features: [[], [price_ratios], [group_stats], [price_ratios, group_stats]]
+    model: [logreg, random_forest]
+
+  E3:   # scaling, MinMax with two feature ranges (Bảo). Trees ignore scale, so they are left out.
+    scaler: [none, standard, {minmax: [0, 1]}, {minmax: [-1, 1]}]
+    model: [logreg, linear_svm]
+
+  E4:   # PCA on the numeric block, after the scaler (Bảo)
+    pca_variance: [null, 0.90, 0.95]
+    model: [logreg, linear_svm, random_forest]
+
+# E5 grids, one block per model (Thành): E5-<model> tries every combination and writes E5-<model>.csv.
+# Run only after final preprocessing is frozen and merged; never swap it silently before E6.
+# Keys are the estimator's hyperparameters; a key of `defaults` (e.g. subsample: [20000]) sets the pipeline instead.
+models:
+  logreg:
+    C: [0.01, 0.1, 1, 10]
+    class_weight: [null, balanced]
+  linear_svm:
+    C: [0.01, 0.1, 1]
+    class_weight: [null, balanced]
+  random_forest:
+    max_depth: [null, 20]
+    min_samples_leaf: [1, 5]
+    class_weight: [null, balanced_subsample]
+
+tabnet: {}         # Bảo: final TabNet settings

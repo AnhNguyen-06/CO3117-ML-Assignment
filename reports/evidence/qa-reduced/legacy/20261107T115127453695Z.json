@@ -1,0 +1,210 @@
+{
+  "created_at_utc": "2026-11-07T11:51:27.454440+00:00",
+  "git_commit": "dbdb3b8+dirty",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "pandas": "2.2.3",
+  "n_rows": 58386,
+  "train_index_sha256": "f044e41f486f1cd19ee7d56d49ccd8ac105bd4bdef71ab7bfe4a932e1677b870",
+  "cv": {
+    "n_splits": 5,
+    "scoring": "f1_macro",
+    "seed": 42,
+    "n_jobs": 1
+  },
+  "batches": [
+    "E2",
+    "E8",
+    "E9",
+    "E5-knn",
+    "E5-gaussian_nb"
+  ],
+  "config": {
+    "seed": 42,
+    "dataset": "kick",
+    "split": {
+      "test_size": 0.2,
+      "stratify": true,
+      "seed": 2026
+    },
+    "cv": {
+      "n_splits": 5,
+      "scoring": "f1_macro",
+      "seed": 42,
+      "n_jobs": 1
+    },
+    "high_cardinality_cols": [
+      "Model",
+      "SubModel",
+      "VNZIP1",
+      "Trim",
+      "BYRNO"
+    ],
+    "defaults": {
+      "zero_price_as_missing": true,
+      "drop_sparse": false,
+      "engineered_features": [],
+      "numeric_imputer": "median",
+      "add_missing_indicator": false,
+      "scaler": "standard",
+      "pca_variance": null,
+      "categorical_missing": "constant_missing",
+      "encoder": "onehot_min_frequency",
+      "high_cardinality_encoder": "onehot_min_frequency",
+      "min_frequency": 10,
+      "feature_selection": null,
+      "model": "logreg",
+      "model_params": {},
+      "subsample": null
+    },
+    "grid": {
+      "E0": [
+        {
+          "model": [
+            "dummy"
+          ],
+          "model_params": [
+            {
+              "strategy": "most_frequent"
+            },
+            {
+              "strategy": "stratified"
+            }
+          ]
+        },
+        {
+          "model": [
+            "logreg"
+          ]
+        }
+      ],
+      "E2": {
+        "model": [
+          "logreg",
+          "random_forest"
+        ],
+        "high_cardinality_encoder": [
+          {
+            "name": "onehot_min_frequency",
+            "min_frequency": 5
+          },
+          "onehot_min_frequency",
+          {
+            "name": "onehot_min_frequency",
+            "min_frequency": 50
+          },
+          "ordinal",
+          "target"
+        ]
+      },
+      "E8": {
+        "model": [
+          "logreg",
+          "random_forest"
+        ],
+        "engineered_features": [
+          [],
+          [
+            "price_ratios"
+          ],
+          [
+            "group_stats"
+          ],
+          [
+            "price_ratios",
+            "group_stats"
+          ]
+        ]
+      },
+      "E9": {
+        "model": [
+          "logreg",
+          "random_forest"
+        ],
+        "feature_selection": [
+          null,
+          {
+            "method": "mutual_info",
+            "k": 20
+          },
+          {
+            "method": "mutual_info",
+            "k": 50
+          },
+          {
+            "method": "mutual_info",
+            "k": 100
+          },
+          {
+            "method": "l1",
+            "C": 0.1
+          },
+          {
+            "method": "random_forest",
+            "threshold": "median"
+          }
+        ]
+      }
+    },
+    "models": {
+      "knn": {
+        "n_neighbors": [
+          5,
+          15,
+          31,
+          51
+        ],
+        "weights": [
+          "uniform",
+          "distance"
+        ],
+        "subsample": [
+          10000
+        ]
+      },
+      "gaussian_nb": {
+        "var_smoothing": [
+          1e-11,
+          1e-09,
+          1e-07,
+          1e-05,
+          0.001,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    "tabnet": {}
+  },
+  "native_threads": 1,
+  "joblib_cpu_limit": 8,
+  "runtime": "local, not Colab certified",
+  "source_sha256": {
+    "modules\\__init__.py": "3e2c98216f09ad533fce5ef5179230d45ca4090537bba3485d1241a05f05b90b",
+    "modules\\cleaning.py": "bda733875e14e9c8e72747f9f09fb3b950a2988eef19b901957d6cc78129a0e2",
+    "modules\\config.py": "b7ec98daddd4e1010c048a6ccbf0b23ea69670e2fbe078b694a56ce679c4ce69",
+    "modules\\data_download.py": "e38bc87eb811aefffdbedc38b45819140dfbaf3c8060c07a5d88c6d59d708b1d",
+    "modules\\encoding.py": "e5e46fa4592559c908c44ab84c26a12b2fa221e09b3b1efaf558f1459dc51345",
+    "modules\\evaluation.py": "45ead05239966f4d7d176d802ee6776a1ba45893879bffadfeaf11e24988b87f",
+    "modules\\experiment_runner.py": "f03aa241d5e2ab03b8878b375d1efdbb1e99d3fc5660cf4a9eb353082a411892",
+    "modules\\feature_engineering.py": "edc26a9f93656f140332b8dce67ab9cfb2c2aee6ca1af9d955c97fdb7a260f17",
+    "modules\\feature_selection.py": "c91a5be4da7d24591fb72fbe674ee3978a584b4ae9593f05556b24bba2183548",
+    "modules\\grid_expansion.py": "4b9350359034830aed832113ef2551376d0b8899f0cd88be90ba1f39ce03c744",
+    "modules\\missing.py": "381ad3701b87e28758c7eb61201ff8fe627e05ef5562bcd03f74e18699f1efec",
+    "modules\\model_registry.py": "2189b41de16a8a66bb58389b98ecf4cbe882638b2bef2bd8aba4842b7dad11b7",
+    "modules\\models_knn_nb.py": "35f8eec2f70234317f87aada8eb8923d11b70531a69151142ebb701292cd80af",
+    "modules\\models_linear.py": "80719b19cc057ebc9136a558726496bbe899a70f867ae0fb83edc8bb08692acb",
+    "modules\\models_tree.py": "126e2168e92cf0e136812166efd3917d2ae3f05bb3c8e49b0f9a2ebd3de97bfb",
+    "modules\\pipeline_slots.py": "3458b5eb8cff3b3d6ab84ac035a6c1e584ca965e92a6a480636210e679b309cc",
+    "modules\\plotting.py": "11de9867c090e893aeaba90ba14c5a6db771081c91eea52ae05fceff820a4386",
+    "modules\\results_store.py": "1f5a83dcd285aa929656d8d1931aa83779aedea23d5d051d266596f5f9ed67e5",
+    "modules\\scaling_reduction.py": "a20bc7a892e1e54f05656c656d03f26200ac26f550004a57fd1684f1ca8e77e7",
+    "modules\\w4_artifacts.py": "3637e643ab6bafa05d2fc05c96a412c4cbee5ba54ebb655f29001d4ec64e01ca",
+    "modules\\w4_experiments.py": "e87635f60f805c4d0384be27546c891b0b4d445e825901d06c9c7cf5b075be46",
+    "modules\\w4_plots.py": "b112c38d471dfc510d7e148d1292a9e58678889c9946b6eb545a018e8652bf2f",
+    "modules\\w4_summary.py": "69717d70d32017d2c037b10a75a70f21196f980147084b6e251b6cb331f17828",
+    "configs\\kick.yaml": "e475efe93dc4ed329a4793d2997b33f574d9baa5b7485cead1498b83d0bc740c"
+  }
+}

@@ -1,4 +1,51 @@
-# Hướng dẫn làm BTL theo tuần
+# Hướng dẫn và tiến trình BTL - Nhóm 9
+
+Bản đồng bộ 10/11/2026. Nhóm còn Thành, Quang Anh, Bảo; **hoàn thành 17/11**.
+25/11 là hạn nộp nội bộ muộn nhất, hạn chính thức và lịch tiến độ theo LMS.
+Chưa merge main trước khi Quang Anh đọc báo cáo đồng bộ và approve; PR vẫn cần
+approval theo vòng review (PR Thành → Bảo, Bảo → Quang Anh, Quang Anh → Thành).
+
+## Năm file quen thuộc
+
+| File | Nội dung |
+|---|---|
+| [Quang Anh](quang-anh.md) | Lịch sử, tiến độ local/merge, checklist AN và các phần nhận bàn giao |
+| [Thành](thanh.md) | EDA/E1b đã làm, checklist TH, mô hình truyền thống và minh chứng |
+| [Bảo](bao.md) | Trạng thái bàn giao W3, checklist BA, TabNet/PCA và báo cáo |
+| [Tuấn Anh](tuan-anh.md) | Đóng góp đã làm, bàn giao cũ và liên hệ mã mới; không có việc mới cho người đã rút |
+| README này | Chỉ mục, nguyên tắc đọc tiến trình và bản hướng dẫn chung trước giảm tải |
+
+## Nguồn hiện hành và thứ tự đọc
+
+1. [QUY-UOC.md](../QUY-UOC.md): chuyên môn, PCA/RF, PR/review, giờ công, AI, Colab.
+2. [GIAO-VIEC.md](../GIAO-VIEC.md): lịch 10–17/11 và bảng phân công tổng 40 mã việc.
+3. Checklist hiện hành trong ba file cá nhân; chỉ một bộ đang dùng, không duy trì
+   thêm bộ `docs/giao-viec/` song song.
+4. [PDF](../BTL_PhanViec.pdf): bản xuất của các phần hiện hành, không có quy tắc bổ sung.
+
+## Đọc lịch sử và trạng thái
+
+- Mục lịch sử của cả năm file giữ **toàn bộ nội dung từ main trước giảm tải**,
+  kể cả đoạn chưa tick và các mốc W3–W6 cũ. Chỉ lùi cấp tiêu đề để phân biệt bản cũ.
+- Không dùng lịch/phạm vi cũ để giao thêm việc. Công việc giảm tải ghi là bỏ khỏi
+  phạm vi bắt buộc; công việc đã làm vẫn ghi nhận với người thực hiện và minh chứng.
+- Code W3 của Quang Anh: PR #8; Thành: PR #1/#4/#6/#11/#12/#13; hạ tầng Tuấn Anh:
+  PR #3/#7. Chỉ ghi hoàn tất phần có bằng chứng, không suy ra Colab/hồ sơ đã đủ.
+- E2/E8 và E9/k-NN/NB của Quang Anh đã chạy local 07/11 (45 cấu hình); bàn giao
+  E2/E8 theo AN1.3, giữ mở rộng riêng. Không sửa hash hoặc xóa kết quả để giả chạy lại.
+- TabNet/E7 của Bảo đã có trên nhánh bàn giao; chưa coi hoàn tất trên main khi
+  PR chưa merge. Email, quyền truy cập, ảnh và tự học chưa xác nhận vẫn chờ xác nhận.
+- Bối cảnh khởi động, tải dữ liệu/split và bàn giao được giữ trong nội dung nguồn
+  và file Tuấn Anh. Việc lịch sử chưa đủ minh chứng không tự được đánh dấu đã làm.
+- [Báo cáo kiểm tra đồng bộ](../../reports/evidence/plans/2026-11-10-sync.md)
+  ghi nguồn, hash, kiểm tra đầy đủ nội dung cũ và mã việc hiện hành.
+
+## Lịch sử phân công trước giảm tải - giữ nguyên nội dung
+
+> Nguồn: `b6f1b250c1cf8b0ba45627b81723ad25d2478798`. Phần dưới là tư liệu lịch sử, **không áp dụng lịch/phạm vi cũ** cho công việc hiện tại. Giữ nguyên checkbox và nội dung nguồn; chỉ lùi cấp tiêu đề để trình bày. Trạng thái mới được ghi ở phía trên, không sửa ngược lịch sử.
+
+<!-- HISTORY-BEGIN -->
+### Hướng dẫn làm BTL theo tuần
 
 Nhóm 9, lớp CC02, CO3117 Học máy HK261: **Thành, Quang Anh, Bảo**. Nhóm làm Task 1 (dữ liệu dạng bảng) trên dataset Kick (OpenML 41162). Tuấn Anh đã rút môn và báo nhóm ngày 06/11/2026; phần việc của bạn ấy chia cho ba người theo mục "Chia lại ngày 06/11" dưới đây.
 
@@ -8,9 +55,9 @@ Nguồn là đề `MLAssignment_ELv2.pdf` (ghi "đề §N") và kế hoạch nh�
 
 Đề cương §5.4 chỉ cho dùng AI để tìm tài liệu, tham khảo ý tưởng, kiểm ngữ pháp, gợi ý trình bày, và bắt khai báo công cụ đã dùng. Theo Tuấn Anh, ngày 18/10 thầy Lân đã cho phép trên lớp dùng AI để viết code cho BTL; lời cho phép này chưa có bằng văn bản, và người báo lại nay không còn trong nhóm, nên email `TH-3.8` xin thầy xác nhận. Tới khi thầy trả lời, code có thể viết với AI, miễn là mỗi lần dùng có một dòng trong `reports/evidence/ai-usage-log.md` nêu tên từng file AI đã viết hoặc sửa. Lời cho phép không nói tới báo cáo, nên chữ trong báo cáo vẫn là của nhóm, và lời giải thích kết quả là của người chạy thí nghiệm, dựa trên số đo và bài giảng. Khung repo, runner và các file hướng dẫn này (kể cả bản chia lại 06/11) soạn với Claude (Anthropic), đã ghi nhật ký.
 
-## Chia lại ngày 06/11
+#### Chia lại ngày 06/11
 
-### Tình trạng sáng T6 06/11 (đo trên GitHub)
+##### Tình trạng sáng T6 06/11 (đo trên GitHub)
 
 | Hạng mục | Tình trạng |
 |---|---|
@@ -22,7 +69,7 @@ Nguồn là đề `MLAssignment_ELv2.pdf` (ghi "đề §N") và kế hoạch nh�
 
 Phần W3 của Tuấn Anh đã xong và đã merge; việc còn lại của bạn ấy từ W4 tới W6 nằm ở [tuan-anh.md](tuan-anh.md).
 
-### Ai nhận gì
+##### Ai nhận gì
 
 Giữ nguyên phạm vi: không cắt thêm thí nghiệm nào. Mỗi người nhận một khối trọn vẹn, để không ai phải làm dở việc của người khác:
 
@@ -34,7 +81,7 @@ Giữ nguyên phạm vi: không cắt thêm thí nghiệm nào. Mỗi người n
 
 Giờ công ước tính cho phần còn lại từ 06/11 tới nộp: Quang Anh khoảng 42 giờ, Bảo 41, Thành 38, chưa kể họp. Số này để biết không ai gánh quá phần; bảng đóng góp cuối kỳ vẫn lấy từ nhật ký giờ công.
 
-### Đổi gì khác
+##### Đổi gì khác
 
 - **Review chéo xoay vòng**: PR của Thành do Bảo duyệt, PR của Bảo do Quang Anh duyệt, PR của Quang Anh (kể cả PR đụng notebook) do Thành duyệt. Mỗi người duyệt đúng một người và được đúng một người duyệt.
 - **Repo đổi chủ** sang tài khoản của Quang Anh (`AnhNguyen-06`), vì repo nộp bài không nên nằm ở tài khoản của người đã rút. Tuấn Anh bấm chuyển; Quang Anh nhận và kiểm (`QA-3.9`). GitHub tự chuyển hướng link cũ, nhưng ô khởi động, README và lệnh clone phải đổi sang tên mới.
@@ -44,7 +91,7 @@ Giờ công ước tính cho phần còn lại từ 06/11 tới nộp: Quang Anh
 
 Nếu trễ, hoặc hạn trên LMS sớm hơn 28/11, cắt theo thứ tự: ablation E7 (giữ TabNet bản chính) → SVC kernel RBF (giữ LinearSVC) → E9 chỉ còn cách L1. Không cắt E0–E6, E8, E10, TabNet bản chính, Run all, báo cáo, file đặc trưng, biên bản.
 
-## Luật ranh giới tuần
+#### Luật ranh giới tuần
 
 1. Một việc của tuần n chỉ được dùng hai thứ: những gì đã có trên `main` lúc họp tối CN cuối tuần n−1, và code trên nhánh của chính mình.
 2. Bàn giao chỉ xảy ra ở ranh giới tuần: thứ người khác cần dùng ở tuần sau phải merge trước giờ họp CN 20:00 của tuần này. Muốn kịp review 48 giờ thì mở PR code muộn nhất tối T6. PR chỉ thêm kết quả (CSV trong `reports/results/`, hình trong `reports/figures/`, không đụng `modules/`) được mở tới trưa CN, và người duyệt duyệt trong ngày: họ chỉ cần xem tên file đúng quy ước và không có dòng cũ bị xoá.
@@ -55,7 +102,7 @@ Nếu trễ, hoặc hạn trên LMS sớm hơn 28/11, cắt theo thứ tự: abl
 4. Trong tuần, chỉ có hai kiểu tương tác giữa hai người: duyệt PR (48 giờ) và họp. Không ai đặt hạn giữa tuần cho người khác.
 5. W6 là ngoại lệ duy nhất: ghép báo cáo và đóng gói vốn là chuỗi nối tiếp, nên W6 có giờ bàn giao cố định từng ngày (mục "Phải có trên `main`").
 
-## Hạn nộp và những điều chưa chắc
+#### Hạn nộp và những điều chưa chắc
 
 | Việc | Tình trạng |
 |---|---|
@@ -64,7 +111,7 @@ Nếu trễ, hoặc hạn trên LMS sớm hơn 28/11, cắt theo thứ tự: abl
 | Nơi nộp | thư mục Google Drive thầy tạo và chia sẻ (đề §8); chưa có link, Thành theo dõi (`TH-5.3`) |
 | Nhóm ba người | thầy chưa biết; email `TH-3.8` báo và hỏi cách ghi phần việc của Tuấn Anh |
 
-## Lịch tuần
+#### Lịch tuần
 
 Tuần chạy từ thứ Hai tới Chủ nhật.
 
@@ -76,7 +123,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật.
 | W5 | T2 16/11 – CN 22/11 | **lên tập test**: mỗi người chạy E5final, E10, E6 cho mô hình của mình; viết mục 1–6 và 11 | M4 · CN 22/11, đóng băng code |
 | W6 | T2 23/11 – CN 29/11 | tổng hợp E6, E10; tag `v0.9`, public; mục 7–10; ghép, review chéo, Run all, `v1.0`, zip, nộp | M5 · T4 25/11; M6 · T6 27/11; nộp T7 28/11 |
 
-## Mốc
+#### Mốc
 
 | Mốc | Hạn | Xong khi |
 |---|---|---|
@@ -88,7 +135,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật.
 | M6 Sẵn sàng nộp | T6 27/11 | Run all trên runtime mới đạt cả hai lần (26/11, 27/11) rồi mới gắn tag `v1.0`; `report.pdf` bản cuối nằm trong zip; zip đúng cấu trúc |
 | Nộp | T7 28/11 | Thành tải lên Drive của thầy; CN 29/11 và T2 30/11 chỉ dành cho sự cố |
 
-## Họp
+#### Họp
 
 - Họp tuần tối Chủ nhật 20:00–21:00 trên Google Meet: 08/11, 15/11, 22/11. Thêm 10 phút đứng sau buổi học thứ Tư. W6 không họp Chủ nhật; thay bằng buổi sau giờ học T4 25/11 để chốt % đóng góp.
 - Họp CN 08/11 thông qua bản chia lại 06/11; biên bản ghi rõ Tuấn Anh rút môn, ngày báo, và bảng "Ai nhận gì" ở trên.
@@ -97,7 +144,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật.
 - Ghi hình buổi họp; không ghi được thì chụp màn hình. Biên bản theo `reports/evidence/meetings/_template.md`, lưu thành `reports/evidence/meetings/<yyyy-mm-dd>.md` trong 24 giờ.
 - Ở buổi họp M3 (15/11) và M4 (22/11), mỗi người trình bày công đoạn của mình cho hai người kia khoảng 10 phút (kế hoạch §8.3), để ai cũng trả lời được câu hỏi về cả pipeline. Quang Anh trình bày thêm runner và notebook, phần trước đây Tuấn Anh giữ.
 
-## Quy trình
+#### Quy trình
 
 - Đầu mỗi tuần, việc của tuần được nhắn lên nhóm Zalo, lấy nguyên từ mục tuần đó trong ba file cá nhân. Nhóm không dùng board hay issue trên GitHub (quyết định ngày 27/09). Thành chép tin nhắn ấy vào mục "Việc tuần này" của biên bản tuần, để làm minh chứng.
 - Nhánh đặt theo công đoạn: `eda/…`, `prep/…`, `feat/…`, `model/…`, `dl/…`, `infra/…`, `docs/…`. Không push thẳng lên `main`.
@@ -112,7 +159,7 @@ Tuần chạy từ thứ Hai tới Chủ nhật.
 - Nhật ký giờ công: mỗi tuần ghi vào `reports/evidence/hours/<tên>.csv` (ngày, mã việc, việc, số giờ, link). Bảng đóng góp cuối kỳ lấy từ đây. `hours/tuan-anh.csv` giữ nguyên làm minh chứng, không ai ghi thêm.
 - Nhật ký AI: ai dùng công cụ AI thì thêm một dòng vào `reports/evidence/ai-usage-log.md`.
 
-## Cài đặt một lần
+#### Cài đặt một lần
 
 Ai chưa làm thì làm trước họp CN 08/11.
 
@@ -122,13 +169,13 @@ Ai chưa làm thì làm trước họp CN 08/11.
 4. Làm trên máy mình (không bắt buộc): clone repo; tạo môi trường Python cùng phiên bản với Colab (`!python --version` trên Colab); cài `numpy pandas scikit-learn matplotlib pyarrow h5py pyyaml pytest`; Bảo cài thêm `torch` và `pytorch-tabnet==4.1.0`. Máy mình chỉ để viết code cho nhanh; số đưa vào báo cáo phải chạy lại trên Colab.
 5. Từ 23/11 repo public, clone không cần token nữa. Nộp bài xong thì xoá token.
 
-## Tài liệu
+#### Tài liệu
 
 - Ba giáo trình ở thư mục tài liệu môn: [1] Müller & Guido, [2] Chollet bản 2, [3] Murphy 2022. Số trang ghi trong các file là **trang PDF** (đã cộng độ lệch so với số in trong sách). Müller in năm 2017: đọc để hiểu ý, đừng chép code, vì sách chưa có ColumnTransformer và vài API trong sách đã bị gỡ khỏi scikit-learn.
 - Deck không ghi thư mục nằm ở `Lectures/Old Lectures/`; `Lectures/Decision_Tree.pdf`, `Lectures/SVM.pdf`, `Lectures/C3-LogisticRegression.pdf` là bản 2026.
 - "note §N" là mục N của note buổi 1 (`Tutorial/ML-Introduction.md` trong thư mục tài liệu môn); ai chưa có thì xin bản chia sẻ.
 
-## Giao diện giữa các module
+#### Giao diện giữa các module
 
 Bảng này là hợp đồng: ai cũng viết code gọi hàm của người khác theo đúng tên và tham số ở đây, kể cả khi hàm đó chưa vào `main`. Cột "Merge trước" là ranh giới tuần mà người khác bắt đầu dùng nó. Chủ mới từ 06/11 in đậm.
 
@@ -174,7 +221,7 @@ Quy ước đi kèm:
 - Tập test: chỉ số các dòng test nằm trong `configs/split_kick.json`, tách với seed 2026. Seed 42 không dùng cho việc này, vì lần chạy thử ngày 25/09 đã tách test bằng seed 42 và đã xem điểm trên tập ấy (kế hoạch §3.3). Không ai tự gọi `train_test_split` để tạo tập test.
 - ColumnTransformer chọn cột theo kiểu dữ liệu, không theo danh sách cố định. Sau ColumnTransformer, tên cột mang tiền tố của nhánh: `num__`, `cat__` (cột danh mục ít mức) và `cat_high__` (cột trong `high_cardinality_cols`). E9 gọi `pipeline_slots.discrete_mask(tên_cột)` thay vì tự so tiền tố.
 
-## Quy trình E6 chung (W5, mỗi người cho mô hình của mình)
+#### Quy trình E6 chung (W5, mỗi người cho mô hình của mình)
 
 Mỗi người làm năm bước này cho từng mô hình mình sở hữu, không cần ai khác. Dummy do Quang Anh làm; TabNet theo cách riêng ở `BA-5.2`.
 
@@ -186,7 +233,7 @@ Mỗi người làm năm bước này cho từng mô hình mình sở hữu, kh�
 
 Không chạy lại bước 4 vì điểm test xấu. Lỡ chạy lại thì ghi vào biên bản và báo cáo.
 
-## Phải có trên `main` ở cuối mỗi tuần
+#### Phải có trên `main` ở cuối mỗi tuần
 
 Đây là toàn bộ bàn giao giữa người với người. Ngoài các dòng này, không ai chờ ai.
 
@@ -216,7 +263,7 @@ W6 là chuỗi nối tiếp có giờ cố định:
 | T6 27/11, trước 21:00 | Quang Anh → Thành | file zip, sau Run all lần hai và tag `v1.0` |
 | T7 28/11 | Thành → thầy | zip tải lên Drive của thầy |
 
-## Tiêu chí chấm → việc → người
+#### Tiêu chí chấm → việc → người
 
 | Tiêu chí (trọng số) | Đề đòi (đề §7) | Việc chính | Người | Tuần |
 |---|---|---|---|---|
@@ -230,6 +277,7 @@ W6 là chuỗi nối tiếp có giờ cố định:
 
 Điểm BTL chặn ở 10 kể cả điểm cộng (thầy trả lời email thứ nhất của nhóm, kế hoạch §2.1 câu 10). Hai phần cộng chỉ bù chỗ bị trừ, nên không lấy giờ của phần bắt buộc để làm phần cộng (kế hoạch §3.2).
 
-## Hỏi việc tuần này
+#### Hỏi việc tuần này
 
 Mỗi file cá nhân có mục `## W3` tới `## W6`, cùng tiêu đề và ngày như bảng lịch ở trên. Việc của tuần n gồm mục Wn trong ba file, dòng mốc, và các dòng của ranh giới cuối tuần n ở mục "Phải có trên `main`". Mã việc có dạng `<người>-<tuần>.<số>`: `TH` là Thành, `QA` là Quang Anh, `BA` là Bảo; `TA` là mã cũ của Tuấn Anh, chỉ còn trong ngoặc ở việc đã chuyển.
+<!-- HISTORY-END -->

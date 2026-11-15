@@ -1,10 +1,10 @@
 """Build the sklearn Pipeline for one run config, slot by slot (used by experiment_runner).
 
 Order: clean -> FeatureBuilder -> ColumnTransformer [numeric: imputer -> scaler -> PCA; categorical: imputer ->
-encoder, high-cardinality columns with their own encoder] -> feature selection -> model.
+encoder, high-cardinality columns with their own encoder] -> model.
 Each slot imports its owner's function. While that module is not on the branch being run, a slot whose config
 value equals the v0 default falls back to plain scikit-learn and the slot name goes into the CSV `notes`; any other
-value raises, because the fallback cannot honour it. Table of slots and fallbacks: docs/huong-dan/README.md.
+value raises, because the fallback cannot honour it.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
 from modules.model_registry import collect_models, model_entry, optional_attr
 from modules.scaling_reduction import make_pca, make_scaler
 
-__all__ = ["DISCRETE_PREFIXES", "assemble", "collect_models", "discrete_mask", "model_entry", "optional_attr"]
+__all__ = ["assemble", "collect_models", "model_entry", "optional_attr"]
 
 
 def _drop_wheeltypeid(X):
@@ -35,17 +35,6 @@ class CategoricalColumns:
     def __call__(self, X):
         cats = X.select_dtypes(include=["category", "object"]).columns
         return [c for c in cats if (c in self.high_cardinality_cols) == self.high]
-
-
-# Output names of the ColumnTransformer are "<branch>__<column>": num__, cat__ (low-cardinality categoricals) and
-# cat_high__ (high_cardinality_cols). E9 treats cat__ and cat_high__ columns as discrete; with encoder "target" a
-# branch outputs continuous means, so E9 on defaults v0 (one-hot in both branches) is where the mask is exact.
-DISCRETE_PREFIXES = ("cat__", "cat_high__")
-
-
-def discrete_mask(columns) -> list[bool]:
-    """True for each output column of the categorical branches (for mutual_info_classif's discrete_features)."""
-    return [str(c).startswith(DISCRETE_PREFIXES) for c in columns]
 
 
 def _slot(owner_fn, value, default, fallback, slot: str, fallbacks: list, needs: str):
@@ -136,24 +125,15 @@ def assemble(run_cfg: dict, registry: dict | None = None) -> tuple[Pipeline, lis
     entry = model_entry(run_cfg["model"], registry)
     _check_nan_rules(run_cfg, entry)
     fallbacks: list[str] = []
-    selection = run_cfg["feature_selection"]
-    pandas_out = selection is not None and "mutual_info" in str(selection)  # E9 reads column names: discrete_mask
     # Random Forest takes NaN only in a dense matrix; pair numeric_imputer: none with a compact encoder (ordinal_nan)
-    dense = entry.get("dense", False) or pandas_out or run_cfg["numeric_imputer"] == "none"
+    dense = entry.get("dense", False) or run_cfg["numeric_imputer"] == "none"
     clean_step = _clean_step(run_cfg, fallbacks)
     features = _feature_step(run_cfg, fallbacks)
     prep = _column_transformer(run_cfg, dense, fallbacks)
-    if pandas_out:
-        prep.set_output(transform="pandas")
-    make_selector = optional_attr("feature_selection", "make_selector")
-    select = "passthrough" if selection is None else _slot(
-        make_selector and (lambda: make_selector(selection)), selection, None, None, "feature_selection", fallbacks,
-        "modules/feature_selection.py")
     model = entry["make"]()
     if run_cfg["model_params"]:
         model.set_params(**run_cfg["model_params"])
-    pipe = Pipeline([("clean", clean_step), ("features", features), ("prep", prep), ("select", select),
-                     ("model", model)])
+    pipe = Pipeline([("clean", clean_step), ("features", features), ("prep", prep), ("model", model)])
     return pipe, fallbacks
 
 

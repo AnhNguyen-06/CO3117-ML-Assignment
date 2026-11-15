@@ -80,19 +80,19 @@ def test_models_block_routes_pipeline_keys(cfg, tmp_path):
     assert all(c["subsample"] == 500 for c in expand_grid("E5final-logreg", cfg, tmp_path))
 
 
-def test_svc_rbf_refuses_large_training_set(cfg, tmp_path):
+def test_max_rows_refuses_large_training_set(cfg, tmp_path):
     X, y = kick_like(n=200)
-    cfg["grid"]["S"] = {"model": ["svc_rbf"]}
-    entry = pipeline_slots.collect_models()["svc_rbf"]
-    entry["max_rows"] = 100  # same check as the 20 000-row limit, on a small table
+    cfg["grid"]["S"] = {"model": ["knn"]}
+    entry = pipeline_slots.collect_models()["knn"]
+    entry["max_rows"] = 100  # a slow model can cap its training rows; the runner then asks for subsample
     try:
         with pytest.raises(ValueError, match="subsample"):
             run_batch("S", cfg, X, y, run_by="test", results_dir=tmp_path)
-        cfg["grid"]["S"] = {"model": ["svc_rbf"], "subsample": [90]}
+        cfg["grid"]["S"] = {"model": ["knn"], "subsample": [90]}
         df = run_batch("S", cfg, X, y, run_by="test", results_dir=tmp_path)
         assert df["n_rows"].tolist() == [90] and "subsample" in df["notes"][0]
     finally:
-        entry["max_rows"] = 20_000
+        del entry["max_rows"]
 
 
 def test_refuses_whole_dataset(cfg, tmp_path):

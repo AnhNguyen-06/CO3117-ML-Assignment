@@ -1,0 +1,9 @@
+batch,config_hash,model,n_rows,n_features,preprocessing_fit_time_s,scope
+E8,58776ca3b2b2,logreg,58386,1254,1.1200797999990755,descriptive full-train fit_transform; not a CV fold mean
+E8,8ea8916cd7a8,random_forest,58386,1254,1.1200797999990755,descriptive full-train fit_transform; not a CV fold mean
+E8,07ae1eba2609,logreg,58386,1261,1.309804399999848,descriptive full-train fit_transform; not a CV fold mean
+E8,486665ca8559,random_forest,58386,1261,1.309804399999848,descriptive full-train fit_transform; not a CV fold mean
+E8,eb589a3a2949,logreg,58386,1260,1.2581371999986004,descriptive full-train fit_transform; not a CV fold mean
+E8,f3d7ef7c7f65,random_forest,58386,1260,1.2581371999986004,descriptive full-train fit_transform; not a CV fold mean
+E8,1db07bd9d3d8,logreg,58386,1267,1.372809700005746,descriptive full-train fit_transform; not a CV fold mean
+E8,ab175debba03,random_forest,58386,1267,1.372809700005746,descriptive full-train fit_transform; not a CV fold mean
