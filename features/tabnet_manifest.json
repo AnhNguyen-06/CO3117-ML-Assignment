@@ -1,0 +1,39 @@
+{
+  "config": {
+    "n_d": 16,
+    "n_a": 16,
+    "n_steps": 4,
+    "gamma": 1.5,
+    "lambda_sparse": 0.0001,
+    "lr": 0.02,
+    "scheduler_step_size": 10,
+    "scheduler_gamma": 0.9,
+    "batch_size": 1024,
+    "virtual_batch_size": 128,
+    "max_epochs": 60,
+    "patience": 10,
+    "seed": 42,
+    "weights": 0,
+    "cat_emb_dim_override": null
+  },
+  "representation": "input to tabnet.final_mapping",
+  "files": [
+    {
+      "path": "features/tabnet_train.npy",
+      "shape": [
+        58386,
+        16
+      ],
+      "sha256": "0fdeb8b06573d1c1866bc5b89a4b1025d38dc0e65f62ccc4bca7c9242737b500"
+    },
+    {
+      "path": "features/tabnet_test.npy",
+      "shape": [
+        14597,
+        16
+      ],
+      "sha256": "9811b58e2bf46313fa07bf561de3eb0264ac95451fcc85896d75275ba1bf0c45"
+    }
+  ],
+  "train_row_order": "original row order within the committed train pool"
+}
