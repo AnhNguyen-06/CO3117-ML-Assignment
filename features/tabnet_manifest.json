@@ -24,7 +24,8 @@
         58386,
         16
       ],
-      "sha256": "0fdeb8b06573d1c1866bc5b89a4b1025d38dc0e65f62ccc4bca7c9242737b500"
+      "sha256": "0fdeb8b06573d1c1866bc5b89a4b1025d38dc0e65f62ccc4bca7c9242737b500",
+      "row_indices_sha256": "f044e41f486f1cd19ee7d56d49ccd8ac105bd4bdef71ab7bfe4a932e1677b870"
     },
     {
       "path": "features/tabnet_test.npy",
@@ -32,8 +33,10 @@
         14597,
         16
       ],
-      "sha256": "9811b58e2bf46313fa07bf561de3eb0264ac95451fcc85896d75275ba1bf0c45"
+      "sha256": "9811b58e2bf46313fa07bf561de3eb0264ac95451fcc85896d75275ba1bf0c45",
+      "row_indices_sha256": "0363127a0c1a92a02cf03853ec169a622d7566b9a726be73beb3b86cbb081731"
     }
   ],
-  "train_row_order": "original row order within the committed train pool"
+  "train_row_order": "ascending original row index in committed train pool",
+  "test_row_order": "committed split_kick.json test_idx order"
 }
