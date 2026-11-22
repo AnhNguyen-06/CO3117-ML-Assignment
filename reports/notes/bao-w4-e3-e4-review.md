@@ -1,6 +1,6 @@
 # Bảo W4 experiment notes for review
 
-Source: Colab run from branch `bao`, commit `f4074df`, 2026-11-20. E3 and E4 each use 5-fold CV on the 58,386-row training pool. The CSV configs contain the legacy key `feature_selection: null`; it is inert and is normalized only when the current notebook selects the rows. No test rows were used for either experiment.
+Source: Colab run from branch `bao`, commit `f4074df`, 2026-11-20. E3 and E4 each use 5-fold CV on the 58,386-row training pool. The CSV configs contain the legacy key `feature_selection: null`; it is inert and is normalized only when the current notebook selects the rows. The CSV rows preserve per-run config, hash, timestamp, runner, fit time and fold metrics; the original runtime package-version snapshot was not saved. No test rows were used for either experiment.
 
 ## E3: scaling
 
