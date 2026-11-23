@@ -1,6 +1,8 @@
-# AN2.2 — source facts for report sections 3 and 4.2
+# AN2.2 and AN3.5 — report notes for sections 3, 4.2 and 7
 
-Technical notes for Quang Anh to write the report, not a completed report narrative.
+Draft outline, tables and evidence for Quang Anh to use when writing sections 3, 4.2 and 7.
+
+## Section 3 — Experimental protocol
 
 ```mermaid
 flowchart LR
@@ -23,17 +25,52 @@ flowchart LR
 - To write: justify encoder and feature choices using the measured tradeoffs; distinguish LR conclusions from reference RF conclusions. Do not infer causality from feature ablation.
 - Later E6: choose configurations using E5 on frozen preprocessing, refit on train, then evaluate heldout once per model. This step is not executed by the development notebook.
 
-## Values to cite when drafting sections 3 and 4.2
+| Stage | Data used | Decision or output |
+|---|---|---|
+| Fixed stratified holdout, seed 2026 | 72,983 records split into 58,386 train and 14,597 test | Reuse the saved test indices for every final model. The test set has 1,795 positive cases. |
+| Traditional preprocessing and model selection | Five stratified folds on train, seed 42 | Fit imputers, encoders, scaling, optional PCA and group statistics on the training fold. Transform its validation fold with those fitted objects. Choose preprocessing from the ablations and model parameters from E5 using macro F1. |
+| TabNet selection | 52,547 fit rows and 5,839 validation rows within train | Use the internal validation split for TabNet selection and early stopping. Log the validation scores in E7. |
+| E6 final evaluation | Fixed 14,597-row test set | Refit traditional models on full train using the selected configuration. Compare saved predictions on the same test rows for Dummy, LR, LinearSVC, RF and TabNet. |
 
-- **Section 3.** The fixed split contains 58,386 train and 14,597 test rows. Five-fold CV applies to E0/E1a/E2/E8 on the train partition. TabNet E7 uses its own stratified 90/10 train/validation split inside that same train partition (52,547 / 5,839). The shared holdout is reserved for E6.
-- **E0 baseline.** Dummy `most_frequent` has macro F1 0.46724 and zero recall for kick. Logistic regression reaches 0.65497 ± 0.00437. Use E0 to establish a baseline before comparing encoders and feature groups.
-- **E2 encoding.** LR one-hot reaches macro F1 0.65497 ± 0.00437 with 1,254 columns. Ordinal reaches 0.65203 ± 0.00636 with 144 columns and convergence warnings in all five folds. Target reaches 0.65023 ± 0.00546 with 144 columns and ROC-AUC 0.76417. Compare the dimensionality and fit-time trade-offs alongside the primary macro F1 metric. Source: `reports/results/diagnostics/E2_summary.csv`.
-- **E8 feature groups.** Both groups raise LR mean macro F1 by 0.00214 (0.65497 → 0.65711), with 13 extra columns and a higher mean fit time (1.810 → 2.537 s). RF with both groups falls by 0.00359 (0.64890 → 0.64531). For RF, price ratios alone raise ROC-AUC (0.76034 → 0.76954) while mean macro F1 falls slightly (0.64890 → 0.64807). Source: `reports/results/diagnostics/E8_summary.csv`.
+[Datasets manifest](../../configs/datasets.yaml) · [Pipeline and grids](../../configs/kick.yaml) · [Holdout manifest](../../configs/split_kick.json) · [E7 validation results](../results/E7.csv)
 
-These are inputs for the author's interpretation. Report the small score differences alongside the fold standard deviations and leave the final default choice to the group review after E3/E4.
+## Section 4.2 — Categorical encoding and engineered features
 
-## Outline for sections 5 and 7
+- **E0 reference.** Dummy `most_frequent` has macro F1 0.46724 and zero recall for kick. Logistic regression reaches 0.65497 ± 0.00437.
+- **E2 intervention.** Change only the encoder for `Model`, `SubModel`, `VNZIP1`, `Trim` and `BYRNO`. Keep the same classifier and low-cardinality encoding for all three runs.
+
+| E2 encoder with LR | CV macro F1 ± fold std | CV ROC-AUC | Columns | Mean fold fit (s) |
+|---|---:|---:|---:|---:|
+| One-hot, min. frequency 10 | 0.65497 ± 0.00437 | 0.76349 | 1,254 | 2.096 |
+| Ordinal | 0.65203 ± 0.00636 | 0.76031 | 144 | 10.924 |
+| Target | 0.65023 ± 0.00546 | 0.76417 | 144 | 1.291 |
+
+- **E2 interpretation prompts.** One-hot leads on macro F1. Target saves 1,110 columns, takes less fit time and has a slightly higher ROC-AUC. Ordinal produced five convergence warnings. Use the historical RF E2 runs only as a separately labeled reference.
+- **E8 intervention.** `price_ratios` adds seven price-based ratios and differences. `group_stats` adds six features using cost and mileage statistics fitted on the training fold. Small or unseen `Model` groups fall back to `Make`, then to the training fold's global statistics.
+
+| E8 groups | LR CV macro F1 ± fold std | RF CV macro F1 ± fold std | Columns |
+|---|---:|---:|---:|
+| None | 0.65497 ± 0.00437 | 0.64890 ± 0.00569 | 1,254 |
+| Price ratios | 0.65697 ± 0.00532 | 0.64807 ± 0.00502 | 1,261 |
+| Group statistics | 0.65548 ± 0.00584 | 0.64091 ± 0.00597 | 1,260 |
+| Both | 0.65711 ± 0.00605 | 0.64531 ± 0.00362 | 1,267 |
+
+- **E8 interpretation prompts.** Adding both groups raises LR macro F1 by 0.00214, adds 13 columns and increases mean fit time from 1.810 to 2.537 s. RF macro F1 falls by 0.00359. Price ratios alone raise RF ROC-AUC from 0.76034 to 0.76954, while macro F1 falls slightly. Explain the model and metric trade-offs before justifying a shared default.
+- **Captions.** Label the charts as stratified five-fold CV on the fixed training partition. Error bars denote fold standard deviation. State that column counts come from a separate preprocessing fit on all training rows and times are CPU mean fold fit, including preprocessing and model fitting.
+
+[E2 diagnostics](../results/diagnostics/E2_summary.csv) · [E8 diagnostics](../results/diagnostics/E8_summary.csv) · [E2 figure](../figures/E2_ablation.png) · [E8 figure](../figures/E8_ablation.png)
+
+## Section 5 — Pending final E6 inputs
 
 - **Section 5.** Compare the five models on the shared 14,597-row holdout. Use the saved default predictions and score columns. Report accuracy, kick precision/recall/F1, macro F1, ROC-AUC, average precision and fit time. The four confusion matrices use the same class order (0, 1). Explain which error counts matter for distinguishing kick vehicles.
 - **TabNet candidate row.** PR #24 at `1e2f451` supplies default-threshold macro F1 **0.6585364555**, ROC-AUC **0.7365680589** and fit time **138.353 s** from `reports/results/E6/tabnet.csv`. These are reviewed preview values pending integration. Dummy, LR, LinearSVC and RF results are still needed for the comparison. Keep E7 validation figures in the training discussion.
-- **Section 7.** Once the comparison is complete, discuss the ranking and the trade-off between missed kicks and false alarms. Document one fixed holdout and one seed, the reduced search grids, and TabNet's single validation split. Distinguish CV fold std from holdout uncertainty and document fit times with their runtime context.
+## Section 7 — Limitations and discussion
+
+| Point to discuss | Evidence and implication | Follow-up to propose |
+|---|---|---|
+| Dependence on the split and seed | One fixed holdout and one seed per selection procedure. The variation across CV folds describes this partitioning scheme. | Repeat with additional seeds or evaluate on a later auction period to check ranking stability. |
+| Search coverage | E5 tests 22 configurations across LR, LinearSVC and RF. TabNet uses one internal validation split. | Compare wider searches with explicit compute budgets and additional validation splits. |
+| Class imbalance and error costs | Kick is the minority class (1,795 of 14,597 test rows). Accuracy alone can hide missed kicks. | Use E6 kick recall, precision and confusion counts to discuss false negatives and false positives. Requires final E6. |
+| Timing and generalizability | The reported E2/E8 fit times describe the recorded CPU environment. The evaluation comes from one source dataset. | Record runtime and versions, and validate on another time period or data source before generalizing. |
+
+After E6, reconcile this discussion with the final model ranking and confusion matrices. Keep the five-fold CV spread separate from uncertainty estimated on the held-out predictions.
