@@ -53,6 +53,8 @@ On 19 November 2026 the development notebook with the E7 table ran in **49.12 se
 
 On 23 November 2026 the development preview completed on Colab CPU in **34.53 seconds** with Python 3.13.18, scikit-learn 1.6.1, NumPy 2.4.6 and pandas 2.2.3. The preview packaged the local notebook and modules over `5deea65` with four saved CSVs from PR #24 at `1e2f451`. It used `FULL_RUN = False`. The final tag still needs its own Run all check on a fresh runtime.
 
+On 24 November 2026 the notebook completed in **29.70 seconds** on a fresh local CPU kernel after integrating `main` at `fee10bb`. It displayed E3/E4, E7 and the saved TabNet E6 row, and verified the two local TabNet representation files against their manifest. The remaining E6 rows were reported missing.
+
 For the Colab development check, use a fresh CPU runtime and set the setup cell's
 `REF` to the pushed review branch. Keep `FULL_RUN = False`,
 `PREPROCESSING_FROZEN = False` while defaults are pending, and
@@ -107,7 +109,7 @@ co3117-ml-assignment/
 
 E0/E2/E8 are the Quang Anh preprocessing handoff, evaluated on the fixed 58,386 training rows only. The technical handoff is in [the AN1.3 notes](reports/notes/an1.3-handoff.md). It separates current required results from the earlier E2 Random Forest reference runs; none of these are heldout test metrics. Final defaults and E6 comparison remain pending group review and the other preprocessing batches.
 
-The seven [TabNet E7 runs](reports/results/E7.csv) use one stratified validation split within the training partition (52,547 fit rows and 5,839 validation rows). The E7 table labels both scores as validation metrics. The final comparison between traditional models and TabNet belongs to E6, using the shared holdout.
+The seven [TabNet E7 runs](reports/results/E7.csv) use one stratified validation split within the training partition (52,547 fit rows and 5,839 validation rows). The selected configuration `b617f97007b9` reaches validation macro F1 0.63356 and ROC-AUC 0.76635. PR #24 added the separately evaluated [TabNet E6 result](reports/results/E6/tabnet.csv) on the shared holdout. The all-model comparison follows the traditional model handoff.
 
 ## Links
 

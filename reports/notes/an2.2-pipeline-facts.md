@@ -63,7 +63,9 @@ flowchart LR
 ## Section 5 — Pending final E6 inputs
 
 - **Section 5.** Compare the five models on the shared 14,597-row holdout. Use the saved default predictions and score columns. Report accuracy, kick precision/recall/F1, macro F1, ROC-AUC, average precision and fit time. The four confusion matrices use the same class order (0, 1). Explain which error counts matter for distinguishing kick vehicles.
-- **TabNet candidate row.** PR #24 at `1e2f451` supplies default-threshold macro F1 **0.6585364555**, ROC-AUC **0.7365680589** and fit time **138.353 s** from `reports/results/E6/tabnet.csv`. These are reviewed preview values pending integration. Dummy, LR, LinearSVC and RF results are still needed for the comparison. Keep E7 validation figures in the training discussion.
+- **TabNet test row from PR #24, merged at `fee10bb`.** Accuracy **0.897102**, kick precision **0.743760**, kick recall **0.249025**, macro F1 **0.658536**, ROC-AUC **0.736568** and fit time **138.353 s**. Kick F1 **0.373122** and average precision **0.411211** are derived from saved predictions. At the default threshold the confusion counts are TN **12,648**, FP **154**, FN **1,348**, TP **447**. Dummy, LR, LinearSVC and RF results are still needed for the comparison. Keep the E7 validation figures in the training discussion.
+
+[TabNet E6 metrics](../results/E6/tabnet.csv) · [TabNet test predictions](../results/preds/tabnet.csv)
 ## Section 7 — Limitations and discussion
 
 | Point to discuss | Evidence and implication | Follow-up to propose |
