@@ -15,9 +15,9 @@ pending confirmation of the official LMS deadline.
 
 | Full name | Student ID | Email | Role |
 |---|---|---|---|
-| TODO (Thành) | TODO | TODO | EDA; cleaning and missing values (E1a, E1b); Logistic Regression, linear SVM and Random Forest (E5); meeting minutes and submission |
-| Nguyễn Quang Anh | TODO | TODO | Repository, notebook and reproducibility; experiment runner and evaluation; encoding and statistical features (E2, E8); final comparison on the test set; feature files |
-| TODO (Bảo) | TODO | TODO | TabNet deep learning pipeline (E7); scaling and PCA (E3, E4); report lead |
+| Cao Duc Thanh | 2453164 | TODO | EDA; cleaning and missing values (E1a, E1b); Logistic Regression, linear SVM and Random Forest (E5); meeting minutes and submission |
+| Nguyen Van Quang Anh | 2452073 | TODO | Repository, notebook and reproducibility; experiment runner and evaluation; encoding and statistical features (E2, E8); final comparison on the test set; feature files |
+| Nguyen Ngo Bao | 2452132 | TODO | TabNet deep learning pipeline (E7); scaling and PCA (E3, E4); report lead |
 
 ## Objectives
 
