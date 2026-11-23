@@ -1,0 +1,2 @@
+model,accuracy_default,precision_kick_default,recall_kick_default,f1_macro_default,roc_auc_default,fit_time_s
+tabnet,0.8971021442762211,0.7437603993344426,0.249025069637883,0.6585364554527218,0.7365680588731129,138.3532051530001
