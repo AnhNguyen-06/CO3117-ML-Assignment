@@ -14,15 +14,41 @@ def current_results(batch, cfg, results_dir="reports/results", require_complete=
     """Select only the configs in this grid; historical CSV rows remain untouched."""
     expected = {config_hash(c) for c in expand_grid(batch, cfg, results_dir)}
     data = load_results(batch, results_dir)
-    data = data[data.config_hash.isin(expected)].copy()
-    missing = expected - set(data.config_hash)
+    if batch in ("E3", "E4"):
+        data, matched = _select_scaling_results(data, expected)
+    else:
+        data = data[data.config_hash.isin(expected)].copy()
+        matched = set(data.config_hash)
+    missing = expected - matched
     if require_complete and missing:
         raise ValueError(f"{batch}: {len(missing)} current configurations missing; run the batch explicitly")
     return data
 
 
+def _scaling_config_hash(config, saved_hash):
+    """Match the legacy no-op selector in memory, keeping the original CSV hash."""
+    parsed = json.loads(config)
+    if config_hash(parsed) != saved_hash:
+        raise ValueError(f"Saved config does not match its hash: {saved_hash}")
+    if parsed.get("feature_selection", False) is None:
+        del parsed["feature_selection"]
+    return config_hash(parsed)
+
+
+def _select_scaling_results(data, expected):
+    data = data.copy()
+    data["_grid_hash"] = [_scaling_config_hash(row.config, row.config_hash) for row in data.itertuples()]
+    data = data[data["_grid_hash"].isin(expected)].copy()
+    data["_current"] = data["config_hash"] == data["_grid_hash"]
+    # Prefer current hashes. Within the same format, overwrite with the latest saved row.
+    selected = data.sort_values("_current", kind="stable").drop_duplicates("_grid_hash", keep="last")
+    return selected.drop(columns=["_grid_hash", "_current"]), set(selected["_grid_hash"])
+
+
 def config_label(config, batch):
     run = json.loads(config)
+    if batch == "E1a":
+        return run["numeric_imputer"]
     if batch == "E2":
         return run["high_cardinality_encoder"]
     if batch == "E8":

@@ -29,3 +29,16 @@ are retained from the earlier implementation.
 
 Do not add `.h5`/`.npy` to Git. AN3.3 uploads the files to `features-v1` together
 with Bảo's TabNet representations after finalization; no Release is created here.
+
+For the Release handoff, keep both manifests and the six binary files together:
+the four `kick-final_*` files above plus `tabnet_train.npy` and `tabnet_test.npy`.
+The two TabNet files received on 22/11 match the PR #24 manifest SHA-256 and
+shapes `(58386, 16)` and `(14597, 16)`. In the repository checkout or submission
+zip, place the binaries under `features/` so the manifest paths resolve.
+Recheck SHA-256 and row counts on the downloaded assets before packaging.
+
+For AN4.2, take the reviewed notebook with verified output, the modules, the
+report and its evidence, and the downloaded feature files with their manifests.
+Preserve the agreed directory structure and extract the zip to check it before
+handing it to Thành. The input PDF, local audit notebooks and private workspace
+notes are outside the submission.
