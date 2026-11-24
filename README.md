@@ -15,9 +15,9 @@ pending confirmation of the official LMS deadline.
 
 | Full name | Student ID | Email | Role |
 |---|---|---|---|
-| TODO (Thành) | TODO | TODO | EDA; cleaning and missing values (E1a, E1b); Logistic Regression, linear SVM and Random Forest (E5); meeting minutes and submission |
-| TODO (Quang Anh) | TODO | TODO | Repository, notebook and reproducibility; experiment runner and evaluation; encoding and statistical features (E2, E8); final comparison on the test set; feature files |
-| TODO (Bảo) | TODO | TODO | TabNet deep learning pipeline (E7); scaling and PCA (E3, E4); report lead |
+| Cao Duc Thanh | 2453164 | TODO | EDA; cleaning and missing values (E1a, E1b); Logistic Regression, linear SVM and Random Forest (E5); meeting minutes and submission |
+| Nguyen Van Quang Anh | 2452073 | TODO | Repository, notebook and reproducibility; experiment runner and evaluation; encoding and statistical features (E2, E8); final comparison on the test set; feature files |
+| Nguyen Ngo Bao | 2452132 | TODO | TabNet deep learning pipeline (E7); scaling and PCA (E3, E4); report lead |
 
 ## Objectives
 
@@ -34,7 +34,7 @@ Task 1 (tabular data). Predict whether a used car bought at auction is a "kick" 
 
 Open [the notebook on Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb), then select Runtime → Run all. Until the repo is public, members need a Colab secret named `GH_TOKEN` with read access. During PR review, select the PR branch in Colab and set notebook `REF` to that branch. The submitted tag will be recorded after final verification.
 
-The notebook downloads and verifies the public parquet (no Google Drive). With `FULL_RUN = False`, it reads saved CSVs and renders EDA/ablation figures; missing or incompatible batches are reported and skipped, **never trained implicitly**. This development notebook does not evaluate the heldout test set. E5 requires frozen, reviewed preprocessing; E6 will be integrated after E5.
+The notebook downloads and verifies the public parquet (no Google Drive). With `FULL_RUN = False`, it reads saved CSVs and renders EDA/ablation figures. Missing or incompatible batches are reported and skipped. E3/E4 can display compatible legacy CSV rows while retaining their original run metadata. TabNet E7 is displayed directly from its saved CSV in either mode. The E6 preview validates saved predictions against the fixed test indices and reports missing models. To write the final table and figure, set `SAVE_E6_ARTIFACTS = True` only after every E6 input has been reviewed.
 
 On a local CPU machine, from the repository root, use an environment with NumPy, pandas, scikit-learn ≥1.4, SciPy, Matplotlib, PyArrow, PyYAML and h5py. Install `requirements.txt` when running the TabNet portion. Open `notebooks/kick_pipeline.ipynb` in that environment. Traditional experiments need no GPU.
 
@@ -45,9 +45,45 @@ python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
 python -m pytest -q tests/test_feature_io.py tests/test_ablation_artifacts.py
 ```
 
-`--force` appends reruns without deleting previous rows. Do not rerun E5 or E6 to display results. Current local runtime evidence, source hashes and versions are in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/). Fresh Colab verification and final end-to-end runtime remain pending; local checks do not certify Colab.
+`--force` appends reruns without deleting previous rows. The notebook displays saved E5 and E6 results. Local runtime evidence, source hashes and versions are in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
 
-Local verification on 13 November 2026: Python 3.13.5, scikit-learn 1.6.1, NumPy 2.2.6, pandas 2.3.1. The cached development notebook completed in **15.5 seconds** in a fresh local kernel, explicitly skipping the pending team batches. The explicit 14-config E0/E2/E8 CV run took **20 minutes 50 seconds** with the four-worker CPU limit; these are local measurements, not final submission or Colab runtimes.
+Local verification on 13 November 2026: Python 3.13.5, scikit-learn 1.6.1, NumPy 2.2.6, pandas 2.3.1. The cached development notebook completed in **15.5 seconds** in a fresh local kernel, explicitly skipping the pending team batches. The explicit 14-config E0/E2/E8 CV run took **20 minutes 50 seconds** with the four-worker CPU limit.
+
+On 19 November 2026 the development notebook with the E7 table ran in **49.12 seconds** on a fresh local Windows CPU kernel using Python 3.13.5, scikit-learn 1.6.1, NumPy 2.1.3 and pandas 2.2.3. It displayed all seven saved E7 runs and skipped the pending E3/E4/E5 batches.
+
+On 23 November 2026 the development preview completed on Colab CPU in **34.53 seconds** with Python 3.13.18, scikit-learn 1.6.1, NumPy 2.4.6 and pandas 2.2.3. The preview packaged the local notebook and modules over `5deea65` with four saved CSVs from PR #24 at `1e2f451`. It used `FULL_RUN = False`. The final tag still needs its own Run all check on a fresh runtime.
+
+On 24 November 2026 the notebook completed in **29.70 seconds** on a fresh local CPU kernel after integrating `main` at `fee10bb`. It displayed E3/E4, E7 and the saved TabNet E6 row, and verified the two local TabNet representation files against their manifest. The remaining E6 rows were reported missing.
+
+For the Colab development check, use a fresh CPU runtime and set the setup cell's
+`REF` to the pushed review branch. Keep `FULL_RUN = False`,
+`PREPROCESSING_FROZEN = False` while defaults are pending, and
+`SAVE_E6_ARTIFACTS = False`. Run all and record the branch commit, displayed
+library versions, elapsed time and any batches reported missing. Keep the
+executed copy as evidence and clear outputs in the PR version.
+
+For the final E6 stage, after E5 on the frozen defaults, run the Dummy evaluation
+once from the repository root. Review the following output locations before
+running to avoid replacing an existing official result.
+
+```python
+from pathlib import Path
+from modules.config import load_config
+from modules.data_download import fetch_dataset, holdout_split, load_kick
+from modules.evaluation import final_eval
+from modules.experiment_runner import build_pipeline
+
+results = Path("reports/results")
+if any((results / folder / "dummy.csv").exists() for folder in ("E6", "preds")):
+    raise FileExistsError("Dummy E6 output already exists; keep the original run.")
+cfg = load_config("configs/kick.yaml")
+X, y = load_kick(fetch_dataset(cfg["dataset"]))
+train_idx, test_idx = holdout_split(y)
+dummy = {**cfg["defaults"], "model": "dummy", "model_params": {"strategy": "most_frequent"},
+         "high_cardinality_cols": cfg["high_cardinality_cols"]}
+final_eval("dummy", build_pipeline(dummy), X.iloc[train_idx], y.iloc[train_idx],
+           X.iloc[test_idx], y.iloc[test_idx], threshold=None, results_dir=results)
+```
 
 ## Project structure
 
@@ -72,6 +108,8 @@ co3117-ml-assignment/
 ## Results summary
 
 E0/E2/E8 are the Quang Anh preprocessing handoff, evaluated on the fixed 58,386 training rows only. The technical handoff is in [the AN1.3 notes](reports/notes/an1.3-handoff.md). It separates current required results from the earlier E2 Random Forest reference runs; none of these are heldout test metrics. Final defaults and E6 comparison remain pending group review and the other preprocessing batches.
+
+The seven [TabNet E7 runs](reports/results/E7.csv) use one stratified validation split within the training partition (52,547 fit rows and 5,839 validation rows). The selected configuration `b617f97007b9` reaches validation macro F1 0.63356 and ROC-AUC 0.76635. PR #24 added the separately evaluated [TabNet E6 result](reports/results/E6/tabnet.csv) on the shared holdout. The all-model comparison follows the traditional model handoff.
 
 ## Links
 
