@@ -1,7 +1,8 @@
 # AN2.1 — feature export handoff
 
-Implementation restored from the existing local W4 work, extended for the reduced
-plan. No actual heldout features have been exported in this development handoff.
+The six feature files are built from the fixed split on the frozen configuration
+of `9322aad`. The traditional train and test CSR matrices have shapes
+`(58386, 1254)` and `(14597, 1254)`. Each label array matches its split in order.
 
 After preprocessing is reviewed and frozen, run this from the repository root on the approved commit.
 
@@ -33,8 +34,8 @@ load with `allow_pickle=False`. A synthetic outlier test checks that heldout dat
 cannot change the fitted mean. Generic `.npy`, CSR and manifest round-trip checks
 are retained from the earlier implementation.
 
-Do not add `.h5`/`.npy` to Git. AN3.3 uploads the files to `features-v1` together
-with Bảo's TabNet representations after finalization; no Release is created here.
+Download `.h5`/`.npy` from [features-v1](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1)
+and place them under `features/` with their two manifests.
 
 For the Release handoff, keep both manifests and the six binary files together:
 the four `kick-final_*` files above plus `tabnet_train.npy` and `tabnet_test.npy`.

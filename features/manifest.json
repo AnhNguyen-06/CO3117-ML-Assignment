@@ -1,0 +1,71 @@
+{
+  "kick-final": {
+    "config": "kick-final",
+    "updated_at": "2026-11-26T08:30:15.387266+00:00",
+    "files": [
+      {
+        "file": "kick-final_train.h5",
+        "path": "features/kick-final_train.h5",
+        "shape": [
+          58386,
+          1254
+        ],
+        "sha256": "e78c2859ea59d888e135d8c77455304b3d2ee73ce00f396d37274cc311f8a573",
+        "created_at": "2026-11-26T08:30:15.387266+00:00"
+      },
+      {
+        "file": "kick-final_train_y.npy",
+        "path": "features/kick-final_train_y.npy",
+        "shape": [
+          58386
+        ],
+        "sha256": "f16d22894d451acc107aa8cba11aaac922313677b2172f369822da4d1259871a",
+        "created_at": "2026-11-26T08:30:15.387266+00:00"
+      },
+      {
+        "file": "kick-final_test.h5",
+        "path": "features/kick-final_test.h5",
+        "shape": [
+          14597,
+          1254
+        ],
+        "sha256": "5e5c4058a0176b245a6f20348671aa7aa82c976a0b2f8098a2aa927b2fad1ec8",
+        "created_at": "2026-11-26T08:30:15.387266+00:00"
+      },
+      {
+        "file": "kick-final_test_y.npy",
+        "path": "features/kick-final_test_y.npy",
+        "shape": [
+          14597
+        ],
+        "sha256": "8b8b063e8e3d6967358d90d345becf355d2af417f587b699cd93d62be4e1c067",
+        "created_at": "2026-11-26T08:30:15.387266+00:00"
+      }
+    ],
+    "pipeline_config": {
+      "zero_price_as_missing": true,
+      "drop_sparse": false,
+      "engineered_features": [],
+      "numeric_imputer": "median",
+      "add_missing_indicator": false,
+      "scaler": "standard",
+      "pca_variance": null,
+      "categorical_missing": "constant_missing",
+      "encoder": "onehot_min_frequency",
+      "high_cardinality_encoder": "onehot_min_frequency",
+      "min_frequency": 10,
+      "model": "logreg",
+      "model_params": {},
+      "subsample": null,
+      "high_cardinality_cols": [
+        "Model",
+        "SubModel",
+        "VNZIP1",
+        "Trim",
+        "BYRNO"
+      ]
+    },
+    "config_hash": "58776ca3b2b2",
+    "fit_scope": "train only; heldout rows transformed only"
+  }
+}
