@@ -29,7 +29,7 @@ Source: `reports/results/E5-logreg.csv` · Figure: `reports/figures/E5-logreg.pn
 
 **Interpretation (Logistic Regression):**
 1. With `class_weight=None`, increasing $C$ from $0.01$ to $10$ monotonically raises CV F1-macro from $0.63777 \pm 0.00532$ to **$0.65602 \pm 0.00514$** (selected winner, hash `3ea13c0f4fd0`), as weaker $L_2$ regularization lets rare one-hot categories push true kicks above the $0.5$ probability threshold (kick recall rises from $0.211$ to $0.247$).
-2. Notably, stronger regularization ($C=0.1$, `class_weight=None`) achieves higher threshold-free ranking quality ($\text{ROC-AUC} = 0.76894$, $\text{AP} = 0.45456$) than $C=10$ ($\text{ROC-AUC} = 0.75730$), indicating mild coefficient overfitting across the 1,254 sparse columns when $C$ becomes large, even though F1-macro at the default threshold peaks at $C=10$.
+2. Notably, within the `class_weight=None` group, stronger regularization ($C=0.1$) achieves higher threshold-free ranking quality ($\text{ROC-AUC} = 0.76894$, and the grid-best $\text{AP} = 0.45456$) than $C=10$ ($\text{ROC-AUC} = 0.75730$), indicating mild coefficient overfitting across the 1,254 sparse columns when $C$ becomes large, even though F1-macro at the default threshold peaks at $C=10$. (Across the full 8-configuration grid, `C=0.01, class_weight="balanced"` reaches the highest overall $\text{ROC-AUC} = 0.77060$, whereas `class_weight=None` leads in both AP and F1-macro.)
 3. Enabling `class_weight="balanced"` consistently degrades F1-macro by $0.045–0.057$ across all $C$ values ($0.59866–0.61095$). Although kick recall triples to $\approx 0.62$, the severe $1:7.13$ imbalance causes kick precision to drop from $\sim 0.74$ to $\sim 0.26$, pulling overall accuracy down from $0.896$ to $0.735–0.748$ and lowering the majority-class F1 enough to reduce F1-macro.
 4. All 8 configurations converged cleanly with zero `ConvergenceWarning` in $0.87–1.64\text{ s}$ per fold.
 
@@ -50,7 +50,7 @@ Source: `reports/results/E5-linear_svm.csv` · Figure: `reports/figures/E5-linea
 
 **Interpretation (LinearSVC):**
 1. With `class_weight=None`, LinearSVC is remarkably insensitive to $C \in \{0.01, 0.1, 1\}$ on F1-macro ($0.65535$, **$0.65597 \pm 0.00689$**, and $0.65501$—all within $0.001$ of each other). The peak configuration is **`C=0.1, class_weight=None`** (hash `bbab487528a3`), essentially tying Logistic Regression's CV F1-macro ($0.65602$).
-2. Mirroring Logistic Regression, tighter regularization ($C=0.01$) yields better continuous-margin ranking ($\text{ROC-AUC} = 0.76606$, $\text{AP} = 0.45143$) and faster convergence ($0.805\text{ s}$ vs. $2.652\text{ s}$ at $C=1$), while `class_weight="balanced"` drops F1-macro to $0.60247–0.61237$ due to excessive false positives ($\text{precision\_kick} \approx 0.26–0.27$).
+2. Mirroring Logistic Regression, within the `class_weight=None` group, tighter regularization ($C=0.01$) yields better continuous-margin ranking ($\text{ROC-AUC} = 0.76606$, and the grid-best $\text{AP} = 0.45143$) and faster convergence ($0.805\text{ s}$ vs. $2.652\text{ s}$ at $C=1$). Across the full 6-configuration grid, `C=0.01, class_weight="balanced"` attains the highest overall $\text{ROC-AUC} = 0.76862$, while `class_weight=None` leads in AP and F1-macro—`class_weight="balanced"` drops F1-macro to $0.60247–0.61237$ due to excessive false positives ($\text{precision\_kick} \approx 0.26–0.27$).
 3. Using the primal squared-hinge solver (`dual="auto"`), all 6 configurations converged cleanly with zero warnings.
 
 ---
@@ -84,7 +84,7 @@ Each winning configuration from E5 was refitted on all 58,386 training rows and 
 
 | Model | Selected E5 Hyperparameters | CV F1-Macro (± fold std) | Test F1-Macro [95% Bootstrap CI] | Test Accuracy | Test Prec. (Kick) | Test Rec. (Kick) | Test F1 (Kick) | Test ROC-AUC [95% Bootstrap CI] | Test Avg Prec. | Test Fit Time (s) | Confusion `[TN, FP / FN, TP]` |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **Random Forest** | `max_depth=None, min_samples_leaf=5, class_weight=balanced_subsample` | 0.66826 ± 0.00828 | **0.67065** [0.66036, 0.68131] | 0.84374 | 0.39054 | **0.48301** | **0.43188** | **0.77661** [0.76430, 0.78948] | **0.47960** | 6.349 | `11,449, 1,353 / 928, 867` |
+| **Random Forest** | `max_depth=None, min_samples_leaf=5, class_weight=balanced_subsample` | 0.66826 ± 0.00828 | **0.67064** [0.66036, 0.68131] | 0.84374 | 0.39054 | **0.48301** | **0.43188** | **0.77661** [0.76430, 0.78948] | **0.47960** | 6.349 | `11,449, 1,353 / 928, 867` |
 | **LinearSVC** | `C=0.1, class_weight=None` | 0.65597 ± 0.00689 | 0.66154 [0.64885, 0.67542] | **0.89758** | **0.74510** | 0.25404 | 0.37889 | 0.76511 [0.75191, 0.77918] | 0.45375 | 1.505 | `12,646, 156 / 1,339, 456` |
 | **Logistic Regression** | `C=10, class_weight=None` | 0.65602 ± 0.00514 | 0.65586 [0.64317, 0.66952] | 0.89669 | 0.74281 | 0.24457 | 0.36798 | 0.76417 [0.75080, 0.77772] | 0.45015 | 2.702 | `12,650, 152 / 1,356, 439` |
 
