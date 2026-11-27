@@ -8,8 +8,8 @@ Instructor: Trương Vĩnh Lân (lantv@hcmut.edu.vn) · Lecturer in charge: Lê 
 
 Team rules: [docs/QUY-UOC.md](docs/QUY-UOC.md). Task split and schedule (10–17 November 2026):
 [docs/GIAO-VIEC.md](docs/GIAO-VIEC.md). Work on branches through reviewed PRs;
-preprocessing is frozen before E5. The 25 November deadline is internal,
-pending confirmation of the official LMS deadline.
+preprocessing was frozen before E5 at `e775adf`. Refer to the course LMS for
+the official deadline.
 
 ## Team
 
@@ -34,7 +34,7 @@ Task 1 (tabular data). Predict whether a used car bought at auction is a "kick" 
 
 Open [the notebook on Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb), then select Runtime → Run all. Until the repo is public, members need a Colab secret named `GH_TOKEN` with read access. During PR review, select the PR branch in Colab and set notebook `REF` to that branch. The submitted tag will be recorded after final verification.
 
-The notebook downloads and verifies the public parquet (no Google Drive). With `FULL_RUN = False`, it reads saved CSVs and renders EDA/ablation figures. Missing or incompatible batches are reported and skipped. E3/E4 can display compatible legacy CSV rows while retaining their original run metadata. TabNet E7 is displayed directly from its saved CSV in either mode. The E6 preview validates saved predictions against the fixed test indices and reports missing models. To write the final table and figure, set `SAVE_E6_ARTIFACTS = True` only after every E6 input has been reviewed.
+The notebook downloads and verifies the public parquet (no Google Drive). With `FULL_RUN = False`, it reads saved CSVs and renders figures. E3/E4 can display compatible legacy CSV rows while retaining their original run metadata. E7 displays the saved TabNet validation runs. E6 checks the saved predictions against the fixed test indices and displays the metrics and confusion matrices. The reviewed E6 table and figure are committed, with `SAVE_E6_ARTIFACTS = False` by default.
 
 On a local CPU machine, from the repository root, use an environment with NumPy, pandas, scikit-learn ≥1.4, SciPy, Matplotlib, PyArrow, PyYAML and h5py. Install `requirements.txt` when running the TabNet portion. Open `notebooks/kick_pipeline.ipynb` in that environment. Traditional experiments need no GPU.
 
@@ -55,16 +55,16 @@ On 23 November 2026 the development preview completed on Colab CPU in **34.53 se
 
 On 24 November 2026 the notebook completed in **29.70 seconds** on a fresh local CPU kernel after integrating `main` at `fee10bb`. It displayed E3/E4, E7 and the saved TabNet E6 row, and verified the two local TabNet representation files against their manifest. The remaining E6 rows were reported missing.
 
+On 26 November 2026 the notebook completed in **30.30 seconds** on a fresh local CPU kernel and displayed all five E6 rows. The run left the result CSVs and committed confusion-matrix image unchanged. The final tag still requires a fresh Colab Run all check.
+
 For the Colab development check, use a fresh CPU runtime and set the setup cell's
-`REF` to the pushed review branch. Keep `FULL_RUN = False`,
-`PREPROCESSING_FROZEN = False` while defaults are pending, and
+`REF` to the pushed review branch. Keep `FULL_RUN = False` and
 `SAVE_E6_ARTIFACTS = False`. Run all and record the branch commit, displayed
 library versions, elapsed time and any batches reported missing. Keep the
 executed copy as evidence and clear outputs in the PR version.
 
-For the final E6 stage, after E5 on the frozen defaults, run the Dummy evaluation
-once from the repository root. Review the following output locations before
-running to avoid replacing an existing official result.
+The following command documents the one-time Dummy run used to produce the
+committed result. Its guard preserves existing official results.
 
 ```python
 from pathlib import Path
@@ -107,15 +107,15 @@ co3117-ml-assignment/
 
 ## Results summary
 
-E0/E2/E8 are the Quang Anh preprocessing handoff, evaluated on the fixed 58,386 training rows only. The technical handoff is in [the AN1.3 notes](reports/notes/an1.3-handoff.md). It separates current required results from the earlier E2 Random Forest reference runs; none of these are heldout test metrics. Final defaults and E6 comparison remain pending group review and the other preprocessing batches.
+E0/E2/E8 use CV on the fixed 58,386 training rows. The [AN1.3 notes](reports/notes/an1.3-handoff.md) include the current results and the earlier E2 Random Forest reference. See the [approved defaults](reports/notes/an1.5-defaults-review.md) for the preprocessing settings used by all 22 E5 configurations.
 
-The seven [TabNet E7 runs](reports/results/E7.csv) use one stratified validation split within the training partition (52,547 fit rows and 5,839 validation rows). The selected configuration `b617f97007b9` reaches validation macro F1 0.63356 and ROC-AUC 0.76635. PR #24 added the separately evaluated [TabNet E6 result](reports/results/E6/tabnet.csv) on the shared holdout. The all-model comparison follows the traditional model handoff.
+The seven [TabNet E7 runs](reports/results/E7.csv) use one stratified validation split within the training partition (52,547 fit rows and 5,839 validation rows). The selected configuration `b617f97007b9` reaches validation macro F1 0.63356 and ROC-AUC 0.76635. The [final E6 table](reports/results/E6_final.csv) and [confusion matrices](reports/figures/E6_confusion.png) use the shared 14,597-row test set. Random Forest has the highest test macro F1 (0.67064) and ROC-AUC (0.77661) among the five models.
 
 ## Links
 
 - Report (PDF): pending review and delivery by the team.
 - [Colab notebook](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
-- Feature files: planned Release `features-v1`; not published until final preprocessing is frozen.
+- [Feature files and manifests on Release `features-v1`](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1). Download all eight assets into `features/`.
 
 ## AI usage statement
 

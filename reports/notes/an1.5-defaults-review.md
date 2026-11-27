@@ -1,9 +1,8 @@
-# AN1.5 — preprocessing decision worksheet (not a freeze)
+# AN1.5 — approved preprocessing defaults
 
-Status on 24/11/2026 — **ready for Thành's review**. E3/E4 are on `main` through PR #24 (squash commit `fee10bb`). The defaults decision still requires group approval and a record on `main`.
-Candidate: retain the current v0 preprocessing values.
+Thành approved retaining the current v0 preprocessing values in [PR #25](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/25), merged at `e775adf`. [PR #26](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/26) used that commit for all 22 E5 runs. E3 and E4 were merged in PR #24 at `fee10bb`.
 
-| Source | Evidence | Proposal / decision still needed |
+| Source | Evidence | Decision |
 |---|---|---|
 | E1a — Thành | PR #20 on main. Mean 0.65506 ± 0.00485, median 0.65497 ± 0.00437, iterative 0.65519 ± 0.00501. | Keep `numeric_imputer: median`. The best mean gains 0.00022 over median, within one fold std, and median avoids an iterative step. Fit times alone do not favor median (2.004 s versus 1.732 s iterative). |
 | E2 — Quang Anh | PR #23 on main. LR one-hot 0.65497 ± 0.00437, ordinal 0.65203 ± 0.00636, target 0.65023 ± 0.00546. Width is 1,254 versus 144 for either alternative. | Keep `high_cardinality_encoder: onehot_min_frequency`, `min_frequency: 10`. One-hot has the highest mean, ordinal warns in all five folds, and target needs target statistics. One-hot costs more columns. Keep the low-cardinality `encoder` as configured. Historical E2 RF is reference only. |
@@ -21,7 +20,5 @@ ablations do not compare them. This includes MMR cleaning, sparse-column
 retention, missing indicators and categorical imputation.
 
 Use only training CV to decide these values. The one-fold-std rule is the
-group's selection heuristic. If the group accepts the proposal, record the
-freeze of the existing YAML values on `main` and use that commit for E5. The
-grid is 8 LR, 6 LinearSVC and 8 RF configurations. Changing preprocessing
-afterwards requires repeating E5.
+group's selection heuristic. E5 used 8 LR, 6 LinearSVC and 8 RF configurations.
+Changing preprocessing after this freeze requires repeating E5.

@@ -60,19 +60,29 @@ flowchart LR
 
 [E2 diagnostics](../results/diagnostics/E2_summary.csv) · [E8 diagnostics](../results/diagnostics/E8_summary.csv) · [E2 figure](../figures/E2_ablation.png) · [E8 figure](../figures/E8_ablation.png)
 
-## Section 5 — Pending final E6 inputs
+## Section 5 — Final E6 results
 
 - **Section 5.** Compare the five models on the shared 14,597-row holdout. Use the saved default predictions and score columns. Report accuracy, kick precision/recall/F1, macro F1, ROC-AUC, average precision and fit time. The four confusion matrices use the same class order (0, 1). Explain which error counts matter for distinguishing kick vehicles.
-- **TabNet test row from PR #24, merged at `fee10bb`.** Accuracy **0.897102**, kick precision **0.743760**, kick recall **0.249025**, macro F1 **0.658536**, ROC-AUC **0.736568** and fit time **138.353 s**. Kick F1 **0.373122** and average precision **0.411211** are derived from saved predictions. At the default threshold the confusion counts are TN **12,648**, FP **154**, FN **1,348**, TP **447**. Dummy, LR, LinearSVC and RF results are still needed for the comparison. Keep the E7 validation figures in the training discussion.
+- **Provenance.** Dummy uses `most_frequent`. Logistic Regression, LinearSVC and Random Forest come from PR #26, merged at `9322aad`. TabNet comes from PR #24, merged at `fee10bb`. TabNet kick F1 and average precision are derived from the saved predictions. All rows use each model's default threshold and the same 14,597 test indices.
 
-[TabNet E6 metrics](../results/E6/tabnet.csv) · [TabNet test predictions](../results/preds/tabnet.csv)
+| Model | Accuracy | Kick precision | Kick recall | Kick F1 | Macro F1 | ROC-AUC | Average precision | Fit (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dummy | 0.87703 | 0.00000 | 0.00000 | 0.00000 | 0.46724 | 0.50000 | 0.12297 | 2.554 |
+| Logistic Regression | 0.89669 | 0.74281 | 0.24457 | 0.36798 | 0.65586 | 0.76417 | 0.45015 | 2.702 |
+| LinearSVC | 0.89758 | 0.74510 | 0.25404 | 0.37889 | 0.66154 | 0.76511 | 0.45375 | 1.505 |
+| Random Forest | 0.84374 | 0.39054 | 0.48301 | 0.43188 | 0.67064 | 0.77661 | 0.47960 | 6.349 |
+| TabNet | 0.89710 | 0.74376 | 0.24903 | 0.37312 | 0.65854 | 0.73657 | 0.41121 | 138.353 |
+
+- **Points to interpret.** RF leads on macro F1, ROC-AUC and kick recall. RF catches 867 of 1,795 kicks and raises 1,353 false alarms. TabNet catches 447 and raises 154 false alarms. Use five-decimal rounding from the aggregate CSV for RF macro F1. Report fit times with their separate runtime contexts.
+
+[Final E6 CSV](../results/E6_final.csv) · [Four confusion matrices](../figures/E6_confusion.png)
 ## Section 7 — Limitations and discussion
 
 | Point to discuss | Evidence and implication | Follow-up to propose |
 |---|---|---|
 | Dependence on the split and seed | One fixed holdout and one seed per selection procedure. The variation across CV folds describes this partitioning scheme. | Repeat with additional seeds or evaluate on a later auction period to check ranking stability. |
 | Search coverage | E5 tests 22 configurations across LR, LinearSVC and RF. TabNet uses one internal validation split. | Compare wider searches with explicit compute budgets and additional validation splits. |
-| Class imbalance and error costs | Kick is the minority class (1,795 of 14,597 test rows). Accuracy alone can hide missed kicks. | Use E6 kick recall, precision and confusion counts to discuss false negatives and false positives. Requires final E6. |
+| Class imbalance and error costs | Kick is the minority class (1,795 of 14,597 test rows). Dummy accuracy is 0.87703 while its kick recall is zero. | Compare model-specific false negatives and false positives using the same test set and define their costs before choosing a deployment threshold. |
 | Timing and generalizability | The reported E2/E8 fit times describe the recorded CPU environment. The evaluation comes from one source dataset. | Record runtime and versions, and validate on another time period or data source before generalizing. |
 
-After E6, reconcile this discussion with the final model ranking and confusion matrices. Keep the five-fold CV spread separate from uncertainty estimated on the held-out predictions.
+Keep the five-fold CV spread separate from uncertainty estimated on held-out predictions.
