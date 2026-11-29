@@ -17,7 +17,7 @@ We are writing on behalf of **Group 09, Class CC02**, currently working on Task 
 We would like to formally report an update regarding our team composition and consult you on three specific matters regarding the report submission and project guidelines:
 
 ### 1. Update on Team Composition
-On **November 6, 2026**, our teammate **Hoàng Tuấn Anh** officially withdrew from the course due to personal academic scheduling. Following this change, our group now officially consists of three members:
+On **November 6, 2026**, our teammate **Phạm Tuấn Anh** officially withdrew from the course due to personal academic scheduling. Following this change, our group now officially consists of three members:
 1. **Cao Đức Thành** (Student ID: ...)
 2. **Nguyễn Quang Anh** (Student ID: ...)
 3. **Nguyễn Ngọc Gia Bảo** (Student ID: ...)

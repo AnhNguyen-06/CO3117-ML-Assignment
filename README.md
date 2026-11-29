@@ -108,7 +108,7 @@ co3117-ml-assignment/
 ├── modules/                     # Modular Python pipeline (cleaning, EDA, encoding, scaling/PCA, models, TabNet, plotting)
 ├── features/                    # Feature manifests (.json) and exported feature files (.npy / .h5)
 ├── reports/
-│   ├── report.pdf               # Final PDF report (to be added before tag v1.0)
+│   ├── report.pdf               # Final PDF report
 │   ├── figures/                 # High-resolution report figures (EDA, E0–E8, E6 confusion & importances)
 │   ├── results/                 # Experiment CSV outputs (E0–E8, E6_final.csv, held-out predictions)
 │   └── evidence/                # Meeting minutes, work hours logs, QA logs, and AI usage log
@@ -120,7 +120,7 @@ co3117-ml-assignment/
 
 ## Links & Deliverables
 
-- **PDF Report:** `reports/report.pdf` *(pending final team review and PDF export prior to tag `v1.0`)*
+- **PDF Report:** [`reports/report.pdf`](reports/report.pdf)
 - **Google Colab Notebook:** [Open `kick_pipeline.ipynb` in Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
 - **Extracted Feature Files (`.npy` / `.h5` + manifests):** [GitHub Release `features-v1`](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1)
 - **Teamwork Evidence & Meeting Minutes:** [`reports/evidence/meetings/`](reports/evidence/meetings/)

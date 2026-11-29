@@ -4,14 +4,14 @@
 > **Target Section:** Section 8 (Teamwork and Contributions) of Course Report  
 > **Context:** Class CC02, Group 09 (Machine Learning HK261, CO3117).  
 > **Active Members:** Cao Đức Thành, Nguyễn Quang Anh, Nguyễn Ngọc Gia Bảo.  
-> **Former Member:** Hoàng Tuấn Anh (withdrew on November 6, 2026).
+> **Former Member:** Phạm Tuấn Anh (withdrew on November 6, 2026).
 
 ---
 
 ## 8. Teamwork, Work Allocation, and Evidence of Collaboration
 
 ### 8.1. Team Evolution and Workload Redistribution
-Our project team was initially formed with four members. On **November 6, 2026**, member **Hoàng Tuấn Anh** officially withdrew from the course due to personal academic constraints.
+Our project team was initially formed with four members. On **November 6, 2026**, member **Phạm Tuấn Anh** officially withdrew from the course due to personal academic constraints.
 
 Prior to his departure, Tuấn Anh contributed substantially to the foundational engineering of the project during Weeks 1–3, including:
 - Designing the initial experiment runner framework (`modules/experiment_runner.py`, `grid_expansion.py`, `results_store.py`).
