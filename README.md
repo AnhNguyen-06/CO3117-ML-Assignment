@@ -60,7 +60,7 @@ All five models were evaluated **once** on the identical held-out test split at 
 
 ### 1. Google Colab (Recommended)
 
-1. Open [`notebooks/kick_pipeline.ipynb`](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb) in Google Colab (CPU runtime is sufficient; no Google Drive mounting is required). *(While the repository remains private prior to final submission, a Colab secret named `GH_TOKEN` with read access is required.)*
+1. Open [`notebooks/kick_pipeline.ipynb`](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb) in Google Colab (public repository — no `GH_TOKEN` secret or Google Drive mounting is required; CPU runtime is sufficient).
 2. Click **`Runtime -> Run all`**.
 3. The notebook automatically:
    - Clones/imports the project `modules/` and installs extra dependencies from [`requirements.txt`](requirements.txt) (`pytorch-tabnet==4.1.0`).
@@ -85,8 +85,9 @@ python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
 <details>
 <summary><strong>Verification History (Local &amp; Colab CPU)</strong></summary>
 
+- **29 Nov 2026 (Local Windows CPU, `v1.0` worktree, `FULL_RUN = False`):** All 30 notebook cells executed cleanly with 0 errors (`8.19 s` with cached parquet) and full test suite passed **78/78**.
 - **26 Nov 2026 (Local Windows CPU, `FULL_RUN = False`):** Completed in **30.30 s**, verified all five `E6` rows and saved predictions against `configs/split_kick.json`.
-- **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`). **The final submission tag (`v1.0`) still requires a fresh Colab `Runtime -> Run all` check after the repository is made public.**
+- **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`). The public release tag (`v1.1`) will be verified with a fresh anonymous Colab `Runtime -> Run all` before final `.zip` packaging.
 - Additional runtime logs and artifact hashes are archived in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
 
 </details>
@@ -129,4 +130,4 @@ co3117-ml-assignment/
 
 ## AI Usage Statement
 
-In accordance with CO3117 course guidelines, generative AI tools (Claude, Codex, Gemini) were used strictly for repository scaffolding, modular code implementation, unit testing, syntax debugging, and LaTeX formatting checks. Every experimental decision, cross-validation run, pull request review, and scientific interpretation was independently verified by the team. The full timestamped log is maintained in [`reports/evidence/ai-usage-log.md`](reports/evidence/ai-usage-log.md).
+In accordance with CO3117 course guidelines, generative AI tools (Claude, Codex, Gemini) were used for repository scaffolding, modular pipeline implementation support, unit testing, experiment verification scripts, syntax debugging, and LaTeX formatting checks. Every experimental decision, dataset inspection, cross-validation execution, pull request review, and scientific interpretation was independently verified by the team. The full timestamped log is maintained in [`reports/evidence/ai-usage-log.md`](reports/evidence/ai-usage-log.md).
