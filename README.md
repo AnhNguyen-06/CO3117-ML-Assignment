@@ -1,122 +1,132 @@
-# CO3117 Machine Learning — Course Assignment (Group 9, class CC02)
+# CO3117 Machine Learning — Course Assignment (Group 9, Class CC02)
 
-Course: Machine Learning (CO3117) · Semester 1, academic year 2026–2027 (HK261)
-Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (VNU-HCM)
-Instructor: Trương Vĩnh Lân (lantv@hcmut.edu.vn) · Lecturer in charge: Lê Thành Sách (ltsach@hcmut.edu.vn)
+- **Course:** Machine Learning (`CO3117`) — Semester 1, Academic Year 2026–2027 (HK261)
+- **Institution:** Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (VNU-HCM)
+- **Lecturer:** Trương Vĩnh Lân (`lantv@hcmut.edu.vn`)
+- **Topic:** Task 1 (Tabular Data) — Predicting Auction Vehicle "Kicks" (`IsBadBuy`): Configurable Traditional ML Pipeline vs. TabNet Deep Learning
 
-> Work in progress. Sections marked TODO are completed during the project; the submitted version is the tag `v1.0`.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
 
-Team rules: [docs/QUY-UOC.md](docs/QUY-UOC.md). Task split and schedule (10–17 November 2026):
-[docs/GIAO-VIEC.md](docs/GIAO-VIEC.md). Work on branches through reviewed PRs;
-preprocessing was frozen before E5 at `e775adf`. Refer to the course LMS for
-the official deadline.
+---
 
-## Team
+## Team Members
 
-| Full name | Student ID | Email | Role |
-|---|---|---|---|
-| Cao Duc Thanh | 2453164 | TODO | EDA; cleaning and missing values (E1a, E1b); Logistic Regression, linear SVM and Random Forest (E5); meeting minutes and submission |
-| Nguyen Van Quang Anh | 2452073 | TODO | Repository, notebook and reproducibility; experiment runner and evaluation; encoding and statistical features (E2, E8); final comparison on the test set; feature files |
-| Nguyen Ngo Bao | 2452132 | TODO | TabNet deep learning pipeline (E7); scaling and PCA (E3, E4); report lead |
+| Full Name | Student ID | Email | Contribution | Main Responsibilities |
+| :--- | :---: | :--- | :---: | :--- |
+| **Nguyễn Văn Quang Anh** (Leader) | 2452073 | `anh.nguyennvwanganh@hcmut.edu.vn` | 33.33% | Repository & Colab reproducibility, experiment runner & evaluation, encoding (`E2`), statistical feature engineering (`E8`), final test aggregation (`E6`), feature release (`features-v1`) |
+| **Cao Đức Thành** | 2453164 | `thanh.caothanh4225@hcmut.edu.vn` | 33.33% | Exploratory Data Analysis (EDA), data cleaning & missing-value experiments (`E1a`, `E1b`), hyperparameter tuning (`E5`) & `E6` for LR / LinearSVC / RF, meeting minutes & submission |
+| **Nguyễn Ngô Bảo** | 2452132 | `bao.nguyenngo19@hcmut.edu.vn` | 33.33% | Feature scaling (`E3`), PCA dimensionality reduction (`E4`), TabNet deep learning pipeline (`E7`), report compilation & final PDF |
 
-## Objectives
+*(Note: Former member Phạm Tuấn Anh withdrew on 6 November 2026 after building the initial experiment infrastructure in Weeks 1–3; all remaining deliverables were completed equally by the three active members above.)*
 
-Task 1 (tabular data). Predict whether a used car bought at auction is a "kick" (target `IsBadBuy`), with a traditional machine learning pipeline in which every stage is configurable (EDA, preprocessing, feature extraction and selection, training, evaluation), then compare it with a deep learning pipeline built on TabNet.
+---
+
+## Assignment Objectives
+
+1. **Exploratory Data Analysis (EDA):** Analyze class imbalance, explicit & disguised missing values (sentinel MMR prices $\le \$1$), informative missingness (`WheelType`), feature correlations, and high-cardinality categorical attributes strictly on the training split.
+2. **Configurable Traditional ML Pipeline:** Build a modular, YAML-driven `scikit-learn` pipeline (`configs/kick.yaml`) supporting configurable cleaning, imputation, categorical encoding, statistical feature engineering, feature scaling (`StandardScaler`, `MinMaxScaler` with configurable `feature_range`), dimensionality reduction (`PCA` at 90% / 95% variance), and classifiers (`LogisticRegression`, `LinearSVC`, `RandomForestClassifier`), evaluated with leakage-free 5-fold stratified CV.
+3. **Deep Learning Comparison (Bonus):** Implement an independent end-to-end **TabNet** pipeline (`pytorch-tabnet==4.1.0`) with learned entity embeddings and sparse sequential attention, and benchmark it directly against the tuned traditional models on the identical held-out test set.
+
+---
 
 ## Dataset
 
-- "Don't Get Kicked" (kick), OpenML dataset 41162, licence CC0: https://www.openml.org/d/41162
-- Download (parquet): https://data.openml.org/datasets/0004/41162/dataset_41162.pq
-- SHA-256: `0cc49df3b51fbf8ad91f99d554304c3e50b82e03ce2e5d929094894a6fd9e310`
-- 72,983 rows, 32 features (14 numeric, 18 categorical), binary target `IsBadBuy` (12.3% positive)
+- **Name:** Carvana *Don't Get Kicked* (`kick`) — [OpenML Dataset ID 41162](https://www.openml.org/d/41162) (CC0 Public Domain)
+- **Public Download URL (Parquet):** https://data.openml.org/datasets/0004/41162/dataset_41162.pq
+- **SHA-256 Checksum:** `0cc49df3b51fbf8ad91f99d554304c3e50b82e03ce2e5d929094894a6fd9e310`
+- **Dimensions:** 72,983 rows × 32 raw features (14 numerical, 18 categorical), binary target `IsBadBuy` (12.30% positive)
+- **Fixed Stratified Holdout Split (`seed=2026`):** 58,386 training rows (80%) / 14,597 held-out test rows (20%, 1,795 kicks), frozen in [`configs/split_kick.json`](configs/split_kick.json)
 
-## How to run
+---
 
-Open [the notebook on Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb), then select Runtime → Run all. Until the repo is public, members need a Colab secret named `GH_TOKEN` with read access. During PR review, select the PR branch in Colab and set notebook `REF` to that branch. The submitted tag will be recorded after final verification.
+## Final Results Summary (Experiment E6 — Holdout Test Set, $n = 14{,}597$)
 
-The notebook downloads and verifies the public parquet (no Google Drive). With `FULL_RUN = False`, it reads saved CSVs and renders figures. E3/E4 can display compatible legacy CSV rows while retaining their original run metadata. E7 displays the saved TabNet validation runs. E6 checks the saved predictions against the fixed test indices and displays the metrics and confusion matrices. The reviewed E6 table and figure are committed, with `SAVE_E6_ARTIFACTS = False` by default.
+All five models were evaluated **once** on the identical held-out test split at default decision thresholds. The four traditional models (Dummy, Logistic Regression, LinearSVC, and Random Forest) share the frozen 1,254-feature preprocessing defaults (`median` imputation, `constant_missing`, `onehot_min_frequency` with `min_frequency=10`, `StandardScaler`, no PCA, no extra engineered features), whereas TabNet uses its independent `TabNetPreprocessor` (40 input columns with learned entity embeddings). Source: [`reports/results/E6_final.csv`](reports/results/E6_final.csv).
 
-On a local CPU machine, from the repository root, use an environment with NumPy, pandas, scikit-learn ≥1.4, SciPy, Matplotlib, PyArrow, PyYAML and h5py. Install `requirements.txt` when running the TabNet portion. Open `notebooks/kick_pipeline.ipynb` in that environment. Traditional experiments need no GPU.
+| Model | Accuracy | Precision (Kick) | Recall (Kick) | F1 (Kick) | **F1-macro** | **ROC-AUC** | Avg Precision | Fit Time (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Dummy (`most_frequent`) | 0.8770 | 0.0000 | 0.0000 | 0.0000 | 0.4672 | 0.5000 | 0.1230 | 2.55 |
+| Logistic Regression (`C=10`) | 0.8967 | 0.7428 | 0.2446 | 0.3680 | 0.6559 | 0.7642 | 0.4501 | 2.70 |
+| LinearSVC (`C=0.1`) | **0.8976** | **0.7451** | 0.2540 | 0.3789 | 0.6615 | 0.7651 | 0.4538 | **1.51** |
+| **Random Forest (`balanced_subsample`)** | 0.8437 | 0.3905 | **0.4830** | **0.4319** | **0.6706** | **0.7766** | **0.4796** | 6.35 |
+| TabNet (Deep Learning, `weights=0`) | 0.8971 | 0.7438 | 0.2490 | 0.3731 | 0.6585 | 0.7366 | 0.4112 | 138.35 |
 
-```powershell
-# Explicit AN1.3 runs only (full train, stratified 5-fold CV); resumes existing configs.
-python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
-# Small feature-file and current-grid checks; no GPU or full-data training.
+- **Best overall model:** Tuned **Random Forest** (`max_depth=None`, `min_samples_leaf=5`, `class_weight=balanced_subsample`) leads on F1-macro (`0.6706`), ROC-AUC (`0.7766`), Average Precision (`0.4796`), and Kick Recall (`0.4830`), catching 867 of 1,795 kicks.
+- **Traditional vs. Deep Learning:** TabNet reaches competitive default-threshold F1-macro (`0.6585`) but lower ROC-AUC (`0.7366`) at ~22× higher CPU training time than Random Forest and ~92× higher than LinearSVC.
+
+---
+
+## Execution Guidelines
+
+### 1. Google Colab (Recommended)
+
+1. Open [`notebooks/kick_pipeline.ipynb`](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb) in Google Colab (CPU runtime is sufficient; no Google Drive mounting is required). *(While the repository remains private prior to final submission, a Colab secret named `GH_TOKEN` with read access is required.)*
+2. Click **`Runtime -> Run all`**.
+3. The notebook automatically:
+   - Clones/imports the project `modules/` and installs extra dependencies from [`requirements.txt`](requirements.txt) (`pytorch-tabnet==4.1.0`).
+   - Downloads the public OpenML parquet dataset directly into the Colab environment and verifies its SHA-256 checksum.
+   - Runs in fast reproducible mode (`FULL_RUN = False`, ~30–40 seconds on CPU) to verify all saved experiment CSVs (`E0`–`E8`), render EDA/ablation/confusion-matrix figures, and display the final `E6` comparison. Set `FULL_RUN = True` to re-execute full CV grids from scratch.
+
+### 2. Local CPU Environment
+
+Requires Python 3.10+ with `numpy`, `pandas`, `scikit-learn>=1.4`, `scipy`, `matplotlib`, `pyarrow`, `pyyaml`, `h5py`, and `requirements.txt` (`pytorch-tabnet==4.1.0` for TabNet).
+
+```bash
+# Install extra dependency for TabNet
+pip install -r requirements.txt
+
+# Run smoke & artifact verification tests
 python -m pytest -q tests/test_feature_io.py tests/test_ablation_artifacts.py
+
+# Optional: re-run E0/E2/E8 5-fold CV batches locally
+python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
 ```
 
-`--force` appends reruns without deleting previous rows. The notebook displays saved E5 and E6 results. Local runtime evidence, source hashes and versions are in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
+<details>
+<summary><strong>Verification History (Local &amp; Colab CPU)</strong></summary>
 
-Local verification on 13 November 2026: Python 3.13.5, scikit-learn 1.6.1, NumPy 2.2.6, pandas 2.3.1. The cached development notebook completed in **15.5 seconds** in a fresh local kernel, explicitly skipping the pending team batches. The explicit 14-config E0/E2/E8 CV run took **20 minutes 50 seconds** with the four-worker CPU limit.
+- **26 Nov 2026 (Local Windows CPU, `FULL_RUN = False`):** Completed in **30.30 s**, verified all five `E6` rows and saved predictions against `configs/split_kick.json`.
+- **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`). **The final submission tag (`v1.0`) still requires a fresh Colab `Runtime -> Run all` check after the repository is made public.**
+- Additional runtime logs and artifact hashes are archived in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
 
-On 19 November 2026 the development notebook with the E7 table ran in **49.12 seconds** on a fresh local Windows CPU kernel using Python 3.13.5, scikit-learn 1.6.1, NumPy 2.1.3 and pandas 2.2.3. It displayed all seven saved E7 runs and skipped the pending E3/E4/E5 batches.
+</details>
 
-On 23 November 2026 the development preview completed on Colab CPU in **34.53 seconds** with Python 3.13.18, scikit-learn 1.6.1, NumPy 2.4.6 and pandas 2.2.3. The preview packaged the local notebook and modules over `5deea65` with four saved CSVs from PR #24 at `1e2f451`. It used `FULL_RUN = False`. The final tag still needs its own Run all check on a fresh runtime.
+---
 
-On 24 November 2026 the notebook completed in **29.70 seconds** on a fresh local CPU kernel after integrating `main` at `fee10bb`. It displayed E3/E4, E7 and the saved TabNet E6 row, and verified the two local TabNet representation files against their manifest. The remaining E6 rows were reported missing.
-
-On 26 November 2026 the notebook completed in **30.30 seconds** on a fresh local CPU kernel and displayed all five E6 rows. The run left the result CSVs and committed confusion-matrix image unchanged. The final tag still requires a fresh Colab Run all check.
-
-For the Colab development check, use a fresh CPU runtime and set the setup cell's
-`REF` to the pushed review branch. Keep `FULL_RUN = False` and
-`SAVE_E6_ARTIFACTS = False`. Run all and record the branch commit, displayed
-library versions, elapsed time and any batches reported missing. Keep the
-executed copy as evidence and clear outputs in the PR version.
-
-The following command documents the one-time Dummy run used to produce the
-committed result. Its guard preserves existing official results.
-
-```python
-from pathlib import Path
-from modules.config import load_config
-from modules.data_download import fetch_dataset, holdout_split, load_kick
-from modules.evaluation import final_eval
-from modules.experiment_runner import build_pipeline
-
-results = Path("reports/results")
-if any((results / folder / "dummy.csv").exists() for folder in ("E6", "preds")):
-    raise FileExistsError("Dummy E6 output already exists; keep the original run.")
-cfg = load_config("configs/kick.yaml")
-X, y = load_kick(fetch_dataset(cfg["dataset"]))
-train_idx, test_idx = holdout_split(y)
-dummy = {**cfg["defaults"], "model": "dummy", "model_params": {"strategy": "most_frequent"},
-         "high_cardinality_cols": cfg["high_cardinality_cols"]}
-final_eval("dummy", build_pipeline(dummy), X.iloc[train_idx], y.iloc[train_idx],
-           X.iloc[test_idx], y.iloc[test_idx], threshold=None, results_dir=results)
-```
-
-## Project structure
+## Project Structure
 
 ```text
 co3117-ml-assignment/
-├── README.md
-├── requirements.txt        # only what Colab does not ship: pytorch-tabnet==4.1.0
-├── configs/                # kick.yaml (pipeline and experiment grids), datasets.yaml (URL + sha256), split_kick.json (test rows)
+├── README.md                    # Project overview, team details, execution guide, and results
+├── requirements.txt             # Extra package not pre-installed on Colab (pytorch-tabnet==4.1.0)
+├── configs/
+│   ├── datasets.yaml            # Public OpenML dataset URL and SHA-256 checksum
+│   ├── kick.yaml                # Declarative pipeline defaults and E0–E8 experiment grids
+│   └── split_kick.json          # Frozen 80/20 stratified train/test split indices (seed=2026)
 ├── notebooks/
-│   └── kick_pipeline.ipynb # submitted notebook; thin, calls functions in modules/
-├── modules/                # pipeline code, one owner per file (see docs/GIAO-VIEC.md)
-├── features/               # feature files (.npy, .h5) with manifest.json; large files are attached to a GitHub Release
+│   └── kick_pipeline.ipynb      # Main Google Colab front-end notebook (Runtime -> Run all)
+├── modules/                     # Modular Python pipeline (cleaning, EDA, encoding, scaling/PCA, models, TabNet, plotting)
+├── features/                    # Feature manifests (.json) and exported feature files (.npy / .h5)
 ├── reports/
-│   ├── report.pdf
-│   ├── figures/
-│   ├── results/            # one CSV per experiment batch
-│   └── evidence/           # meeting minutes, weekly hours, AI usage log
-├── tests/                  # smoke tests
-└── docs/                   # QUY-UOC.md (agreed rules), GIAO-VIEC.md (task split), huong-dan/ (five guides with history and current checklists; Vietnamese)
+│   ├── report.pdf               # Final PDF report (to be added before tag v1.0)
+│   ├── figures/                 # High-resolution report figures (EDA, E0–E8, E6 confusion & importances)
+│   ├── results/                 # Experiment CSV outputs (E0–E8, E6_final.csv, held-out predictions)
+│   └── evidence/                # Meeting minutes, work hours logs, QA logs, and AI usage log
+├── tests/                       # Unit & smoke tests for pipeline stages and saved artifacts
+└── docs/                        # Team workflow rules (QUY-UOC.md), task allocation (GIAO-VIEC.md), and guides
 ```
 
-## Results summary
+---
 
-E0/E2/E8 use CV on the fixed 58,386 training rows. The [AN1.3 notes](reports/notes/an1.3-handoff.md) include the current results and the earlier E2 Random Forest reference. See the [approved defaults](reports/notes/an1.5-defaults-review.md) for the preprocessing settings used by all 22 E5 configurations.
+## Links & Deliverables
 
-The seven [TabNet E7 runs](reports/results/E7.csv) use one stratified validation split within the training partition (52,547 fit rows and 5,839 validation rows). The selected configuration `b617f97007b9` reaches validation macro F1 0.63356 and ROC-AUC 0.76635. The [final E6 table](reports/results/E6_final.csv) and [confusion matrices](reports/figures/E6_confusion.png) use the shared 14,597-row test set. Random Forest has the highest test macro F1 (0.67064) and ROC-AUC (0.77661) among the five models.
+- **PDF Report:** `reports/report.pdf` *(pending final team review and PDF export prior to tag `v1.0`)*
+- **Google Colab Notebook:** [Open `kick_pipeline.ipynb` in Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
+- **Extracted Feature Files (`.npy` / `.h5` + manifests):** [GitHub Release `features-v1`](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1)
+- **Teamwork Evidence & Meeting Minutes:** [`reports/evidence/meetings/`](reports/evidence/meetings/)
 
-## Links
+---
 
-- Report (PDF): pending review and delivery by the team.
-- [Colab notebook](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
-- [Feature files and manifests on Release `features-v1`](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1). Download all eight assets into `features/`.
+## AI Usage Statement
 
-## AI usage statement
-
-AI assistance for implementation and checks is logged in [the AI usage log](reports/evidence/ai-usage-log.md). Report interpretations are written and checked by the responsible members; the final report will include the consolidated disclosure.
+In accordance with CO3117 course guidelines, generative AI tools (Claude, Codex, Gemini) were used strictly for repository scaffolding, modular code implementation, unit testing, syntax debugging, and LaTeX formatting checks. Every experimental decision, cross-validation run, pull request review, and scientific interpretation was independently verified by the team. The full timestamped log is maintained in [`reports/evidence/ai-usage-log.md`](reports/evidence/ai-usage-log.md).
