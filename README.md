@@ -14,7 +14,7 @@
 | Full Name | Student ID | Email | Contribution | Main Responsibilities |
 | :--- | :---: | :--- | :---: | :--- |
 | **Nguyễn Văn Quang Anh** (Leader) | 2452073 | `anh.nguyennvwanganh@hcmut.edu.vn` | 33.33% | Repository & Colab reproducibility, experiment runner & evaluation, encoding (`E2`), statistical feature engineering (`E8`), final test aggregation (`E6`), feature release (`features-v1`) |
-| **Cao Đức Thành** | 2453164 | `thanh.caothanh4225@hcmut.edu.vn` | 33.33% | Exploratory Data Analysis (EDA), data cleaning & missing-value experiments (`E1a`, `E1b`), hyperparameter tuning (`E5`) & `E6` for LR / LinearSVC / RF, meeting minutes & submission |
+| **Cao Đức Thành** | 2453164 | `thanh.caothanh4225@hcmut.edu.vn` | 33.33% | Exploratory Data Analysis (EDA), data cleaning & missing-value experiments (`E1a`, `E1b`), hyperparameter tuning (`E5`) & `E6` for LR / LinearSVC / RF, team coordination, LMS tracking & submission |
 | **Nguyễn Ngô Bảo** | 2452132 | `bao.nguyenngo19@hcmut.edu.vn` | 33.33% | Feature scaling (`E3`), PCA dimensionality reduction (`E4`), TabNet deep learning pipeline (`E7`), report compilation & final PDF |
 
 *(Note: Former member Phạm Tuấn Anh withdrew on 6 November 2026 after building the initial experiment infrastructure in Weeks 1–3; all remaining deliverables were completed equally by the three active members above.)*
@@ -85,9 +85,9 @@ python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
 <details>
 <summary><strong>Verification History (Local &amp; Colab CPU)</strong></summary>
 
-- **29 Nov 2026 (Local Windows CPU, `v1.0` worktree, `FULL_RUN = False`):** All 30 notebook cells executed cleanly with 0 errors (`8.19 s` with cached parquet) and full test suite passed **78/78**.
+- **29 Nov 2026 (Google Colab CPU, Python 3.13.18, scikit-learn 1.6.1, PyTorch 2.14.1+cpu, `FULL_RUN = False`):** Fresh anonymous `Runtime -> Run all` on public tag `v1.1` passed all 18/18 code cells with 0 errors and rendered all 15 embedded figures. The updated release tag (`v1.2`) will be re-verified on Colab before final `.zip` packaging.
 - **26 Nov 2026 (Local Windows CPU, `FULL_RUN = False`):** Completed in **30.30 s**, verified all five `E6` rows and saved predictions against `configs/split_kick.json`.
-- **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`). The public release tag (`v1.1`) will be verified with a fresh anonymous Colab `Runtime -> Run all` before final `.zip` packaging.
+- **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`).
 - Additional runtime logs and artifact hashes are archived in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
 
 </details>
@@ -112,7 +112,7 @@ co3117-ml-assignment/
 │   ├── report.pdf               # Final PDF report
 │   ├── figures/                 # High-resolution report figures (EDA, E0–E8, E6 confusion & importances)
 │   ├── results/                 # Experiment CSV outputs (E0–E8, E6_final.csv, held-out predictions)
-│   └── evidence/                # Meeting minutes, work hours logs, QA logs, and AI usage log
+│   └── evidence/                # Collaboration summary, work hours logs, QA logs, and AI usage log
 ├── tests/                       # Unit & smoke tests for pipeline stages and saved artifacts
 └── docs/                        # Team workflow rules (QUY-UOC.md), task allocation (GIAO-VIEC.md), and guides
 ```
@@ -124,7 +124,7 @@ co3117-ml-assignment/
 - **PDF Report:** [`reports/report.pdf`](reports/report.pdf)
 - **Google Colab Notebook:** [Open `kick_pipeline.ipynb` in Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
 - **Extracted Feature Files (`.npy` / `.h5` + manifests):** [GitHub Release `features-v1`](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1)
-- **Teamwork Evidence & Meeting Minutes:** [`reports/evidence/meetings/`](reports/evidence/meetings/)
+- **Teamwork & Collaboration Evidence:** [`reports/evidence/collaboration.md`](reports/evidence/collaboration.md) · [GitHub Pull Requests](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pulls?q=is%3Apr)
 
 ---
 
