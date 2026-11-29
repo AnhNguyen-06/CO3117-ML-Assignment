@@ -2,7 +2,7 @@
 
 - **Course:** Machine Learning (`CO3117`) — Semester 1, Academic Year 2026–2027 (HK261)
 - **Institution:** Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (VNU-HCM)
-- **Instructor:** Trương Vĩnh Lân (`lantv@hcmut.edu.vn`) · **Lecturer in charge:** Lê Thành Sách (`ltsach@hcmut.edu.vn`)
+- **Lecturer:** Trương Vĩnh Lân (`lantv@hcmut.edu.vn`) ·
 - **Topic:** Task 1 (Tabular Data) — Predicting Auction Vehicle "Kicks" (`IsBadBuy`): Configurable Traditional ML Pipeline vs. TabNet Deep Learning
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
