@@ -2,7 +2,7 @@
 
 > **Mã việc:** `TH-3.8`  
 > **Người soạn:** Cao Đức Thành  
-> **Người gửi:** Nguyễn Quang Anh (gửi tiếp trong luồng email trao đổi cũ với thầy)  
+> **Người gửi:** Nguyễn Văn Quang Anh (gửi tiếp trong luồng email trao đổi cũ với thầy)  
 > **Thời hạn gửi:** Muộn nhất Thứ Ba 10/11/2026  
 > **Mục đích:** Báo cáo việc thành viên rút môn, xin ý kiến về cách ghi nhận đóng góp và xin xác nhận bằng văn bản về việc sử dụng AI.
 
@@ -18,9 +18,9 @@ We would like to formally report an update regarding our team composition and co
 
 ### 1. Update on Team Composition
 On **November 6, 2026**, our teammate **Phạm Tuấn Anh** officially withdrew from the course due to personal academic scheduling. Following this change, our group now officially consists of three members:
-1. **Cao Đức Thành** (Student ID: ...)
-2. **Nguyễn Quang Anh** (Student ID: ...)
-3. **Nguyễn Ngọc Gia Bảo** (Student ID: ...)
+1. **Nguyễn Văn Quang Anh** (Student ID: 2452073)
+2. **Cao Đức Thành** (Student ID: 2453164)
+3. **Nguyễn Ngô Bảo** (Student ID: 2452132)
 
 Our remaining members have proactively restructured our work plan: Quang Anh has taken over the repository maintenance, experimental runner, and final evaluation; Thành has taken over the linear models (Logistic Regression, LinearSVC, RBF-kernel SVC) and Section 9; and Bảo has taken over feature scaling, PCA, and feature storage alongside the TabNet deep learning pipeline. We are fully committed to completing all mandatory project requirements on schedule.
 
@@ -41,7 +41,7 @@ Thank you very much for your time, support, and guidance throughout the semester
 
 Respectfully yours,  
 **Group 09 (Class CC02)**  
-- Cao Đức Thành  
-- Nguyễn Quang Anh  
-- Nguyễn Ngọc Gia Bảo  
-*(Representative contact: Nguyễn Quang Anh)*
+- Nguyễn Văn Quang Anh (2452073)  
+- Cao Đức Thành (2453164)  
+- Nguyễn Ngô Bảo (2452132)  
+*(Representative contact: Nguyễn Văn Quang Anh)*
