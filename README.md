@@ -2,7 +2,7 @@
 
 - **Course:** Machine Learning (`CO3117`) — Semester 1, Academic Year 2026–2027 (HK261)
 - **Institution:** Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (VNU-HCM)
-- **Lecturer:** Trương Vĩnh Lân (`lantv@hcmut.edu.vn`) ·
+- **Lecturer:** Trương Vĩnh Lân (`lantv@hcmut.edu.vn`)
 - **Topic:** Task 1 (Tabular Data) — Predicting Auction Vehicle "Kicks" (`IsBadBuy`): Configurable Traditional ML Pipeline vs. TabNet Deep Learning
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
@@ -41,7 +41,7 @@
 
 ## Final Results Summary (Experiment E6 — Holdout Test Set, $n = 14{,}597$)
 
-All models were evaluated **once** on the identical held-out test split at default decision thresholds using frozen preprocessing defaults (`median` imputation, `constant_missing`, `onehot_min_frequency` with `min_frequency=10`, `StandardScaler`, no PCA, no extra engineered features). Source: [`reports/results/E6_final.csv`](reports/results/E6_final.csv).
+All five models were evaluated **once** on the identical held-out test split at default decision thresholds. The four traditional models (Dummy, Logistic Regression, LinearSVC, and Random Forest) share the frozen 1,254-feature preprocessing defaults (`median` imputation, `constant_missing`, `onehot_min_frequency` with `min_frequency=10`, `StandardScaler`, no PCA, no extra engineered features), whereas TabNet uses its independent `TabNetPreprocessor` (40 input columns with learned entity embeddings). Source: [`reports/results/E6_final.csv`](reports/results/E6_final.csv).
 
 | Model | Accuracy | Precision (Kick) | Recall (Kick) | F1 (Kick) | **F1-macro** | **ROC-AUC** | Avg Precision | Fit Time (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -60,7 +60,7 @@ All models were evaluated **once** on the identical held-out test split at defau
 
 ### 1. Google Colab (Recommended)
 
-1. Open [`notebooks/kick_pipeline.ipynb`](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb) in Google Colab (CPU runtime is sufficient; no Google Drive mounting is required).
+1. Open [`notebooks/kick_pipeline.ipynb`](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb) in Google Colab (CPU runtime is sufficient; no Google Drive mounting is required). *(While the repository remains private prior to final submission, a Colab secret named `GH_TOKEN` with read access is required.)*
 2. Click **`Runtime -> Run all`**.
 3. The notebook automatically:
    - Clones/imports the project `modules/` and installs extra dependencies from [`requirements.txt`](requirements.txt) (`pytorch-tabnet==4.1.0`).
@@ -86,7 +86,7 @@ python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
 <summary><strong>Verification History (Local &amp; Colab CPU)</strong></summary>
 
 - **26 Nov 2026 (Local Windows CPU, `FULL_RUN = False`):** Completed in **30.30 s**, verified all five `E6` rows and saved predictions against `configs/split_kick.json`.
-- **23 Nov 2026 (Google Colab CPU, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** cleanly from a fresh runtime.
+- **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`). **The final submission tag (`v1.0`) still requires a fresh Colab `Runtime -> Run all` check after the repository is made public.**
 - Additional runtime logs and artifact hashes are archived in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
 
 </details>
@@ -108,7 +108,7 @@ co3117-ml-assignment/
 ├── modules/                     # Modular Python pipeline (cleaning, EDA, encoding, scaling/PCA, models, TabNet, plotting)
 ├── features/                    # Feature manifests (.json) and exported feature files (.npy / .h5)
 ├── reports/
-│   ├── report.pdf               # Final PDF report
+│   ├── report.pdf               # Final PDF report (to be added before tag v1.0)
 │   ├── figures/                 # High-resolution report figures (EDA, E0–E8, E6 confusion & importances)
 │   ├── results/                 # Experiment CSV outputs (E0–E8, E6_final.csv, held-out predictions)
 │   └── evidence/                # Meeting minutes, work hours logs, QA logs, and AI usage log
@@ -120,7 +120,7 @@ co3117-ml-assignment/
 
 ## Links & Deliverables
 
-- **PDF Report:** [`reports/report.pdf`](reports/report.pdf)
+- **PDF Report:** `reports/report.pdf` *(pending final team review and PDF export prior to tag `v1.0`)*
 - **Google Colab Notebook:** [Open `kick_pipeline.ipynb` in Colab](https://colab.research.google.com/github/AnhNguyen-06/CO3117-ML-Assignment/blob/main/notebooks/kick_pipeline.ipynb)
 - **Extracted Feature Files (`.npy` / `.h5` + manifests):** [GitHub Release `features-v1`](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/releases/tag/features-v1)
 - **Teamwork Evidence & Meeting Minutes:** [`reports/evidence/meetings/`](reports/evidence/meetings/)
