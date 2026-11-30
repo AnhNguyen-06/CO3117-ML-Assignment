@@ -1,11 +1,12 @@
-# Teamwork & Asynchronous Collaboration Evidence (Group 9, CC02)
+# Teamwork & Collaboration Evidence (Group 9, CC02)
 
-Rather than holding formal synchronous meetings, Group 9 coordinated asynchronously through version-controlled task specifications, online group messaging, and Pull Request cross-reviews on GitHub.
+Group 9 coordinated primarily asynchronously through version-controlled task specifications, online group messaging, and Pull Request cross-reviews on GitHub, followed by a final three-member online wrap-up review call prior to submission.
 
 ## 1. Written Governance & Task Allocation
+*(Archived as the frozen 10 November 2026 planning baseline; actual task execution and reviews are verified by the Pull Request history in Section 2.)*
 - Team rules & experimental scope: [`docs/QUY-UOC.md`](../../docs/QUY-UOC.md)
 - Task split & milestones: [`docs/GIAO-VIEC.md`](../../docs/GIAO-VIEC.md)
-- Per-member task checklists: [`docs/huong-dan/`](../../docs/huong-dan/)
+- Per-member initial checklists: [`docs/huong-dan/`](../../docs/huong-dan/)
 
 ## 2. Verifiable GitHub Pull Request & Cross-Review History
 All primary deliverables were developed on isolated feature branches by three distinct GitHub accounts (`AnhNguyen-06`, `thanhmcpe123`, `nnbao19`) after former member Phạm Tuấn Anh (`EigenKai`) withdrew on 6 November 2026. Key cross-reviewed Pull Requests:
@@ -28,7 +29,6 @@ All primary deliverables were developed on isolated feature branches by three di
 Full PR archive: https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pulls?q=is%3Apr
 
 ## 3. Additional Evidence in `reports/evidence/`
-- Final 3-member online wrap-up review screenshot: [`reports/evidence/meetings/721f640b-fe6a-485d-885d-ba21c086aaa1.jfif`](meetings/721f640b-fe6a-485d-885d-ba21c086aaa1.jfif)
+- Final 3-member online wrap-up review screenshot: [`reports/evidence/meetings/final-review-call.jpg`](meetings/final-review-call.jpg)
 - AI usage log: [`reports/evidence/ai-usage-log.md`](ai-usage-log.md)
-- Individual work logs: [`reports/evidence/hours/`](hours/)
 - Plan sync & local verification records: [`reports/evidence/plans/`](plans/), [`reports/evidence/qa-reduced/`](qa-reduced/)

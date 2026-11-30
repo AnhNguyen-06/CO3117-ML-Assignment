@@ -4,7 +4,8 @@
 > **Người soạn:** Cao Đức Thành  
 > **Người gửi:** Nguyễn Văn Quang Anh (gửi tiếp trong luồng email trao đổi cũ với thầy)  
 > **Thời hạn gửi:** Muộn nhất Thứ Ba 10/11/2026  
-> **Mục đích:** Báo cáo việc thành viên rút môn, xin ý kiến về cách ghi nhận đóng góp và xin xác nhận bằng văn bản về việc sử dụng AI.
+> **Mục đích:** Báo cáo việc thành viên rút môn, xin ý kiến về cách ghi nhận đóng góp và xin xác nhận bằng văn bản về việc sử dụng AI.  
+> **Ghi chú lịch sử:** Đây là bản thảo lưu từ giai đoạn chuyển giao ngày 10/11/2026 (trước khi nhóm rút gọn bỏ SVC-RBF và chốt mức đóng góp `100%` cho mỗi thành viên hoạt động trong `reports/report.pdf`).
 
 ---
 

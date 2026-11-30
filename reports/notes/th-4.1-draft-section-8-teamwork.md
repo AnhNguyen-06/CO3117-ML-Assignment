@@ -53,13 +53,13 @@ Throughout the assignment, each member operated with complete ownership over the
 ```
 
 ### 8.3. Governance, Code Review, and Evidence Artifacts
-Rather than holding formal synchronous meetings, Group 9 coordinated asynchronously through written task plans, online group messaging, and GitHub Pull Request reviews:
+Group 9 coordinated primarily asynchronously through written task plans, online group messaging, and GitHub Pull Request reviews, followed by a final three-member online wrap-up review call prior to submission:
 1. **Branching & Rotating Review Ring:**
    - Following initial repository setup, tasks were developed on separate feature branches and merged via Pull Requests.
    - For primary experiment and integration deliverables in the three-member phase (including PR #17 and PR #23–#28), code reviews followed a fixed cyclic ring: **Thành $\rightarrow$ Bảo $\rightarrow$ Quang Anh $\rightarrow$ Thành**, with documented `CHANGES_REQUESTED` $\rightarrow$ revision $\rightarrow$ `APPROVED` cycles on GitHub.
-2. **Asynchronous Coordination & Written Task Tracking:**
-   - Workload boundaries, experimental rules, and delivery handoffs were maintained in version-controlled planning documents (`docs/QUY-UOC.md`, `docs/GIAO-VIEC.md`, `docs/huong-dan/`), per-batch notes (`reports/notes/`), and online group chat discussions, summarized in `reports/evidence/collaboration.md`.
+2. **Asynchronous Coordination & Final Online Review:**
+   - Workload boundaries, experimental rules, and delivery handoffs were maintained in version-controlled planning documents (`docs/QUY-UOC.md`, `docs/GIAO-VIEC.md`, `docs/huong-dan/`), per-batch notes (`reports/notes/`), and online group chat discussions, summarized in `reports/evidence/collaboration.md`. A screenshot of the final three-member wrap-up call verifying the notebook and repository is archived in `reports/evidence/meetings/final-review-call.jpg`.
 3. **Transparent Generative AI Logging:**
    - In accordance with course guidelines (§5.4) and verbal permission granted in lecture, all AI assistance for scaffolding, modular pipeline implementation support, unit testing, verification scripts, and formatting checks is transparently logged with timestamps, tools, and exact scopes in `reports/evidence/ai-usage-log.md`.
 4. **Repository & Evidence Links:**
-   - Source code, experiment logs, written task plans, and complete Pull Request / review history are publicly archived at `https://github.com/AnhNguyen-06/CO3117-ML-Assignment` (`reports/evidence/collaboration.md`, `reports/evidence/ai-usage-log.md`, and Pull Requests #1–#30).
+   - Source code, experiment logs, written task plans, and complete Pull Request / review history are publicly archived at `https://github.com/AnhNguyen-06/CO3117-ML-Assignment` (`reports/evidence/collaboration.md`, `reports/evidence/meetings/final-review-call.jpg`, `reports/evidence/ai-usage-log.md`, and Pull Requests #1–#31).

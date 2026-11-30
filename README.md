@@ -85,7 +85,7 @@ python scripts/run_qa_ablation.py --batch E0 E2 E8 --cpu 4
 <details>
 <summary><strong>Verification History (Local &amp; Colab CPU)</strong></summary>
 
-- **29–30 Nov 2026 (Google Colab CPU, Python 3.13.18, scikit-learn 1.6.1, PyTorch 2.14.1+cpu, `FULL_RUN = False`):** Fresh anonymous `Runtime -> Run all` on public tags `v1.1` and `v1.2` passed all 18/18 code cells with 0 errors and rendered all 15 embedded figures. The final submission tag **`v1.3`** preserves the exact verified code and results (adding only the finalized 100% contribution metadata and team review-call photo) and is executed end-to-end on anonymous Colab (`Runtime -> Run all`) for the final `.zip` submission.
+- **29–30 Nov 2026 (Google Colab CPU, Python 3.13.18, scikit-learn 1.6.1, PyTorch 2.14.1+cpu, `FULL_RUN = False`):** Fresh anonymous `Runtime -> Run all` on public tags `v1.1`, `v1.2`, and `v1.3` passed all 18/18 code cells with 0 errors and rendered all 15 embedded figures. The final submission tag **`v1.4`** preserves the exact verified pipeline, results, and `report.pdf` while removing unused template/empty evidence files and regenerating three train-only EDA CSVs (`n = 58,386`), executed end-to-end on anonymous Colab (`Runtime -> Run all`) for the final `.zip` submission.
 - **26 Nov 2026 (Local Windows CPU, `FULL_RUN = False`):** Completed in **30.30 s**, verified all five `E6` rows and saved predictions against `configs/split_kick.json`.
 - **23 Nov 2026 (Google Colab CPU development preview, Python 3.13.18, scikit-learn 1.6.1, `FULL_RUN = False`):** Completed in **34.53 s** on a preview snapshot over `5deea65` with four saved CSVs from PR #24 (`1e2f451`).
 - Additional runtime logs and artifact hashes are archived in [`reports/evidence/qa-reduced/`](reports/evidence/qa-reduced/).
@@ -112,9 +112,9 @@ co3117-ml-assignment/
 │   ├── report.pdf               # Final PDF report
 │   ├── figures/                 # High-resolution report figures (EDA, E0–E8, E6 confusion & importances)
 │   ├── results/                 # Experiment CSV outputs (E0–E8, E6_final.csv, held-out predictions)
-│   └── evidence/                # Collaboration summary, work hours logs, QA logs, and AI usage log
+│   └── evidence/                # Collaboration summary, team review call photo, QA logs, and AI usage log
 ├── tests/                       # Unit & smoke tests for pipeline stages and saved artifacts
-└── docs/                        # Team workflow rules (QUY-UOC.md), task allocation (GIAO-VIEC.md), and guides
+└── docs/                        # Frozen 10 Nov 2026 planning archive (QUY-UOC.md, GIAO-VIEC.md, initial checklists)
 ```
 
 ---

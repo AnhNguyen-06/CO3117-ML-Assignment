@@ -1,11 +1,11 @@
 missing_columns,n_rows
-"PRIMEUNIT, AUCGUART",63938
-"WheelTypeID, WheelType, PRIMEUNIT, AUCGUART",3002
-"Trim, PRIMEUNIT, AUCGUART",2112
-"MMRCurrentAuctionAveragePrice, MMRCurrentAuctionCleanPrice, MMRCurrentRetailAveragePrice, MMRCurrentRetailCleanPrice, PRIMEUNIT, AUCGUART",277
-"Trim, WheelTypeID, WheelType, PRIMEUNIT, AUCGUART",133
-Trim,106
-"PRIMEUNIT, AUCGUART, VehBCost",56
-"WheelTypeID, WheelType",20
-"MMRAcquisitionAuctionAveragePrice, MMRAcquisitionAuctionCleanPrice, MMRAcquisitionRetailAveragePrice, MMRAcquisitonRetailCleanPrice, MMRCurrentAuctionAveragePrice, MMRCurrentAuctionCleanPrice, MMRCurrentRetailAveragePrice, MMRCurrentRetailCleanPrice, PRIMEUNIT, AUCGUART",16
-"MMRCurrentAuctionAveragePrice, MMRCurrentAuctionCleanPrice, MMRCurrentRetailAveragePrice, MMRCurrentRetailCleanPrice",12
+"PRIMEUNIT, AUCGUART",51134
+"WheelTypeID, WheelType, PRIMEUNIT, AUCGUART",2404
+"Trim, PRIMEUNIT, AUCGUART",1703
+"MMRCurrentAuctionAveragePrice, MMRCurrentAuctionCleanPrice, MMRCurrentRetailAveragePrice, MMRCurrentRetailCleanPrice, PRIMEUNIT, AUCGUART",223
+"Trim, WheelTypeID, WheelType, PRIMEUNIT, AUCGUART",103
+Trim,76
+"PRIMEUNIT, AUCGUART, VehBCost",42
+"WheelTypeID, WheelType",18
+"MMRAcquisitionAuctionAveragePrice, MMRAcquisitionAuctionCleanPrice, MMRAcquisitionRetailAveragePrice, MMRAcquisitonRetailCleanPrice, MMRCurrentAuctionAveragePrice, MMRCurrentAuctionCleanPrice, MMRCurrentRetailAveragePrice, MMRCurrentRetailCleanPrice, PRIMEUNIT, AUCGUART",14
+"MMRCurrentAuctionAveragePrice, MMRCurrentAuctionCleanPrice, MMRCurrentRetailAveragePrice, MMRCurrentRetailCleanPrice",11

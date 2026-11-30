@@ -4,30 +4,30 @@ Auction,Auction provider at which the vehicle was purchased,categorical,category
 VehYear,Manufacturer's year of the vehicle,numeric,float64,10,0.0,2006.0,False
 VehicleAge,Years elapsed since the manufacturer's year,numeric,uint8,10,0.0,3,False
 Make,Vehicle manufacturer,categorical,category,33,0.0,MAZDA,False
-Model,Vehicle model,categorical,category,1063,0.0,MAZDA3,False
-Trim,Vehicle trim level,categorical,category,134,3.23,i,False
-SubModel,Vehicle submodel,categorical,category,863,0.01,4D SEDAN I,False
+Model,Vehicle model,categorical,category,1014,0.0,MAZDA3,False
+Trim,Vehicle trim level,categorical,category,131,3.24,i,False
+SubModel,Vehicle submodel,categorical,category,837,0.01,4D SEDAN I,False
 Color,Vehicle color,categorical,category,16,0.01,RED,False
 Transmission,"Transmission type (automatic, manual)",categorical,category,3,0.01,AUTO,False
 WheelTypeID,"Type id of the vehicle wheel, a code for WheelType",categorical,category,4,4.34,1,False
 WheelType,"Wheel type description (Alloy, Covers, Special)",categorical,category,3,4.35,Alloy,False
-VehOdo,Odometer reading,numeric,float64,39947,0.0,89046.0,False
+VehOdo,Odometer reading,numeric,float64,35387,0.0,89046.0,False
 Nationality,Manufacturer's country,categorical,category,4,0.01,OTHER ASIAN,False
 Size,"Size category of the vehicle (compact, SUV, ...)",categorical,category,12,0.01,MEDIUM,False
 TopThreeAmericanName,Whether the manufacturer is one of the top three American makers,categorical,category,4,0.01,OTHER,False
-MMRAcquisitionAuctionAveragePrice,"Auction price, average condition, at time of purchase",numeric,float64,10342,0.02,8155.0,False
-MMRAcquisitionAuctionCleanPrice,"Auction price, above-average condition, at time of purchase",numeric,float64,11379,0.02,9829.0,False
-MMRAcquisitionRetailAveragePrice,"Retail price, average condition, at time of purchase",numeric,float64,12725,0.02,11636.0,False
-MMRAcquisitonRetailCleanPrice,"Retail price, above-average condition, at time of purchase",numeric,float64,13456,0.02,13600.0,False
-MMRCurrentAuctionAveragePrice,"Auction price, average condition, as of current day",numeric,float64,10315,0.43,7451.0,True
-MMRCurrentAuctionCleanPrice,"Auction price, above-average condition, as of current day",numeric,float64,11265,0.43,8552.0,True
-MMRCurrentRetailAveragePrice,"Retail price, average condition, as of current day",numeric,float64,12493,0.43,11597.0,True
-MMRCurrentRetailCleanPrice,"Retail price, above-average condition, as of current day",numeric,float64,13192,0.43,12409.0,True
-PRIMEUNIT,Whether the vehicle would have a higher demand than a standard purchase,categorical,category,2,95.32,NO,False
-AUCGUART,"Guarantee level given by the auction (green = guaranteed, red = sold as is)",ordinal,category,2,95.32,GREEN,False
-BYRNO,Unique number of the buyer that purchased the vehicle,id,category,74,0.0,21973,False
-VNZIP1,Zip code where the car was purchased,categorical,category,153,0.0,33619,False
+MMRAcquisitionAuctionAveragePrice,"Auction price, average condition, at time of purchase",numeric,float64,9931,0.03,8155.0,False
+MMRAcquisitionAuctionCleanPrice,"Auction price, above-average condition, at time of purchase",numeric,float64,10865,0.03,9829.0,False
+MMRAcquisitionRetailAveragePrice,"Retail price, average condition, at time of purchase",numeric,float64,12207,0.03,11636.0,False
+MMRAcquisitonRetailCleanPrice,"Retail price, above-average condition, at time of purchase",numeric,float64,12844,0.03,13600.0,False
+MMRCurrentAuctionAveragePrice,"Auction price, average condition, as of current day",numeric,float64,9915,0.44,7451.0,True
+MMRCurrentAuctionCleanPrice,"Auction price, above-average condition, as of current day",numeric,float64,10778,0.44,8552.0,True
+MMRCurrentRetailAveragePrice,"Retail price, average condition, as of current day",numeric,float64,11936,0.44,11597.0,True
+MMRCurrentRetailCleanPrice,"Retail price, above-average condition, as of current day",numeric,float64,12492,0.44,12409.0,True
+PRIMEUNIT,Whether the vehicle would have a higher demand than a standard purchase,categorical,category,2,95.31,NO,False
+AUCGUART,"Guarantee level given by the auction (green = guaranteed, red = sold as is)",ordinal,category,2,95.31,GREEN,False
+BYRNO,Unique number of the buyer that purchased the vehicle,id,category,73,0.0,21973,False
+VNZIP1,Zip code where the car was purchased,categorical,category,152,0.0,33619,False
 VNST,State where the car was purchased,categorical,category,37,0.0,FL,False
-VehBCost,Acquisition cost paid for the vehicle at time of purchase,numeric,float64,2010,0.09,7100.0,False
+VehBCost,Acquisition cost paid for the vehicle at time of purchase,numeric,float64,1954,0.09,7100.0,False
 IsOnlineSale,Whether the vehicle was originally purchased online,categorical,category,2,0.0,0,False
-WarrantyCost,"Warranty price (36 months, 36K miles)",numeric,float64,281,0.0,1113.0,False
+WarrantyCost,"Warranty price (36 months, 36K miles)",numeric,float64,275,0.0,1113.0,False

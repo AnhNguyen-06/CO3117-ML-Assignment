@@ -30,7 +30,7 @@ The dataset comprises 33 initial attributes covering vehicle specifications (mak
 ```
 
 ### 2.2. Class Imbalance and Metric Selection Rationale
-In the training split, 7,180 out of 58,386 vehicles are labeled as kicks, yielding an overall positive class prevalence of **$12.30\%$** (a class imbalance ratio of approximately $1:7.13$). 
+In the training split, 7,181 out of 58,386 vehicles are labeled as kicks (51,205 normal), yielding an overall positive class prevalence of **$12.30\%$** (a class imbalance ratio of approximately $1:7.13$). 
 
 Because of this severe skew, standard classification Accuracy is fundamentally uninformative (a naive majority-class dummy predictor achieves $87.70\%$ accuracy while failing to identify any problematic vehicle). Consequently, model evaluation and cross-validation selection throughout this study prioritize:
 1. **F1-Macro:** The unweighted harmonic mean of F1 scores across both classes, ensuring equal penalization for minority-class errors.
@@ -41,22 +41,22 @@ Because of this severe skew, standard classification Accuracy is fundamentally u
 Systematic missing-value analysis revealed two distinct forms of unobserved data:
 
 1. **Explicit Missingness:**
-   - Sparse transaction columns: `PRIMEUNIT` and `AUCGUART` exhibit $> 95.3\%$ missing values, representing specialized auction guarantee programs that are rarely populated.
-   - Categorical vehicle descriptors: `WheelType` contains 3,173 explicit `NaN` entries ($5.44\%$).
-   - Auxiliary columns: `Size`, `Trim`, and `SubModel` contain minor missing proportions ($< 0.1\%$).
+   - Sparse transaction columns: `PRIMEUNIT` and `AUCGUART` exhibit $> 95.3\%$ missing values (55,647 rows, $95.31\%$), representing specialized auction guarantee programs that are rarely populated.
+   - Categorical vehicle descriptors: `WheelType` contains 2,540 explicit `NaN` entries ($4.35\%$) and `Trim` contains 1,890 explicit `NaN` entries ($3.24\%$).
+   - Auxiliary columns: `Size` ($0.01\%$), `SubModel` ($0.01\%$), `Color` ($0.01\%$), and `Transmission` ($0.01\%$) contain minor missing proportions ($< 0.1\%$).
 
 2. **Disguised Missingness in Benchmark Valuations:**
    - In standard inspection, the eight MMR price features appear to have negligible missingness ($< 0.44\%$).
-   - However, value distribution analysis identified that exactly **828 rows** across all four `MMRAcquisition*` columns and **504 rows** across all four `MMRCurrent*` columns contain sentinel values $\le 1.0$ (predominantly $0.0$ and $1.0$).
+   - However, value distribution analysis on the training split (`n = 58,386`) identified that exactly **696 rows** across all four `MMRAcquisition*` columns and **422 rows** across all four `MMRCurrent*` columns contain sentinel values $\le 1.0$ (predominantly $0.0$ and $1.0$).
    - In the context of wholesale automobile trading, a transaction price $\le \$1.00$ is economically impossible; these values represent recorded placeholders for unpriced lots.
    - **Pipeline Implication:** The data cleaning stage explicitly maps all $\text{MMR} \le 1.0$ to standard `NaN` before downstream feature transformation to prevent distortion of linear scale metrics and covariance structures.
 
 ```
 +------------------------------------------------------+-----------------------------------------------+
-| Raw Status (Before Cleaning)                        | Cleaned Status (After zero_price_as_missing)  |
+| Raw Status (Before Cleaning, Train n=58,386)        | Cleaned Status (After zero_price_as_missing)  |
 +------------------------------------------------------+-----------------------------------------------+
-| MMRAcquisitionAuctionAveragePrice: 16 NaNs, 828 <= 1 | MMRAcquisitionAuctionAveragePrice: 844 NaNs   |
-| MMRCurrentAuctionAveragePrice:    257 NaNs, 504 <= 1 | MMRCurrentAuctionAveragePrice:    761 NaNs    |
+| MMRAcquisitionAuctionAveragePrice: 16 NaNs, 696 <= 1 | MMRAcquisitionAuctionAveragePrice: 712 NaNs   |
+| MMRCurrentAuctionAveragePrice:    257 NaNs, 422 <= 1 | MMRCurrentAuctionAveragePrice:    679 NaNs    |
 +------------------------------------------------------+-----------------------------------------------+
 ```
 
@@ -64,27 +64,28 @@ Systematic missing-value analysis revealed two distinct forms of unobserved data
 An investigation into missing-at-random (MAR) vs. missing-not-at-random (MNAR) dynamics uncovered a striking predictive signal:
 - Vehicles with recorded `WheelType = Alloy` exhibit an auction kick rate of **$11.07\%$**.
 - Vehicles with recorded `WheelType = Covers` exhibit an auction kick rate of **$8.08\%$**.
-- In stark contrast, vehicles with **missing `WheelType` (`NaN`)** suffer a catastrophic kick rate of **$70.04\%$** ($2,222$ kicks out of $3,173$ missing entries).
+- In stark contrast, vehicles with **missing `WheelType` (`NaN`)** suffer a catastrophic kick rate of **$70.04\%$** ($1,779$ kicks out of $2,540$ missing entries).
 
 This establishes that the absence of wheel specification strongly correlates with salvage condition, missing documentation, or neglected maintenance.
 - **Pipeline Implication:** Imputing missing categorical entries via mode replacement (`most_frequent`) would completely erase this critical signal. Instead, missing categorical values must be imputed with a dedicated `'Missing'` indicator token (`constant_missing`) to preserve the risk pattern for downstream estimators.
 
 ### 2.5. Multicollinearity among Market Valuation Attributes
 Pearson correlation analysis across the eight MMR price features demonstrated extreme collinearity, with pairwise coefficients consistently exceeding $r \in [0.863, 0.990]$:
-- Acquisition Average vs. Acquisition Clean: $r = 0.985$
-- Retail Average vs. Retail Clean: $r = 0.990$
-- Current Average vs. Current Clean: $r = 0.988$
-- Current Market Prices vs. Acquisition Prices: $r \approx 0.88 - 0.91$
+- Acquisition Auction Average vs. Acquisition Auction Clean: $r = 0.990$
+- Acquisition Retail Average vs. Acquisition Retail Clean: $r = 0.990$
+- Current Auction Average vs. Current Auction Clean: $r = 0.990$
+- Current Retail Average vs. Current Retail Clean: $r = 0.989$
+- Current Market Prices vs. Acquisition Prices: $r \approx 0.86 - 0.96$
 
 Such severe linear redundancy destabilizes unregularized linear models and inflates coefficient variance.
 - **Pipeline Implication:** Motivated the inclusion of **Dimensionality Reduction via PCA (E4)** to capture $90\%–95\%$ variance in orthogonal components, and guided **Feature Engineering (E8)** to condense absolute price levels into normalized relative spreads (e.g., Acquisition-to-Cost ratios and Market Spread differentials).
 
 ### 2.6. Categorical Cardinality and Redundancy
 Categorical attribute profiling highlighted high-cardinality nominal variables:
-- `Model`: 1,014 unique categories ($53.4\%$ appearing with fewer than 10 occurrences).
-- `SubModel`: 838 unique categories ($57.2\%$ rare).
-- `Trim`: 132 unique categories ($34.1\%$ rare).
-- `VNZIP1` (Postal prefix): 153 unique categories.
+- `Model`: 1,014 unique categories ($53.25\%$ appearing with fewer than 10 occurrences).
+- `SubModel`: 838 unique categories ($56.92\%$ rare).
+- `Trim`: 132 unique categories ($34.09\%$ rare).
+- `VNZIP1` (Postal prefix): 152 unique categories.
 - `BYRNO` (Buyer ID): 73 unique categories.
 
 Direct unconstrained One-Hot Encoding would expand the feature space into over 2,200 sparse dimensions, inducing severe sparsity and computational overhead.

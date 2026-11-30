@@ -20,7 +20,7 @@ Theo bộ quy tắc `docs/QUY-UOC.md` trong nhánh PR.
 - [ ] Chỉ sửa file được giao hoặc đã thỏa thuận; notebook do Quang Anh tích hợp
 - [ ] Colab runtime mới đã thử (ngày, phiên bản, thời gian: …); nếu chưa, ghi rõ chưa hoàn tất
 - [ ] Có 3–5 câu diễn giải do người phụ trách tự viết cho phần thí nghiệm
-- [ ] Đã ghi nhật ký AI nếu dùng; giờ công tổng hợp cuối tuần kèm link PR
+- [ ] Đã ghi nhật ký AI nếu dùng
 
 Mục không áp dụng: ghi rõ mục nào và lý do; không tick thay cho chưa thực hiện.
 
