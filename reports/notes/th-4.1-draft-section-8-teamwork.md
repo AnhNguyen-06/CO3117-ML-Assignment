@@ -40,17 +40,15 @@ Following Tuấn Anh's withdrawal, the remaining three members coordinated async
 ```
 
 ### 8.2. Individual Contribution Breakdown
-Throughout the assignment, each member operated with complete ownership over their designated modules while adhering to cross-functional code reviews. The overall project contribution is divided equally among the three active members (33.33% workload share each, corresponding to 100% individual credit):
+Throughout the assignment, each member operated with complete ownership over their designated modules while adhering to cross-functional code reviews. Each active member receives full 100% individual contribution credit under equal workload distribution:
 
 ```
 +----------------------------+---------------+--------------------------------------+------------------+
 | Full Name                  | Student ID    | Key Responsibilities & Deliverables   | Contribution (%) |
 +----------------------------+---------------+--------------------------------------+------------------+
-| Nguyễn Văn Quang Anh       | 2452073       | Infrastructure, E0/E2/E8, E6, Colab  | 33.33%           |
-| Cao Đức Thành              | 2453164       | EDA, Imputation (E1a, E1b), LR/SVM/RF| 33.33%           |
-| Nguyễn Ngô Bảo             | 2452132       | Scaling/PCA (E3, E4), TabNet (E7), PDF| 33.33%           |
-+----------------------------+---------------+--------------------------------------+------------------+
-| Total                      |               |                                      | 100.00%          |
+| Nguyễn Văn Quang Anh       | 2452073       | Infrastructure, E0/E2/E8, E6, Colab  | 100%             |
+| Cao Đức Thành              | 2453164       | EDA, Imputation (E1a, E1b), LR/SVM/RF| 100%             |
+| Nguyễn Ngô Bảo             | 2452132       | Scaling/PCA (E3, E4), TabNet (E7), PDF| 100%             |
 +----------------------------+---------------+--------------------------------------+------------------+
 ```
 

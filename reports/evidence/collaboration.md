@@ -23,10 +23,12 @@ All primary deliverables were developed on isolated feature branches by three di
 | [PR #28](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/28) | Bảo (`nnbao19`) | Final `README.md` & high-res figures | Revised per review feedback → `APPROVED` & merged by Quang Anh |
 | [PR #29](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/29) | Quang Anh (`AnhNguyen-06`) | Final `report.pdf` integration & release prep | Merged by Bảo (`nnbao19`) |
 | [PR #30](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/30) | Thành (`thanhmcpe123`) | Report EDA/Section 8 verification fixes & repo sync | Merged into `main` (`103ab73`) |
+| [PR #31](https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pull/31) | Thành (`thanhmcpe123`) | Clean collaboration evidence & Section 8 alignment (`v1.2`) | Merged into `main` (`9e6ade2`) |
 
 Full PR archive: https://github.com/AnhNguyen-06/CO3117-ML-Assignment/pulls?q=is%3Apr
 
 ## 3. Additional Evidence in `reports/evidence/`
+- Final 3-member online wrap-up review screenshot: [`reports/evidence/meetings/721f640b-fe6a-485d-885d-ba21c086aaa1.jfif`](meetings/721f640b-fe6a-485d-885d-ba21c086aaa1.jfif)
 - AI usage log: [`reports/evidence/ai-usage-log.md`](ai-usage-log.md)
 - Individual work logs: [`reports/evidence/hours/`](hours/)
 - Plan sync & local verification records: [`reports/evidence/plans/`](plans/), [`reports/evidence/qa-reduced/`](qa-reduced/)
